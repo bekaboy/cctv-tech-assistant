@@ -1,0 +1,194 @@
+{
+  "generatedAt": "2026-12-07T11:38:41.395Z",
+  "results": [
+    {
+      "outName": "handover-32cam.pdf",
+      "ms": 272,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "handover-32cam-run2.pdf",
+      "ms": 247,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "handover-32cam-200.pdf",
+      "ms": 440,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "sample-4page.pdf",
+      "ms": 190,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "timing-run1.pdf",
+      "ms": 246,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "timing-run2.pdf",
+      "ms": 252,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "timing-run3.pdf",
+      "ms": 240,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "timing-run4.pdf",
+      "ms": 248,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    },
+    {
+      "outName": "timing-run5.pdf",
+      "ms": 254,
+      "audit": {
+        "docScrollWidth": 673,
+        "docClientWidth": 673,
+        "overflow": [],
+        "ethiopicFonts": [
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "400",
+            "status": "loaded"
+          },
+          {
+            "family": "Noto Sans Ethiopic",
+            "weight": "700",
+            "status": "loaded"
+          }
+        ]
+      }
+    }
+  ]
+}

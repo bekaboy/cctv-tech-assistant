@@ -1,0 +1,1020 @@
+// Prisma Schema — CCTV Technician Assistant
+// Generated from docs/03-architecture/database-erd.md
+// Run: pnpm --filter @cctv/db-schema db:generate
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../dist/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum JobStage {
+  lead
+  survey
+  design
+  quote
+  install
+  commission
+  handover
+  maintain
+}
+
+enum JobStatus {
+  draft
+  active
+  on_hold
+  completed
+  cancelled
+}
+
+enum EntityType {
+  job
+  stage
+  survey
+  design
+  quote
+  commission
+  handover
+  maintenance
+  equipment
+  file
+  user
+  organization
+}
+
+enum OperationType {
+  upsert
+  delete
+}
+
+enum ConflictResolution {
+  server_wins
+  client_wins
+  manual
+  merge
+}
+
+enum VerificationState {
+  imported
+  source_checked
+  curator_verified
+  conflicting
+  deprecated
+}
+
+enum EquipmentType {
+  camera
+  recorder
+}
+
+enum CameraType {
+  bullet
+  dome
+  turret
+  ptz
+  dual_lens
+  fisheye
+  covert
+  box
+  panoramic
+  floodlight
+  doorbell
+}
+
+enum RecorderKind {
+  nvr
+  dvr
+  hybrid
+}
+
+enum Connectivity {
+  wifi
+  ethernet
+  _4g
+  _5g
+  coax
+}
+
+enum PowerSource {
+  poe
+  dc
+  usb
+  battery
+  solar
+  ac_mains
+}
+
+enum CloudDependency {
+  local
+  cloud_optional
+  cloud_required
+}
+
+enum EquipmentStatus {
+  available
+  announced
+  discontinued
+}
+
+enum CompatibilityState {
+  documented_compatible
+  likely_compatible_test_required
+  known_limitation
+  insufficient_data
+}
+
+enum SourceType {
+  manufacturer
+  distributor
+  community
+  empirical
+}
+
+enum FileStatus {
+  pending
+  available
+  quarantined
+  deleted
+}
+
+enum FilePurpose {
+  photo
+  signature
+  floor_plan
+  report
+  certificate
+  other
+}
+
+enum AuditAction {
+  create
+  update
+  delete
+  stage_transition
+  approve
+  reject
+  sync_conflict
+  login
+  logout
+  device_register
+  export
+}
+
+enum SyncStatus {
+  pending
+  processing
+  completed
+  failed
+  conflict
+}
+
+enum AppLockState {
+  unlocked
+  locked
+  biometric_required
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Core Tables
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Organization {
+  id              String    @id @default(uuid())
+  name            String
+  slug            String    @unique
+  timezone        String    @default("Africa/Addis_Ababa")
+  currency        String    @default("ETB")
+  units           String    @default("metric")
+  locale          String    @default("en")
+  settings        Json      @default("{}")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  users           User[]
+  jobs            Job[]
+  devices         DeviceInstallation[]
+  equipmentModels EquipmentModel[]
+  files           File[]
+  auditEvents     AuditEvent[]
+  changeLogs      ChangeLog[]
+  idempotencyKeys IdempotencyKey[]
+  syncOperations  ProcessedSyncOperation[]
+
+  @@index [slug]
+}
+
+model User {
+  id              String    @id @default(uuid())
+  organizationId  String
+  email           String
+  emailVerified   Boolean   @default(false)
+  fullName        String
+  avatarUrl       String?
+  locale          String    @default("en")
+  role            String    @default("technician")
+  isActive        Boolean   @default(true)
+  lastLoginAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  authIdentities  AuthIdentity[]
+  refreshTokens   RefreshToken[]
+  deviceInstallations DeviceInstallation[]
+  mfaCredentials  MfaCredential[]
+  passwordResetTokens PasswordResetToken[]
+  auditEvents     AuditEvent[]
+  changeLogs      ChangeLog[]
+
+  @@unique [organizationId, email]
+  @@index [organizationId]
+  @@index [email]
+}
+
+model AuthIdentity {
+  id              String    @id @default(uuid())
+  userId          String
+  provider        String
+  providerId      String
+  accessToken     String?
+  refreshToken    String?
+  expiresAt       DateTime?
+  scope           String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique [provider, providerId]
+  @@index [userId]
+}
+
+model RefreshToken {
+  id              String    @id @default(uuid())
+  userId          String
+  tokenHash       String
+  expiresAt       DateTime
+  revokedAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index [userId]
+  @@index [tokenHash]
+  @@index [expiresAt]
+}
+
+model DeviceInstallation {
+  id              String    @id @default(uuid())
+  organizationId  String
+  userId          String
+  deviceId        String    @unique
+  deviceName      String
+  platform        String
+  platformVersion String
+  appVersion      String
+  publicKey       String
+  lastSeenAt      DateTime?
+  isTrusted       Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceChallenges DeviceChallenge[]
+
+  @@index [organizationId]
+  @@index [userId]
+  @@index [deviceId]
+}
+
+model DeviceChallenge {
+  id                   String   @id @default(uuid())
+  deviceInstallationId String
+  challenge            String
+  expiresAt            DateTime
+  consumedAt           DateTime?
+  createdAt            DateTime @default(now())
+
+  deviceInstallation   DeviceInstallation @relation(fields: [deviceInstallationId], references: [id], onDelete: Cascade)
+
+  @@index [deviceInstallationId]
+  @@index [expiresAt]
+}
+
+model MfaCredential {
+  id            String   @id @default(uuid())
+  userId        String
+  type          String
+  secret        String
+  isEnabled     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index [userId]
+}
+
+model PasswordResetToken {
+  id          String   @id @default(uuid())
+  userId      String
+  tokenHash   String
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index [userId]
+  @@index [tokenHash]
+  @@index [expiresAt]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Job Aggregate
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Job {
+  id              String      @id @default(uuid())
+  organizationId  String
+  number          String
+  title           String
+  description     String?
+  status          JobStatus   @default(draft)
+  currentStage    JobStage    @default(lead)
+  clientName      String?
+  clientPhone     String?
+  clientEmail     String?
+  siteAddress     Json?
+  siteCoordinates Json?
+  assignedTechId  String?
+  createdById     String
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  completedAt     DateTime?
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  assignedTech    User?       @relation("AssignedJobs", fields: [assignedTechId], references: [id], onDelete: SetNull)
+  createdBy       User        @relation("CreatedJobs", fields: [createdById], references: [id], onDelete: Restrict)
+  stages          JobStageRecord[]
+  surveys         Survey[]
+  designs         Design[]
+  quotes          Quote[]
+  commissions     Commission[]
+  handovers       Handover[]
+  maintenances    Maintenance[]
+  files           File[]
+  auditEvents     AuditEvent[]
+
+  @@unique [organizationId, number]
+  @@index [organizationId]
+  @@index [status]
+  @@index [currentStage]
+  @@index [assignedTechId]
+}
+
+model JobStageRecord {
+  id              String    @id @default(uuid())
+  jobId           String
+  stage           JobStage
+  status          String    @default("pending")
+  startedAt       DateTime?
+  completedAt     DateTime?
+  completedById   String?
+  notes           String?
+  gatePassed      Boolean   @default(false)
+  gateNotes       String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  job             Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique [jobId, stage]
+  @@index [jobId]
+  @@index [stage]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Survey
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Survey {
+  id              String   @id @default(uuid())
+  jobId           String
+  version         Int      @default(1)
+  floorPlanFileId String?
+  rooms           Json     @default("[]")
+  risks           Json     @default("[]")
+  notes           String?
+  createdById     String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  job             Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  cameraPositions SurveyCameraPosition[]
+
+  @@index [jobId]
+  @@index [createdById]
+}
+
+model SurveyCameraPosition {
+  id                String   @id @default(uuid())
+  surveyId          String
+  label             String
+  purpose           String
+  mountingHeightM   Float
+  targetDistanceM   Float
+  sensorWidthMm     Float?
+  sensorHeightMm    Float?
+  resolutionPxW     Int?
+  resolutionPxH     Int?
+  focalLengthMm     Float?
+  x                 Float
+  y                 Float
+  rotationDeg       Float    @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  survey            Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+
+  @@index [surveyId]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Design
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Design {
+  id                String   @id @default(uuid())
+  jobId             String
+  version           Int      @default(1)
+  surveyId          String?
+  coverageMapFileId String?
+  doriPassed        Boolean?
+  iecPassed         Boolean?
+  notes             String?
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  cameras           DesignCamera[]
+
+  @@index [jobId]
+  @@index [surveyId]
+  @@index [createdById]
+}
+
+model DesignCamera {
+  id                     String   @id @default(uuid())
+  designId               String
+  equipmentModelId       String?
+  label                  String
+  purpose                String
+  mountingHeightM        Float
+  targetDistanceM        Float
+  sensorWidthMm          Float?
+  sensorHeightMm         Float?
+  resolutionPxW          Int?
+  resolutionPxH          Int?
+  focalLengthMm          Float?
+  fieldOfViewDeg         Float?
+  x                      Float
+  y                      Float
+  rotationDeg            Float    @default(0)
+  notes                  String?
+  version                Int      @default(1)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  design                 Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+
+  @@index [designId]
+  @@index [equipmentModelId]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Quote
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Quote {
+  id                String   @id @default(uuid())
+  jobId             String
+  version           Int      @default(1)
+  designId          String?
+  status            String   @default("draft")
+  validUntil        DateTime?
+  subtotalMinor     BigInt   @default(0)
+  taxMinor          BigInt   @default(0)
+  discountMinor     BigInt   @default(0)
+  totalMinor        BigInt   @default(0)
+  currency          String   @default("ETB")
+  notes             String?
+  createdById       String
+  approvedById      String?
+  approvedAt        DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  lines             QuoteLine[]
+
+  @@index [jobId]
+  @@index [status]
+  @@index [createdById]
+}
+
+model QuoteLine {
+  id                  String   @id @default(uuid())
+  quoteId             String
+  description         String
+  quantity            Float
+  unit                String
+  unitPriceMinor      BigInt
+  lineTotalMinor      BigInt
+  category            String
+  sortOrder           Int      @default(0)
+  sizingSnapshotId    String?
+  equipmentModelId    String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  quote               Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+
+  @@index [quoteId]
+  @@index [equipmentModelId]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Commissioning
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Commission {
+  id                String   @id @default(uuid())
+  jobId             String
+  version           Int      @default(1)
+  status            String   @default("pending")
+  checklist         Json     @default("[]")
+  evidence          Json     @default("[]")
+  signedOffById     String?
+  signedOffAt       DateTime?
+  notes             String?
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index [jobId]
+  @@index [status]
+  @@index [createdById]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Handover
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Handover {
+  id                String   @id @default(uuid())
+  jobId             String
+  version           Int      @default(1)
+  reportFileId      String?
+  assetRegisterFileId String?
+  signedOffByClientId String?
+  signedOffAt       DateTime?
+  notes             String?
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index [jobId]
+  @@index [createdById]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Maintenance
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Maintenance {
+  id                String   @id @default(uuid())
+  jobId             String
+  planId            String?
+  visitNumber       Int      @default(1)
+  status            String   @default("scheduled")
+  scheduledAt       DateTime
+  completedAt       DateTime?
+  findings          Json     @default("[]")
+  evidence          Json     @default("[]")
+  nextVisitAt       DateTime?
+  createdById       String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index [jobId]
+  @@index [status]
+  @@index [scheduledAt]
+  @@index [createdById]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Equipment Catalogue
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Brand {
+  id              String    @id @default(uuid())
+  name            String
+  normalizedName  String    @unique
+  createdAt       DateTime  @default(now())
+
+  models          EquipmentModel[]
+
+  @@index [normalizedName]
+}
+
+model EquipmentModel {
+  id                      String    @id @default(uuid())
+  brandId                 String
+  model                   String
+  normalizedModel         String
+  deviceType              EquipmentType
+  resolutionMp            Float?
+  sensorFormat            String?
+  lensMinMm               Float?
+  lensMaxMm               Float?
+  fieldOfViewDeg          Float?
+  nightVision             String?
+  powerSource             PowerSource[]
+  poeStandard             String?
+  ipRating                String?
+  ikRating                String?
+  operatingTempMinC       Float?
+  operatingTempMaxC       Float?
+  dimensionsMm            Json?
+  weightG                 Int?
+  markets                 String[]
+  releaseYear             Int?
+  endOfSaleYear           Int?
+  endOfSupportYear        Int?
+  status                  EquipmentStatus @default(available)
+  lastVerifiedAt          DateTime?
+  sourceUrl               String?
+  catalogueVersionId      String
+  rawRecordId             String?
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+
+  brand                   Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  specs                   EquipmentSpec[]
+  aliases                 ModelAlias[]
+  sources                 ModelSource[]
+  rawRecords              EquipmentRawRecord[]
+  designCameras           DesignCamera[]
+  quoteLines              QuoteLine[]
+  installedDevices        InstalledDevice[]
+
+  @@unique [brandId, normalizedModel, catalogueVersionId]
+  @@index [deviceType]
+  @@index [resolutionMp]
+  @@index [status]
+  @@index [catalogueVersionId]
+}
+
+model EquipmentSpec {
+  id              String    @id @default(uuid())
+  modelId         String
+  key             String
+  valueText       String?
+  valueNumber     Float?
+  unit            String?
+  valueType       String
+  sourceUrl       String?
+  verificationState VerificationState @default(imported)
+  createdAt       DateTime  @default(now())
+
+  model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@unique [modelId, key]
+  @@index [modelId]
+  @@index [verificationState]
+}
+
+model ModelAlias {
+  id              String    @id @default(uuid())
+  modelId         String
+  alias           String
+  normalizedAlias String
+  source          String
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+
+  model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@unique [normalizedAlias, source]
+  @@index [modelId]
+}
+
+model ModelSource {
+  id                       String   @id @default(uuid())
+  modelId                  String
+  url                      String
+  publisher                String?
+  retrievedAt              DateTime
+  upstreamLastVerified     DateTime?
+  contentHash              String
+  sourceType               SourceType
+  createdAt                DateTime @default(now())
+
+  model                    EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index [modelId]
+  @@index [url]
+  @@index [contentHash]
+}
+
+model EquipmentRawRecord {
+  id                  String   @id @default(uuid())
+  importRunId         String
+  sourceKey           String
+  rawJson             Json
+  recordHash          String
+  createdAt           DateTime @default(now())
+
+  importRun           EquipmentImportRun @relation(fields: [importRunId], references: [id], onDelete: Cascade)
+  model               EquipmentModel? @relation(fields: [sourceKey], references: [sourceKey], onDelete: SetNull)
+
+  @@unique [importRunId, sourceKey]
+  @@index [importRunId]
+  @@index [sourceKey]
+  @@index [recordHash]
+}
+
+model EquipmentImportRun {
+  id                    String   @id @default(uuid())
+  sourceRepo            String
+  sourceTag             String
+  sourceCommit          String
+  assetName             String
+  assetSha256           String
+  downloadedAt          DateTime
+  recordCounts          Json
+  validationSummary     Json
+  quarantineCount       Int      @default(0)
+  publishedVersion      String?
+  actor                 String
+  status                String   @default("fetched")
+  createdAt             DateTime @default(now())
+  completedAt           DateTime?
+
+  rawRecords            EquipmentRawRecord[]
+
+  @@index [status]
+  @@index [sourceTag]
+  @@index [sourceCommit]
+}
+
+model EquipmentCatalogueVersion {
+  id              String   @id @default(uuid())
+  version         String   @unique
+  sourceCommit    String
+  publishedAt     DateTime
+  counts          Json
+  checksum        String
+  deltaSummary    Json
+  status          String   @default("staged")
+
+  models          EquipmentModel[]
+
+  @@index [version]
+  @@index [publishedAt]
+}
+
+model CorrectionRequest {
+  id              String   @id @default(uuid())
+  modelId         String
+  field           String
+  currentValue    String?
+  proposedValue   String?
+  evidenceUrl     String?
+  status          String   @default("open")
+  submittedBy     String
+  reviewedBy      String?
+  createdAt       DateTime @default(now())
+  reviewedAt      DateTime?
+
+  model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+
+  @@index [modelId]
+  @@index [status]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Installed Devices
+// ─────────────────────────────────────────────────────────────────────────────
+
+model InstalledDevice {
+  id                  String   @id @default(uuid())
+  organizationId      String
+  jobId               String?
+  siteId              String?
+  equipmentModelId    String?
+  label               String
+  serial              String?
+  location            String?
+  qrToken             String   @unique
+  installedAt         DateTime?
+  state               String   @default("active")
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  equipmentModel      EquipmentModel? @relation(fields: [equipmentModelId], references: [id], onDelete: SetNull)
+
+  @@index [organizationId]
+  @@index [jobId]
+  @@index [equipmentModelId]
+  @@index [qrToken]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Files, Audit, Sync
+// ─────────────────────────────────────────────────────────────────────────────
+
+model File {
+  id              String    @id @default(uuid())
+  organizationId  String
+  bucket          String
+  objectKey       String
+  fileName        String
+  mime            String
+  sizeBytes       BigInt
+  sha256          String
+  status          FileStatus @default(pending)
+  createdBy       String
+  createdAt       DateTime  @default(now())
+  finalizedAt     DateTime?
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  links           FileLink[]
+
+  @@index [organizationId]
+  @@index [sha256]
+  @@index [status]
+  @@index [objectKey]
+}
+
+model FileLink {
+  id              String    @id @default(uuid())
+  fileId          String
+  entityType      EntityType
+  entityId        String
+  purpose         FilePurpose
+  createdAt       DateTime  @default(now())
+
+  file            File @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@unique [fileId, entityType, entityId, purpose]
+  @@index [entityType, entityId]
+}
+
+model AuditEvent {
+  id              String    @id @default(uuid())
+  organizationId  String
+  actorId         String?
+  action          AuditAction
+  entityType      EntityType
+  entityId        String
+  before          Json?
+  after           Json?
+  ipHash          String?
+  userAgentHash   String?
+  traceId         String?
+  createdAt       DateTime  @default(now())
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index [organizationId, createdAt]
+  @@index [actorId, createdAt]
+  @@index [entityType, entityId]
+  @@index [traceId]
+}
+
+model ChangeLog {
+  id              BigInt    @id @default(autoincrement())
+  organizationId  String
+  entityType      EntityType
+  entityId        String
+  operation       OperationType
+  version         BigInt
+  payload         Json
+  changedAt       DateTime  @default(now())
+
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index [organizationId, id]
+  @@index [entityType, entityId]
+}
+
+model IdempotencyKey {
+  id                  String    @id @default(uuid())
+  organizationId      String
+  actorId             String
+  route               String
+  key                 String
+  requestHash         String
+  responseStatus      Int?
+  responseBodyHash    String?
+  expiresAt           DateTime
+  createdAt           DateTime  @default(now())
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique [organizationId, key]
+  @@index [organizationId]
+  @@index [expiresAt]
+}
+
+model ProcessedSyncOperation {
+  id                  String    @id @default(uuid())
+  organizationId      String
+  deviceId            String
+  opId                String    @unique
+  operationType       OperationType
+  entityId            String
+  status              SyncStatus
+  result              Json?
+  processedAt         DateTime  @default(now())
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index [organizationId]
+  @@index [deviceId]
+  @@index [opId]
+  @@index [status]
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Operations
+// ─────────────────────────────────────────────────────────────────────────────
+
+model FeatureFlag {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  enabled     Boolean  @default(false)
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Announcement {
+  id          String   @id @default(uuid())
+  title       String
+  body        String
+  severity    String   @default("info")
+  targetRoles String[]
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ReleaseMetadata {
+  id              String   @id @default(uuid())
+  version         String   @unique
+  channel         String
+  changelog       String?
+  minAppVersion   String?
+  releasedAt      DateTime @default(now())
+  createdAt       DateTime @default(now())
+}
+
+model JobQueueMetadata {
+  id              String   @id @default(uuid())
+  queueName       String
+  payload         Json
+  status          String   @default("pending")
+  attempts        Int      @default(0)
+  maxAttempts     Int      @default(3)
+  scheduledAt     DateTime?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  failedAt        DateTime?
+  error           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index [queueName, status]
+  @@index [scheduledAt]
+}

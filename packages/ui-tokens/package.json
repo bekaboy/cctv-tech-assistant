@@ -1,0 +1,35 @@
+{
+  "name": "@cctv/ui-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Design tokens — single source of truth for colors, spacing, typography, radius. Accent B selected 2026-12-07.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./tokens.json": "./tokens.json",
+    "./contrast": "./scripts/check-contrast.mjs"
+  },
+  "scripts": {
+    "build": "tsc && cp tokens.json dist/tokens.json",
+    "dev": "tsc --watch",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:design": "node scripts/check-design.mjs",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@cctv/config": "workspace:*",
+    "typescript": "^5.3.3",
+    "eslint": "^8.56.0",
+    "tinycolor2": "^1.6.0",
+    "@types/tinycolor2": "^1.4.6"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,742 @@
+{
+  "fixture_version": 1,
+  "synthetic": true,
+  "source_release": "ch-bas/cctv-camera-database v2.38.0",
+  "contract": "docs/04-engineering/equipment-import-contract-v2.38.0.md",
+  "note": "Synthetic records only. No upstream record, real brand, real model, real source URL, or real credential is used. The expected outcomes describe the future importer contract; no importer exists yet. A schema value of pass_extended means the record passes the explicit extended camera contract; the published schema will still fail with the known root additionalProperties error when a generated field is present.",
+  "cases": [
+    {
+      "name": "valid_camera_with_generated_fields",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-001",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 100",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 4.0,
+          "max_width": 2560,
+          "max_height": 1440,
+          "label": "4MP"
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4",
+          "varifocal": false
+        },
+        "ip_rating": "IP67",
+        "operating_temp_c": "-10 to 50",
+        "dimensions_mm": "100 x 80 x 70",
+        "weight_g": 500,
+        "sources": [
+          "https://example.invalid/fixture-cam-001"
+        ],
+        "last_verified": "2026-12-01",
+        "sensor_size_inch": 0.25,
+        "substream_count": 1,
+        "substream_max_resolution": "640x360"
+      },
+      "expected": {
+        "schema": "pass_extended",
+        "canonical_id": "camera:fixture-cam-001",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": []
+      }
+    },
+    {
+      "name": "generated_fields_with_null_substream_resolution",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-002",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 101",
+        "type": "dome",
+        "resolution": {
+          "megapixels": 2.0,
+          "max_width": 1920,
+          "max_height": 1080,
+          "label": "1080p"
+        },
+        "field_of_view_deg": "105 horizontal",
+        "lens": {
+          "focal_length_mm": "2.8",
+          "varifocal": false
+        },
+        "ip_rating": "IP66",
+        "operating_temp_c": "-20 to 60",
+        "dimensions_mm": "ø 120 x 90",
+        "weight_g": 400,
+        "sources": [
+          "https://example.invalid/fixture-cam-002"
+        ],
+        "last_verified": "2026-12-01",
+        "sensor_size_inch": 0.5,
+        "substream_count": 0,
+        "substream_max_resolution": null
+      },
+      "expected": {
+        "schema": "pass_extended",
+        "canonical_id": "camera:fixture-cam-002",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [],
+        "generated_fields": "display_only"
+      }
+    },
+    {
+      "name": "camera_source_missing",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-003",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 102",
+        "type": "turret",
+        "resolution": {
+          "megapixels": 4.0
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP67",
+        "sources": [],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-003",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "source_missing"
+        ]
+      }
+    },
+    {
+      "name": "camera_source_invalid_scheme",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-004",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 103",
+        "type": "box",
+        "resolution": {
+          "megapixels": 2.0
+        },
+        "field_of_view_deg": "80 horizontal",
+        "lens": {
+          "focal_length_mm": "6"
+        },
+        "ip_rating": "IP66",
+        "sources": [
+          "ftp://example.invalid/fixture-cam-004"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-004",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "source_invalid"
+        ]
+      }
+    },
+    {
+      "name": "camera_schema_invalid_missing_resolution",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-005",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 104",
+        "type": "bullet",
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP67",
+        "sources": [
+          "https://example.invalid/fixture-cam-005"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "fail_schema",
+        "canonical_id": "camera:fixture-cam-005",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "schema_invalid"
+        ]
+      }
+    },
+    {
+      "name": "duplicate_identity_a",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-dupe-a",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam Duplicate",
+        "type": "dome",
+        "resolution": {
+          "megapixels": 4.0,
+          "max_width": 2560,
+          "max_height": 1440
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP67",
+        "sources": [
+          "https://example.invalid/fixture-dupe-a"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-dupe-a",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "identity_conflict"
+        ],
+        "conflict_group": "fixture-dupe"
+      }
+    },
+    {
+      "name": "duplicate_identity_b",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-dupe-b",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam Duplicate",
+        "type": "dome",
+        "resolution": {
+          "megapixels": 8.0,
+          "max_width": 3840,
+          "max_height": 2160
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP67",
+        "sources": [
+          "https://example.invalid/fixture-dupe-b"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-dupe-b",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "identity_conflict"
+        ],
+        "conflict_group": "fixture-dupe"
+      }
+    },
+    {
+      "name": "camera_recorder_collision_camera",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-shared-001",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam Shared",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 2.0
+        },
+        "field_of_view_deg": "85 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP66",
+        "sources": [
+          "https://example.invalid/fixture-shared-camera"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-shared-001",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating"
+        ],
+        "withheld_fields": [],
+        "flags": []
+      }
+    },
+    {
+      "name": "camera_recorder_collision_recorder",
+      "entity": "recorder",
+      "record": {
+        "id": "fixture-shared-001",
+        "brand": "Fixture Brand",
+        "model": "FixtureNVR Shared",
+        "kind": "nvr",
+        "channels": {
+          "ip": 8
+        },
+        "sources": [
+          "https://example.invalid/fixture-shared-recorder"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "recorder:fixture-shared-001",
+        "publish": "eligible",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": []
+      }
+    },
+    {
+      "name": "recorder_like_camera",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-pvr602",
+        "brand": "Fixture Brand",
+        "model": "Fixture PVR602",
+        "type": "fisheye",
+        "resolution": {
+          "megapixels": 5.0
+        },
+        "field_of_view_deg": "180 horizontal",
+        "lens": {
+          "focal_length_mm": "1.8"
+        },
+        "ip_rating": "IP66",
+        "sources": [
+          "https://example.invalid/fixture-pvr602"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-pvr602",
+        "publish": "hold",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "classification_review"
+        ]
+      }
+    },
+    {
+      "name": "fov_ambiguous_bare_range",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-006",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 105",
+        "type": "ptz",
+        "resolution": {
+          "megapixels": 4.0,
+          "max_width": 2560,
+          "max_height": 1440
+        },
+        "field_of_view_deg": "90 (wide) to 32 (tele)",
+        "lens": {
+          "focal_length_mm": "4.5-135"
+        },
+        "ip_rating": "IP66",
+        "operating_temp_c": "-20 to 60",
+        "dimensions_mm": "ø 150 x 200",
+        "sources": [
+          "https://example.invalid/fixture-cam-006"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-006",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "fov_ambiguous"
+        ]
+      }
+    },
+    {
+      "name": "temperature_out_of_bounds",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-007",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 106",
+        "type": "ptz",
+        "resolution": {
+          "megapixels": 4.0
+        },
+        "field_of_view_deg": "60 horizontal",
+        "lens": {
+          "focal_length_mm": "5"
+        },
+        "ip_rating": "IP66",
+        "operating_temp_c": "-40 to 550",
+        "dimensions_mm": "200 x 150 x 150",
+        "sources": [
+          "https://example.invalid/fixture-cam-007"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-007",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "temperature_out_of_bounds"
+        ]
+      }
+    },
+    {
+      "name": "dimension_corrupt_question_mark",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-008",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 107",
+        "type": "dome",
+        "resolution": {
+          "megapixels": 4.0
+        },
+        "field_of_view_deg": "95 horizontal",
+        "lens": {
+          "focal_length_mm": "2.8"
+        },
+        "ip_rating": "IP67",
+        "operating_temp_c": "-20 to 60",
+        "dimensions_mm": "112 ? x 81 H mm",
+        "sources": [
+          "https://example.invalid/fixture-cam-008"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-008",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "dimension_corrupt"
+        ]
+      }
+    },
+    {
+      "name": "ip_multi_value",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-009",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 108",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 4.0
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP66/IP67",
+        "operating_temp_c": "-10 to 50",
+        "dimensions_mm": "100 x 80 x 70",
+        "sources": [
+          "https://example.invalid/fixture-cam-009"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-009",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "ip_multi_or_conditional"
+        ]
+      }
+    },
+    {
+      "name": "varifocal_flag_conflict",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-010",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 109",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 4.0
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "2.8-12",
+          "varifocal": false
+        },
+        "ip_rating": "IP67",
+        "operating_temp_c": "-10 to 50",
+        "dimensions_mm": "100 x 80 x 70",
+        "sources": [
+          "https://example.invalid/fixture-cam-010"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-010",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "varifocal_conflict"
+        ]
+      }
+    },
+    {
+      "name": "resolution_megapixel_mismatch",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-011",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 110",
+        "type": "panoramic",
+        "resolution": {
+          "megapixels": 4.0,
+          "max_width": 1920,
+          "max_height": 1080,
+          "label": "4MP"
+        },
+        "field_of_view_deg": "180 horizontal",
+        "lens": {
+          "focal_length_mm": "1.8"
+        },
+        "ip_rating": "IP66",
+        "operating_temp_c": "-20 to 60",
+        "dimensions_mm": "150 x 50 x 50",
+        "sources": [
+          "https://example.invalid/fixture-cam-011"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-011",
+        "publish": "eligible",
+        "calculation_ready": [
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating",
+          "operating_temp_c",
+          "dimensions_mm"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "resolution_mismatch"
+        ]
+      }
+    },
+    {
+      "name": "credential_text_in_feature",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-012",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 111",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 2.0
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP66",
+        "features": [
+          "Fixture text: default credential marker, not a real credential"
+        ],
+        "sources": [
+          "https://example.invalid/fixture-cam-012"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-012",
+        "publish": "eligible_with_withheld_fields",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating"
+        ],
+        "withheld_fields": [
+          "features"
+        ],
+        "flags": [
+          "credential_scan_review"
+        ]
+      }
+    },
+    {
+      "name": "html_in_feature_is_escaped",
+      "entity": "camera",
+      "record": {
+        "id": "fixture-cam-013",
+        "brand": "Fixture Brand",
+        "model": "FixtureCam 112",
+        "type": "bullet",
+        "resolution": {
+          "megapixels": 2.0
+        },
+        "field_of_view_deg": "90 horizontal",
+        "lens": {
+          "focal_length_mm": "4"
+        },
+        "ip_rating": "IP66",
+        "features": [
+          "<script>alert(1)</script>"
+        ],
+        "sources": [
+          "https://example.invalid/fixture-cam-013"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "camera:fixture-cam-013",
+        "publish": "eligible",
+        "calculation_ready": [
+          "resolution.megapixels",
+          "field_of_view_deg",
+          "lens.focal_length_mm",
+          "ip_rating"
+        ],
+        "withheld_fields": [],
+        "flags": [
+          "escaped_html"
+        ]
+      }
+    },
+    {
+      "name": "nvr_empty_channels",
+      "entity": "recorder",
+      "record": {
+        "id": "fixture-nvr-001",
+        "brand": "Fixture Brand",
+        "model": "FixtureNVR 8",
+        "kind": "nvr",
+        "channels": {},
+        "sources": [
+          "https://example.invalid/fixture-nvr-001"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "recorder:fixture-nvr-001",
+        "publish": "eligible",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [
+          "channels_unknown"
+        ],
+        "channels_display": "unknown",
+        "added": null
+      }
+    },
+    {
+      "name": "nvr_total_channels",
+      "entity": "recorder",
+      "record": {
+        "id": "fixture-nvr-002",
+        "brand": "Fixture Brand",
+        "model": "FixtureNVR 12",
+        "kind": "hybrid",
+        "channels": {
+          "ip": 8,
+          "analog": 4,
+          "total": 12
+        },
+        "sources": [
+          "https://example.invalid/fixture-nvr-002"
+        ],
+        "last_verified": "2026-12-01"
+      },
+      "expected": {
+        "schema": "pass_published",
+        "canonical_id": "recorder:fixture-nvr-002",
+        "publish": "eligible",
+        "calculation_ready": [],
+        "withheld_fields": [],
+        "flags": [],
+        "channels_display": "source_stated_total_12",
+        "added": null
+      }
+    }
+  ]
+}

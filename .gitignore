@@ -1,0 +1,112 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+.lib
+.esm
+.cjs
+*.tsbuildinfo
+
+# Turbo
+.turbo
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test coverage
+coverage
+.nyc_output
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+prisma/migrations/.migration_lock.toml
+
+# Expo / React Native
+.expo
+.expo-shared
+dist-web
+*.apk
+*.aab
+*.ipa
+*.mobileprovision
+*.p12
+*.cer
+
+# Android
+android/app/build
+android/gradle.properties
+android/local.properties
+android/keystores
+
+# iOS
+ios/Pods
+ios/*.xcworkspace
+ios/*.xcodeproj/xcuserdata
+ios/*.xcodeproj/project.xcworkspace/xcuserdata
+
+# Certificates / Keys / Secrets
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+*.env.secret
+
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform/
+terraform.tfvars
+
+# Docker
+docker-compose.override.yml
+
+# Generated
+generated/
+*.generated.ts
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Spike artifacts (keep evidence, not raw data)
+spikes/phase-0/*/release/
+spikes/phase-0/*/repo/
+spikes/phase-0/*/__pycache__/
+spikes/phase-0/*/venv/
+spikes/phase-0/*/.venv/
+
+# OS / Editor
+*.orig
+*.rej

@@ -1,0 +1,1892 @@
+{
+  "source": {
+    "release_version": "2.38.0",
+    "tag": "v2.38.0",
+    "commit_sha": "41d32787190c409b3be7c9d5da59aaf0a3cf3908",
+    "commit_date": "2026-12-06T14:55:21+01:00",
+    "generated_at": "2026-12-06T13:55:47.995Z",
+    "release_files": [
+      {
+        "file": "cameras.json",
+        "bytes": 74757812,
+        "sha256": "9e3607d079e6efd9cb3437b064a789965056bda266f03dfefd500c5988190aab"
+      },
+      {
+        "file": "cameras.csv",
+        "bytes": 3638762,
+        "sha256": "876b072929b75608f614bd1dff8532848412f23213015ae311b30477f97fefad"
+      },
+      {
+        "file": "nvrs.json",
+        "bytes": 8310892,
+        "sha256": "c49af6f33936be199d71bb80136fefa3987b3ebcadc359b963432457c84e43fe"
+      },
+      {
+        "file": "nvrs.csv",
+        "bytes": 847785,
+        "sha256": "24aa8311d035b0850b38b01fe9d514d1ba7b5cd937597dce4662c84e9aaf648e"
+      },
+      {
+        "file": "release-metadata.json",
+        "bytes": 1016,
+        "sha256": "3b48a315207ed65da09ee7eb6a0c87bd8d6250618c4fb8c59c446a774a30fa4d"
+      },
+      {
+        "file": "cameras.zip",
+        "bytes": 5569488,
+        "sha256": "be36e20e912823ec697f83bc2b79cb5658ee4cd889e442ef9a15027c7c6208c0"
+      }
+    ],
+    "repo_files": [
+      {
+        "file": "LICENSE",
+        "bytes": 699,
+        "sha256": "1a611d9e25eace18cc2eef7b577b08d24e6101f02f145b19be6d8478b4e71333"
+      },
+      {
+        "file": "package.json",
+        "bytes": 1428,
+        "sha256": "da96e0fa4f193af7c01305a543cfa41be3ece74815438475dbff216b3fb2b843"
+      },
+      {
+        "file": "COVERAGE.md",
+        "bytes": 2641,
+        "sha256": "21e3da5463d9e1cf18cda380b1c28a423943077b68f3544c927661d0d4e0ff30"
+      },
+      {
+        "file": "README.md",
+        "bytes": 26505,
+        "sha256": "459a9ae281fa255adb5485ecd77809276c6f534e4e5aeede12ed6fef91ac4c1a"
+      },
+      {
+        "file": "schema/camera.schema.json",
+        "bytes": 17931,
+        "sha256": "a97b3e19f8ae4a6651ff22c8d56dc5746569acce8ec76af1acae299640757629"
+      },
+      {
+        "file": "schema/nvr.schema.json",
+        "bytes": 8311,
+        "sha256": "8a9c8879633eecd785e0aefa2ad75aa3109fb488903fd21a52bea0613d0354ef"
+      },
+      {
+        "file": "data/nvrs.json",
+        "bytes": 8433580,
+        "sha256": "7f2a16296801a131566cc2c596d3d1e8f7589c1d7f4be64fdc5b47fe19ba6764"
+      },
+      {
+        "file": "data/rtsp-patterns.json",
+        "bytes": 648721,
+        "sha256": "ba0ad89d351abee33a182c15abc0ecab4a1a50feeb24d27a0ffeb5f14a69ce87"
+      }
+    ],
+    "release_asset_checks": [
+      {
+        "file": "cameras.json",
+        "present": true,
+        "bytes": 74757812,
+        "sha256": "9e3607d079e6efd9cb3437b064a789965056bda266f03dfefd500c5988190aab",
+        "matches": true
+      },
+      {
+        "file": "cameras.csv",
+        "present": true,
+        "bytes": 3638762,
+        "sha256": "876b072929b75608f614bd1dff8532848412f23213015ae311b30477f97fefad",
+        "matches": true
+      },
+      {
+        "file": "cameras.zip",
+        "present": true,
+        "bytes": 5569488,
+        "sha256": "be36e20e912823ec697f83bc2b79cb5658ee4cd889e442ef9a15027c7c6208c0",
+        "matches": true
+      }
+    ],
+    "release_member_checks": [
+      {
+        "file": "cameras.json",
+        "present": true,
+        "bytes_match": true,
+        "sha256_match": true
+      },
+      {
+        "file": "cameras.csv",
+        "present": true,
+        "bytes_match": true,
+        "sha256_match": true
+      },
+      {
+        "file": "nvrs.json",
+        "present": true,
+        "bytes_match": true,
+        "sha256_match": true
+      },
+      {
+        "file": "nvrs.csv",
+        "present": true,
+        "bytes_match": true,
+        "sha256_match": true
+      }
+    ]
+  },
+  "cameras": {
+    "total": 30218,
+    "unique_ids": 30218,
+    "duplicate_ids": {},
+    "invalid_id_pattern": [],
+    "brands_raw_unique": 239,
+    "brands_casefold_unique": 239,
+    "top_brands": [
+      [
+        "Hikvision",
+        3946
+      ],
+      [
+        "Dahua",
+        2711
+      ],
+      [
+        "ACTi",
+        887
+      ],
+      [
+        "Hanwha",
+        864
+      ],
+      [
+        "i-PRO",
+        713
+      ],
+      [
+        "Intelbras",
+        679
+      ],
+      [
+        "Uniview",
+        640
+      ],
+      [
+        "Sunell",
+        629
+      ],
+      [
+        "Pelco",
+        627
+      ],
+      [
+        "Axis",
+        618
+      ]
+    ],
+    "types": {
+      "doorbell": 266,
+      "dome": 7197,
+      "box": 1869,
+      "ptz": 5508,
+      "dual-lens": 604,
+      "bullet": 9703,
+      "fisheye": 646,
+      "panoramic": 817,
+      "turret": 3374,
+      "floodlight": 61,
+      "covert": 173
+    },
+    "top_level_key_presence": {
+      "id": 30218,
+      "brand": 30218,
+      "model": 30218,
+      "type": 30218,
+      "resolution": 30218,
+      "sources": 30218,
+      "last_verified": 30218,
+      "connectivity": 30085,
+      "power_source": 28706,
+      "night_vision": 28670,
+      "environment": 28046,
+      "lens": 28003,
+      "cloud_dependency": 27811,
+      "power": 27711,
+      "protocols": 27458,
+      "features": 27218,
+      "markets": 27205,
+      "sensor": 27111,
+      "operating_temp_c": 25921,
+      "video": 25405,
+      "sensor_size_inch": 25066,
+      "ip_rating": 24656,
+      "dimensions_mm": 24051,
+      "weight_g": 23929,
+      "configs": 23637,
+      "storage": 23062,
+      "field_of_view_deg": 23006,
+      "audio": 21723,
+      "substream_count": 18869,
+      "substream_max_resolution": 18869,
+      "aliases": 14656,
+      "ndaa_compliant": 14254,
+      "network": 14136,
+      "ik_rating": 10281,
+      "release_notes": 6169,
+      "status": 5326,
+      "ptz": 4285,
+      "release_year": 2614,
+      "generation": 819,
+      "soc": 361,
+      "end_of_sale_year": 117,
+      "community_notes": 12,
+      "end_of_support_year": 10
+    },
+    "extra_keys_vs_published_schema": [
+      "sensor_size_inch",
+      "substream_count",
+      "substream_max_resolution"
+    ],
+    "schema_properties_absent_from_data": [],
+    "schema_validation": {
+      "published": {
+        "available": true,
+        "invalid_records": 26234,
+        "error_count": 26234,
+        "error_categories": [
+          {
+            "path": "(root)",
+            "validator": "additionalProperties",
+            "count": 26234,
+            "sample": [
+              "2n-ip-base",
+              "Additional properties are not allowed ('sensor_size_inch', 'substream_count', 'substream_max_resolution' were unexpected)"
+            ]
+          }
+        ]
+      },
+      "extended_release": {
+        "available": true,
+        "invalid_records": 0,
+        "error_count": 0,
+        "error_categories": []
+      }
+    },
+    "generated_fields": {
+      "sensor_size_inch": 25066,
+      "substream_count": 18869,
+      "substream_max_resolution": 6300
+    },
+    "records_with_generated_fields": 26234,
+    "fill": {
+      "aliases": {
+        "present": 14656,
+        "filled": 14315,
+        "present_pct": 48.5,
+        "filled_pct": 47.37
+      },
+      "audio": {
+        "present": 21723,
+        "filled": 21715,
+        "present_pct": 71.89,
+        "filled_pct": 71.86
+      },
+      "brand": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "cloud_dependency": {
+        "present": 27811,
+        "filled": 27811,
+        "present_pct": 92.03,
+        "filled_pct": 92.03
+      },
+      "community_notes": {
+        "present": 12,
+        "filled": 12,
+        "present_pct": 0.04,
+        "filled_pct": 0.04
+      },
+      "configs": {
+        "present": 23637,
+        "filled": 23637,
+        "present_pct": 78.22,
+        "filled_pct": 78.22
+      },
+      "connectivity": {
+        "present": 30085,
+        "filled": 30080,
+        "present_pct": 99.56,
+        "filled_pct": 99.54
+      },
+      "dimensions_mm": {
+        "present": 24051,
+        "filled": 24051,
+        "present_pct": 79.59,
+        "filled_pct": 79.59
+      },
+      "end_of_sale_year": {
+        "present": 117,
+        "filled": 117,
+        "present_pct": 0.39,
+        "filled_pct": 0.39
+      },
+      "end_of_support_year": {
+        "present": 10,
+        "filled": 10,
+        "present_pct": 0.03,
+        "filled_pct": 0.03
+      },
+      "environment": {
+        "present": 28046,
+        "filled": 28046,
+        "present_pct": 92.81,
+        "filled_pct": 92.81
+      },
+      "features": {
+        "present": 27218,
+        "filled": 27216,
+        "present_pct": 90.07,
+        "filled_pct": 90.07
+      },
+      "field_of_view_deg": {
+        "present": 23006,
+        "filled": 23006,
+        "present_pct": 76.13,
+        "filled_pct": 76.13
+      },
+      "generation": {
+        "present": 819,
+        "filled": 819,
+        "present_pct": 2.71,
+        "filled_pct": 2.71
+      },
+      "id": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "ik_rating": {
+        "present": 10281,
+        "filled": 10281,
+        "present_pct": 34.02,
+        "filled_pct": 34.02
+      },
+      "ip_rating": {
+        "present": 24656,
+        "filled": 24656,
+        "present_pct": 81.59,
+        "filled_pct": 81.59
+      },
+      "last_verified": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "lens": {
+        "present": 28003,
+        "filled": 27987,
+        "present_pct": 92.67,
+        "filled_pct": 92.62
+      },
+      "markets": {
+        "present": 27205,
+        "filled": 27205,
+        "present_pct": 90.03,
+        "filled_pct": 90.03
+      },
+      "model": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "ndaa_compliant": {
+        "present": 14254,
+        "filled": 14254,
+        "present_pct": 47.17,
+        "filled_pct": 47.17
+      },
+      "network": {
+        "present": 14136,
+        "filled": 14136,
+        "present_pct": 46.78,
+        "filled_pct": 46.78
+      },
+      "night_vision": {
+        "present": 28670,
+        "filled": 28670,
+        "present_pct": 94.88,
+        "filled_pct": 94.88
+      },
+      "operating_temp_c": {
+        "present": 25921,
+        "filled": 25921,
+        "present_pct": 85.78,
+        "filled_pct": 85.78
+      },
+      "power": {
+        "present": 27711,
+        "filled": 27709,
+        "present_pct": 91.7,
+        "filled_pct": 91.7
+      },
+      "power_source": {
+        "present": 28706,
+        "filled": 28705,
+        "present_pct": 95.0,
+        "filled_pct": 94.99
+      },
+      "protocols": {
+        "present": 27458,
+        "filled": 26695,
+        "present_pct": 90.87,
+        "filled_pct": 88.34
+      },
+      "ptz": {
+        "present": 4285,
+        "filled": 3655,
+        "present_pct": 14.18,
+        "filled_pct": 12.1
+      },
+      "release_notes": {
+        "present": 6169,
+        "filled": 6169,
+        "present_pct": 20.41,
+        "filled_pct": 20.41
+      },
+      "release_year": {
+        "present": 2614,
+        "filled": 2614,
+        "present_pct": 8.65,
+        "filled_pct": 8.65
+      },
+      "resolution": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "sensor": {
+        "present": 27111,
+        "filled": 27111,
+        "present_pct": 89.72,
+        "filled_pct": 89.72
+      },
+      "sensor_size_inch": {
+        "present": 25066,
+        "filled": 25066,
+        "present_pct": 82.95,
+        "filled_pct": 82.95
+      },
+      "soc": {
+        "present": 361,
+        "filled": 361,
+        "present_pct": 1.19,
+        "filled_pct": 1.19
+      },
+      "sources": {
+        "present": 30218,
+        "filled": 30194,
+        "present_pct": 100.0,
+        "filled_pct": 99.92
+      },
+      "status": {
+        "present": 5326,
+        "filled": 5326,
+        "present_pct": 17.63,
+        "filled_pct": 17.63
+      },
+      "storage": {
+        "present": 23062,
+        "filled": 23056,
+        "present_pct": 76.32,
+        "filled_pct": 76.3
+      },
+      "substream_count": {
+        "present": 18869,
+        "filled": 18869,
+        "present_pct": 62.44,
+        "filled_pct": 62.44
+      },
+      "substream_max_resolution": {
+        "present": 18869,
+        "filled": 6300,
+        "present_pct": 62.44,
+        "filled_pct": 20.85
+      },
+      "type": {
+        "present": 30218,
+        "filled": 30218,
+        "present_pct": 100.0,
+        "filled_pct": 100.0
+      },
+      "video": {
+        "present": 25405,
+        "filled": 25372,
+        "present_pct": 84.07,
+        "filled_pct": 83.96
+      },
+      "weight_g": {
+        "present": 23929,
+        "filled": 23929,
+        "present_pct": 79.19,
+        "filled_pct": 79.19
+      }
+    },
+    "composite_readiness": {
+      "core_plus_provenance": 30194,
+      "core_plus_provenance_pct": 99.92,
+      "technical_fields_present": 18989,
+      "technical_fields_present_pct": 62.84,
+      "strict_ready": 9357,
+      "strict_ready_pct": 30.96
+    },
+    "provenance": {
+      "cameras_without_sources": 24,
+      "cameras_without_sources_ids": [
+        "bosch-autodome-300",
+        "bosch-autodome-500i",
+        "bosch-ndp-5502-30",
+        "bosch-ndp-7512-z30",
+        "cohu-3920-idome",
+        "cohu-3950-iview",
+        "cohu-3960",
+        "everfocus-eba1241",
+        "everfocus-eba1541",
+        "everfocus-ebn1240",
+        "everfocus-ebn2240",
+        "everfocus-ebn2540",
+        "everfocus-efn1980",
+        "everfocus-eha2580",
+        "everfocus-ehn1250",
+        "everfocus-ehn2550",
+        "everfocus-emn2560",
+        "everfocus-eza1281",
+        "everfocus-eza2580",
+        "everfocus-ezn1240",
+        "everfocus-ezn1250",
+        "everfocus-ezn1540",
+        "everfocus-ezn2540",
+        "holowits-u9-9-40x-a-p360-ai"
+      ],
+      "invalid_source_urls": 0,
+      "invalid_source_url_examples": [],
+      "invalid_last_verified": 0,
+      "future_last_verified": 0,
+      "last_verified_min": "2026-06-30",
+      "last_verified_max": "2026-12-06",
+      "unique_source_domains": 603,
+      "top_source_domains": [
+        [
+          "assets.hikvision.com",
+          3046
+        ],
+        [
+          "dahuasecurity.com",
+          2192
+        ],
+        [
+          "materialfile.dahuasecurity.com",
+          1845
+        ],
+        [
+          "web.archive.org",
+          1646
+        ],
+        [
+          "jiankongqicai.com",
+          1388
+        ],
+        [
+          "i-pro.com",
+          1159
+        ],
+        [
+          "acti.com",
+          1081
+        ],
+        [
+          "axis.com",
+          1046
+        ],
+        [
+          "hanwhavision.com",
+          882
+        ],
+        [
+          "longse.com",
+          864
+        ],
+        [
+          "en.tvt.net.cn",
+          777
+        ],
+        [
+          "sunellsecurity.com",
+          673
+        ]
+      ]
+    },
+    "duplicates": {
+      "exact_brand_model_groups": 1,
+      "exact_brand_model_extra_rows": 1,
+      "normalized_brand_model_groups": 1,
+      "normalized_brand_model_extra_rows": 1,
+      "details": [
+        {
+          "ids": [
+            "rvi-2ncd2089-3-6-14",
+            "rvi-2ncd2089-3-6-14-1"
+          ],
+          "brand": "RVi",
+          "model": "RVi-2NCD2089 (3.6-14)",
+          "differing_fields": [
+            "aliases",
+            "audio",
+            "configs",
+            "dimensions_mm",
+            "features",
+            "field_of_view_deg",
+            "id",
+            "lens",
+            "night_vision",
+            "operating_temp_c",
+            "power",
+            "resolution",
+            "soc",
+            "sources",
+            "status",
+            "storage",
+            "substream_count",
+            "video",
+            "weight_g"
+          ]
+        }
+      ]
+    },
+    "recorder_like_model_records": [
+      {
+        "id": "avtron-am-sf0595-pvr1",
+        "brand": "Avtron",
+        "model": "AM-SF0595-PVR1",
+        "type": "fisheye",
+        "source": "https://avtrontech.com/products/am-sf0595-pvr1/"
+      },
+      {
+        "id": "avtron-am-sf12120-pvr1",
+        "brand": "Avtron",
+        "model": "AM-SF12120-PVR1",
+        "type": "fisheye",
+        "source": "https://avtrontech.com/products/am-sf12120-pvr1/"
+      },
+      {
+        "id": "avtron-am-sf1299-pvr1",
+        "brand": "Avtron",
+        "model": "AM-SF1299-PVR1",
+        "type": "fisheye",
+        "source": "https://avtrontech.com/products/am-sf1299-pvr1/"
+      },
+      {
+        "id": "escam-pvr001",
+        "brand": "ESCAM",
+        "model": "PVR001",
+        "type": "bullet",
+        "source": "http://www.escam.cn/product/60-en.html"
+      },
+      {
+        "id": "escam-pvr002",
+        "brand": "ESCAM",
+        "model": "PVR002",
+        "type": "ptz",
+        "source": "http://www.escam.cn/product/61-en.html"
+      },
+      {
+        "id": "escam-pvr008",
+        "brand": "ESCAM",
+        "model": "PVR008",
+        "type": "ptz",
+        "source": "http://www.escam.cn/product/85-en.html"
+      },
+      {
+        "id": "escam-pvr601",
+        "brand": "ESCAM",
+        "model": "PVR601",
+        "type": "bullet",
+        "source": "http://www.escam.cn/product/91-en.html"
+      },
+      {
+        "id": "escam-pvr602",
+        "brand": "ESCAM",
+        "model": "PVR602",
+        "type": "bullet",
+        "source": "http://www.escam.cn/product/92-en.html"
+      },
+      {
+        "id": "escam-pvr604",
+        "brand": "ESCAM",
+        "model": "PVR604",
+        "type": "bullet",
+        "source": "http://www.escam.cn/product/93-en.html"
+      },
+      {
+        "id": "escam-pvr608",
+        "brand": "ESCAM",
+        "model": "PVR608",
+        "type": "bullet",
+        "source": "http://www.escam.cn/product/94-en.html"
+      }
+    ],
+    "namespace_collisions_with_nvrs": [
+      {
+        "id": "escam-pvr601",
+        "brand": "ESCAM",
+        "model": "PVR601",
+        "camera_type": "bullet",
+        "recorder_kind": "nvr",
+        "recorder_channels": {
+          "ip": 4
+        }
+      },
+      {
+        "id": "escam-pvr602",
+        "brand": "ESCAM",
+        "model": "PVR602",
+        "camera_type": "bullet",
+        "recorder_kind": "nvr",
+        "recorder_channels": {
+          "ip": 8
+        }
+      }
+    ]
+  },
+  "free_text": {
+    "fov": {
+      "filled": 23006,
+      "categories": {
+        "explicit_single": 9484,
+        "bare_range": 2879,
+        "ambiguous": 1720,
+        "explicit_multi": 1759,
+        "bare_single": 3379,
+        "explicit_range": 3214,
+        "pan_tilt_only": 194,
+        "diagonal_only": 367,
+        "no_number": 10
+      },
+      "explicit_total": 12698,
+      "explicit_pct_of_filled": 55.19,
+      "examples": {
+        "explicit_single": [
+          {
+            "id": "2n-ip-base",
+            "value": "135 horizontal, 109 vertical, 141 diagonal"
+          },
+          {
+            "id": "2n-ip-vario",
+            "value": "55 horizontal, 39 vertical"
+          },
+          {
+            "id": "3xlogic-va-2mb-od-riwh",
+            "value": "86 horizontal, 46.8 vertical, 99.8 diagonal"
+          }
+        ],
+        "bare_range": [
+          {
+            "id": "360-vision-affiniti-hd",
+            "value": "90 (wide) to 32 (tele)"
+          },
+          {
+            "id": "360-vision-affiniti2",
+            "value": "58.8 (wide) to 2.3 (tele)"
+          },
+          {
+            "id": "360-vision-eclipse-hd",
+            "value": "63.7 (wide) to 2.3 (tele)"
+          }
+        ],
+        "ambiguous": [
+          {
+            "id": "360-vision-eclipse-tc-stainless-336",
+            "value": "35 (9mm) to 3.3 (100mm) horizontal, lens dependent"
+          },
+          {
+            "id": "360-vision-eclipse-tc-stainless-640",
+            "value": "69 (9mm) to 6.2 (100mm) horizontal, lens dependent"
+          },
+          {
+            "id": "360-vision-predator-dualview",
+            "value": "66.45-1.88 (PTZ), 90-32 (overview)"
+          }
+        ],
+        "explicit_multi": [
+          {
+            "id": "3xlogic-vx-10m28-dual-od-iaw",
+            "value": "2.8mm: 102.4 horizontal, 77.4 vertical, 125.5 diagonal; 4mm: 82.3 horizontal, 58.8 vertical, 106.6 diagonal"
+          },
+          {
+            "id": "abus-ipca54581b",
+            "value": "84 horizontal / 43 vertical (optical), 50 horizontal (thermal)"
+          },
+          {
+            "id": "abus-ipca64581d",
+            "value": "39.5 horizontal (visible), 18 horizontal (thermal)"
+          }
+        ],
+        "bare_single": [
+          {
+            "id": "3xlogic-vx-12m-360-iaw",
+            "value": "360 panoramic"
+          },
+          {
+            "id": "3xlogic-vx-6m-360-iaw",
+            "value": "360 panoramic"
+          },
+          {
+            "id": "abus-ipcs24500",
+            "value": "360"
+          }
+        ],
+        "explicit_range": [
+          {
+            "id": "3xlogic-vx-20m-surround-od-raw",
+            "value": "51 to 93 horizontal (per sensor)"
+          },
+          {
+            "id": "3xlogic-vx-20m-surround-od-riaw",
+            "value": "51 to 93 horizontal (per sensor)"
+          },
+          {
+            "id": "3xlogic-vx-2m-id-riaw",
+            "value": "35 to 96 horizontal"
+          }
+        ],
+        "pan_tilt_only": [
+          {
+            "id": "abus-ppic42520",
+            "value": "355 pan / 90 tilt"
+          },
+          {
+            "id": "abus-ppic42520b",
+            "value": "355 pan / 90 tilt"
+          },
+          {
+            "id": "amcrest-ip2m-841b-v3",
+            "value": "90; pan 360, tilt 90"
+          }
+        ],
+        "diagonal_only": [
+          {
+            "id": "abus-tvip42562",
+            "value": "111 diagonal"
+          },
+          {
+            "id": "adt-command-indoor-cam",
+            "value": "124 diagonal"
+          },
+          {
+            "id": "amcrest-ad410-doorbell",
+            "value": "163 diagonal (head-to-toe)"
+          }
+        ],
+        "no_number": [
+          {
+            "id": "dahua-ipc-hum8241e-e1",
+            "value": "depends on separate lens unit"
+          },
+          {
+            "id": "dahua-ipc-hum8241e-e2",
+            "value": "depends on separate lens units"
+          },
+          {
+            "id": "dahua-ipc-hum8441e-e2",
+            "value": "depends on separate lens units"
+          }
+        ]
+      }
+    },
+    "temperature": {
+      "filled": 25921,
+      "categories": {
+        "range": 25196,
+        "qualified_or_multi": 724,
+        "reversed": 1
+      },
+      "clean_plausible": 25174,
+      "implausible": [
+        {
+          "id": "axis-q2901-e",
+          "value": "-40 to 550",
+          "low": -40.0,
+          "high": 550.0
+        },
+        {
+          "id": "hikvision-ds-2cd6924f-ihs-c",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6924f-lhs-c",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6944f-ihs-c",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6944f-lhs-c",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6984f-ar",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6984f-ihs-nfc",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6984f-ihsac-nfc",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6984f-lhs-nfc",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6984f-lhsac-nfc",
+          "value": "0 to 355",
+          "low": 0.0,
+          "high": 355.0
+        },
+        {
+          "id": "hikvision-ds-2cd6d42fwd-is",
+          "value": "-90 to 90",
+          "low": -90.0,
+          "high": 90.0
+        },
+        {
+          "id": "hikvision-ds-2td6537g-25h4lx-w",
+          "value": "0 to 360",
+          "low": 0.0,
+          "high": 360.0
+        },
+        {
+          "id": "hikvision-ds-2td653bg-75zh4lx-w",
+          "value": "0 to 360",
+          "low": 0.0,
+          "high": 360.0
+        },
+        {
+          "id": "hikvision-ds-2xe9440f-izhrs-tdl150-ch4",
+          "value": "-90 to 90",
+          "low": -90.0,
+          "high": 90.0
+        },
+        {
+          "id": "hikvision-ids-2df8425bxr-a-t5-b",
+          "value": "1 to 150",
+          "low": 1.0,
+          "high": 150.0
+        },
+        {
+          "id": "hikvision-ids-2df8425nxr-af-t5-b",
+          "value": "1 to 150",
+          "low": 1.0,
+          "high": 150.0
+        },
+        {
+          "id": "hikvision-ids-2df8432bxr-a-t5-b",
+          "value": "1 to 210",
+          "low": 1.0,
+          "high": 210.0
+        },
+        {
+          "id": "hikvision-ids-2dp9c16425-cx-p5f-316l",
+          "value": "1 to 300",
+          "low": 1.0,
+          "high": 300.0
+        },
+        {
+          "id": "hikvision-ids-2se7c124iw-s5",
+          "value": "1 to 160",
+          "low": 1.0,
+          "high": 160.0
+        },
+        {
+          "id": "hikvision-ids-2se7p124mw-d-glt-r16-40xf1",
+          "value": "1 to 160",
+          "low": 1.0,
+          "high": 160.0
+        },
+        {
+          "id": "sunell-sn-chp8650jan-z30-s-f",
+          "value": "-20 to 150",
+          "low": -20.0,
+          "high": 150.0
+        },
+        {
+          "id": "sunell-sn-chp8650jan-z30-s-s",
+          "value": "0 to 250",
+          "low": 0.0,
+          "high": 250.0
+        }
+      ],
+      "examples": {
+        "range": [
+          {
+            "id": "2n-ip-base",
+            "value": "-40 to 55"
+          },
+          {
+            "id": "2n-ip-vario",
+            "value": "-20 to 55"
+          },
+          {
+            "id": "360-vision-affiniti-hd",
+            "value": "-20 to 60"
+          }
+        ],
+        "qualified_or_multi": [
+          {
+            "id": "arecont-vision-av2856dnir",
+            "value": "-20 to +50 (-S), -5 to +50 (-F)"
+          },
+          {
+            "id": "arecont-vision-av5856dnir",
+            "value": "-20 to +50 (-S), -5 to +50 (-F)"
+          },
+          {
+            "id": "arecont-vision-av8856dnir",
+            "value": "-20 to +50 (-S), -5 to +50 (-F)"
+          }
+        ],
+        "reversed": [
+          {
+            "id": "rvi-cfg42-54f28-s-rev-d1",
+            "value": "-45 to -55"
+          }
+        ]
+      }
+    },
+    "dimensions": {
+      "filled": 24051,
+      "categories": {
+        "clean_3axis_mm": 9784,
+        "ambiguous_2axis": 2601,
+        "other": 3539,
+        "diameter_axis_mm": 7376,
+        "axis_labeled_3axis_mm": 275,
+        "imperial_or_mixed": 170,
+        "multiple_variants": 300,
+        "single_diameter": 6
+      },
+      "strict_total": 17435,
+      "strict_pct_of_filled": 72.49,
+      "question_mark_examples": [
+        {
+          "id": "alibi-ns1002vr",
+          "value": "112 ? x 81 H mm"
+        },
+        {
+          "id": "alibi-ns1004vr",
+          "value": "112 ? x 81 H mm"
+        },
+        {
+          "id": "alibi-ns1008hdmi",
+          "value": "? 119 × 89 mm"
+        },
+        {
+          "id": "alibi-ns1012vr",
+          "value": "112 ? x 81 H mm"
+        },
+        {
+          "id": "alibi-ns1014vr",
+          "value": "112 ? x 81 H mm"
+        },
+        {
+          "id": "alibi-ns1022r",
+          "value": "127 ? x 97 H mm"
+        },
+        {
+          "id": "alibi-ns1034r",
+          "value": "127 ? x 97 H mm"
+        },
+        {
+          "id": "alibi-ns1102vr",
+          "value": "112 ? x 81 H mm"
+        },
+        {
+          "id": "alibi-ns2036vr",
+          "value": "? 4.4? × 3.2? mm"
+        },
+        {
+          "id": "alibi-ns2036vrb",
+          "value": "? 4.4? × 3.2? mm"
+        }
+      ],
+      "examples": {
+        "clean_3axis_mm": [
+          {
+            "id": "2n-ip-base",
+            "value": "229 x 109 x 31"
+          },
+          {
+            "id": "2n-ip-vario",
+            "value": "210 x 100 x 29"
+          },
+          {
+            "id": "3xlogic-vx-5m-ob-cl-riaw",
+            "value": "260 x 259 x 156"
+          }
+        ],
+        "ambiguous_2axis": [
+          {
+            "id": "3xlogic-va-2mb-od-riwh",
+            "value": "252 x 96.7"
+          },
+          {
+            "id": "3xlogic-va-2md-od-riwh",
+            "value": "145 x 108.3"
+          },
+          {
+            "id": "3xlogic-vx-10m28-dual-od-iaw",
+            "value": "139 x 79.5"
+          }
+        ],
+        "other": [
+          {
+            "id": "abus-hdcc32502",
+            "value": "Ø 90 x 83 x 80"
+          },
+          {
+            "id": "abus-hdcc35500",
+            "value": "Ø 90 x 83 x 80"
+          },
+          {
+            "id": "acti-q113",
+            "value": "75 x 100.33 x 30 x 22 x 32 x 21.22"
+          }
+        ],
+        "diameter_axis_mm": [
+          {
+            "id": "abus-hdcc32561",
+            "value": "Ø 89.47 x 68.2"
+          },
+          {
+            "id": "abus-hdcc35560",
+            "value": "Ø 90 x 79.37"
+          },
+          {
+            "id": "abus-hdcc35561",
+            "value": "Ø 90 x 79.37"
+          }
+        ],
+        "axis_labeled_3axis_mm": [
+          {
+            "id": "acti-b22",
+            "value": "81 x 71 x 176 (W x H x D)"
+          },
+          {
+            "id": "acti-e48",
+            "value": "349 x 92 x 122 (W x H x D)"
+          },
+          {
+            "id": "acti-i24",
+            "value": "81 x 71 x 176 (W x H x D)"
+          }
+        ],
+        "imperial_or_mixed": [
+          {
+            "id": "acti-b59",
+            "value": "(Ø x H): 149.10 mm x 43.00mm (5.9\" x 1.7\")"
+          },
+          {
+            "id": "alibi-fb21-uai",
+            "value": "6.1” × 2.5” × 2.5” mm"
+          },
+          {
+            "id": "alibi-fd22-va",
+            "value": "Ø4.3” x 3.3” mm"
+          }
+        ],
+        "multiple_variants": [
+          {
+            "id": "acti-q112-k1",
+            "value": "main unit 75 x 100.33 x 30; lens unit 26 (dia.) x 55.52"
+          },
+          {
+            "id": "acti-q13-k1",
+            "value": "Main unit 75 x 100.33 x 30; lens unit 56 dia x 84.16"
+          },
+          {
+            "id": "american-dynamics-ifs05-b31-oib4",
+            "value": "Ø91 x 352.5 (with back box, without sunshield)"
+          }
+        ],
+        "single_diameter": [
+          {
+            "id": "bosch-ndn-265-pio",
+            "value": "Ø145"
+          },
+          {
+            "id": "dahua-hac-hdw1500tm-a-poc",
+            "value": "Φ106"
+          },
+          {
+            "id": "honeywell-hc10wb2r1",
+            "value": "Ø182 mm"
+          }
+        ]
+      }
+    },
+    "lens": {
+      "filled": 26605,
+      "categories": {
+        "single": 11797,
+        "range": 11236,
+        "multi_or_channel": 3194,
+        "no_numeric": 110,
+        "unparsed": 268
+      },
+      "strict_total": 23033,
+      "strict_pct_of_filled": 86.57,
+      "varifocal_conflicts": {
+        "single_but_varifocal_true": 162,
+        "range_but_varifocal_false": 75
+      },
+      "varifocal_missing": {
+        "single": 1732,
+        "range": 256
+      },
+      "examples": {
+        "single": [
+          {
+            "id": "2n-ip-vario",
+            "value": "3.11"
+          },
+          {
+            "id": "3xlogic-vx-12m-360-iaw",
+            "value": "1.5mm"
+          },
+          {
+            "id": "3xlogic-vx-5m28-md-iaw",
+            "value": "2.8mm"
+          }
+        ],
+        "range": [
+          {
+            "id": "360-vision-affiniti-hd",
+            "value": "3-9"
+          },
+          {
+            "id": "360-vision-affiniti2",
+            "value": "6.8-190.4"
+          },
+          {
+            "id": "360-vision-eclipse-hd",
+            "value": "4.3-129"
+          }
+        ],
+        "multi_or_channel": [
+          {
+            "id": "360-vision-predator-dualview",
+            "value": "4.25-170 (PTZ) / 3-9 (overview)"
+          },
+          {
+            "id": "3xlogic-vx-10m28-dual-od-iaw",
+            "value": "2.8mm + 2.8mm"
+          },
+          {
+            "id": "abus-ipca64581d",
+            "value": "9.7 thermal / 8 visible"
+          }
+        ],
+        "no_numeric": [
+          {
+            "id": "adt-command-indoor-cam",
+            "value": "Fixed"
+          },
+          {
+            "id": "adt-command-outdoor-cam",
+            "value": "Fixed"
+          },
+          {
+            "id": "amcrest-ad410-doorbell",
+            "value": "Fixed"
+          }
+        ],
+        "unparsed": [
+          {
+            "id": "annke-i61dq",
+            "value": "2.8mm per lens"
+          },
+          {
+            "id": "annke-wcd1012-i91cs",
+            "value": "12X optical zoom"
+          },
+          {
+            "id": "autodome-ip-5000-hd",
+            "value": "30x zoom"
+          }
+        ]
+      }
+    },
+    "ip_rating": {
+      "categories": {
+        "single_valid": 23790,
+        "absent": 5562,
+        "conditional_or_nonstandard": 261,
+        "multi_valid": 605
+      },
+      "examples": {
+        "single_valid": [
+          {
+            "id": "2n-ip-base",
+            "value": "IP65"
+          },
+          {
+            "id": "2n-ip-vario",
+            "value": "IP53"
+          },
+          {
+            "id": "360-vision-affiniti-hd",
+            "value": "IP67"
+          },
+          {
+            "id": "360-vision-affiniti2",
+            "value": "IP67"
+          },
+          {
+            "id": "360-vision-eclipse-hd",
+            "value": "IP65"
+          }
+        ],
+        "conditional_or_nonstandard": [
+          {
+            "id": "aqara-video-doorbell-g4",
+            "value": "IPX3"
+          },
+          {
+            "id": "arecont-vision-av2856dnir",
+            "value": "IP66 (-S models)"
+          },
+          {
+            "id": "arecont-vision-av5856dnir",
+            "value": "IP66 (-S models)"
+          },
+          {
+            "id": "arecont-vision-av8856dnir",
+            "value": "IP66 (-S models)"
+          },
+          {
+            "id": "avigilon-h5a-3mh-120-15mp",
+            "value": "IP66/IP67 (surface & pendant mount); IP5X dust-only (in-ceiling mount)"
+          }
+        ],
+        "multi_valid": [
+          {
+            "id": "avigilon-h4a-thc-bo12-0-33mp",
+            "value": "IP66/IP67"
+          },
+          {
+            "id": "avigilon-h4a-thc-bo24-0-33mp",
+            "value": "IP66/IP67"
+          },
+          {
+            "id": "avigilon-h4a-thc-bo50-0-33mp",
+            "value": "IP66/IP67"
+          },
+          {
+            "id": "avigilon-h4ptz-dp30-2mp",
+            "value": "IP66/IP67"
+          },
+          {
+            "id": "avigilon-h4ptz-dp45-1mp",
+            "value": "IP66/IP67"
+          }
+        ]
+      }
+    },
+    "ik_rating": {
+      "categories": {
+        "valid": 10281,
+        "absent": 19937
+      }
+    },
+    "weight_g": {
+      "present": 23929,
+      "non_numeric": 0,
+      "min_g": 12.2,
+      "max_g": 100000,
+      "over_50kg": 45,
+      "under_10g": 0
+    },
+    "resolution": {
+      "megapixels_present": 30218,
+      "width_height_present": 27453,
+      "label_present": 28371,
+      "megapixels_width_height_mismatch": 682,
+      "megapixels_over_200": [
+        {
+          "id": "dallmeier-panomera-s8-304-22-dn-area",
+          "megapixels": 304
+        }
+      ],
+      "mismatch_examples": [
+        {
+          "id": "3xlogic-vx-10m28-dual-od-iaw",
+          "megapixels": 10,
+          "width": 2592,
+          "height": 1944,
+          "calculated": 5.04
+        },
+        {
+          "id": "3xlogic-vx-20m-surround-od-raw",
+          "megapixels": 20,
+          "width": 2592,
+          "height": 1944,
+          "calculated": 5.04
+        },
+        {
+          "id": "3xlogic-vx-20m-surround-od-riaw",
+          "megapixels": 20,
+          "width": 2592,
+          "height": 1944,
+          "calculated": 5.04
+        },
+        {
+          "id": "3xlogic-vx-5m4-mb-iw",
+          "megapixels": 5,
+          "width": 2560,
+          "height": 1440,
+          "calculated": 3.69
+        },
+        {
+          "id": "3xlogic-vx-6m-360-iaw",
+          "megapixels": 6,
+          "width": 2592,
+          "height": 1944,
+          "calculated": 5.04
+        },
+        {
+          "id": "acti-a413",
+          "megapixels": 8,
+          "width": 4096,
+          "height": 2160,
+          "calculated": 8.85
+        },
+        {
+          "id": "acti-a813",
+          "megapixels": 3,
+          "width": 1920,
+          "height": 1080,
+          "calculated": 2.07
+        },
+        {
+          "id": "acti-a89",
+          "megapixels": 8,
+          "width": 4096,
+          "height": 2160,
+          "calculated": 8.85
+        }
+      ]
+    }
+  },
+  "nvrs": {
+    "total": 4544,
+    "unique_ids": 4544,
+    "duplicate_ids": 0,
+    "brands": 97,
+    "top_brands": [
+      [
+        "Hikvision",
+        283
+      ],
+      [
+        "Hanwha",
+        224
+      ],
+      [
+        "KBVision",
+        184
+      ],
+      [
+        "Uniview",
+        179
+      ],
+      [
+        "InVid Tech",
+        175
+      ],
+      [
+        "LTS",
+        138
+      ],
+      [
+        "TVT Digital",
+        133
+      ],
+      [
+        "Honeywell",
+        124
+      ],
+      [
+        "CP Plus",
+        121
+      ],
+      [
+        "IDIS",
+        109
+      ]
+    ],
+    "kinds": {
+      "hybrid": 936,
+      "nvr": 3296,
+      "dvr": 312
+    },
+    "required_missing": {
+      "id": 0,
+      "brand": 0,
+      "model": 0,
+      "kind": 0,
+      "channels": 208,
+      "sources": 0,
+      "last_verified": 0
+    },
+    "empty_channels": 208,
+    "empty_channels_ids": [
+      "avigilon-envr1",
+      "avigilon-es-rugged-8-port",
+      "avigilon-hdva3x-8-port",
+      "avigilon-hdva3x-pro-16-port",
+      "avigilon-hdva3x-pro-24-port",
+      "avigilon-hdva3xl-8-port",
+      "avigilon-hdva3xl-pro-24-port",
+      "avigilon-nvr4-value",
+      "avigilon-nvr4x-premium-192-217tb",
+      "avigilon-nvr4x-premium-64-157tb",
+      "avigilon-nvr4x-standard",
+      "avigilon-nvr5-premium-192-224tb",
+      "avigilon-nvr5-premium-252-432tb",
+      "avigilon-nvr5-premium-96-160tb",
+      "avigilon-nvr5-premium-fips",
+      "avigilon-nvr5-standard",
+      "avigilon-nvr5x-workstation",
+      "avtron-at-0808v4-qhd-hr",
+      "bolide-svr9532h-ndaa",
+      "brickcom-nr-4208-plus",
+      "brickcom-nr-4216-plus",
+      "brickcom-nr-8216-rm-plus",
+      "brickcom-nr-8216-rm",
+      "brickcom-nr-8232-rm-plus",
+      "brickcom-nr-8364-rm-plus",
+      "comelit-ipnvr008a08pa",
+      "comelit-srv-stg016a",
+      "comelit-srv-stg024a",
+      "comelit-srv-vms500b",
+      "d-link-dnr-322l",
+      "d-link-dnr-f5108",
+      "d-link-dnr-f5232-m8",
+      "d-link-dnr-f5864-m8",
+      "digital-watchdog-dw-bjai2rxxt",
+      "digital-watchdog-dw-bjaidx",
+      "digital-watchdog-dw-bjaihdx5",
+      "digital-watchdog-dw-bjaihdx7",
+      "digital-watchdog-dw-bjaimtxxt",
+      "digital-watchdog-dw-bjaipxxtr",
+      "digital-watchdog-dw-bjairxxt",
+      "digital-watchdog-dw-bjaitxxtr",
+      "digital-watchdog-dw-bjdx11xxt-lx",
+      "digital-watchdog-dw-bjdx31xxt",
+      "digital-watchdog-dw-bjdx51xxt",
+      "digital-watchdog-dw-bjdx71xxt",
+      "digital-watchdog-dw-bjmaipxxtr-lx",
+      "digital-watchdog-dw-bjmt31xxt",
+      "digital-watchdog-dw-bjmt51xxt",
+      "digital-watchdog-dw-bjmt71xxt",
+      "digital-watchdog-dw-bjmx",
+      "digital-watchdog-dw-bjp1uxt",
+      "digital-watchdog-dw-bjp2uxt",
+      "digital-watchdog-dw-bjpr2uxt",
+      "digital-watchdog-dw-bjrr2pxxt",
+      "digital-watchdog-dw-bjrr2uxxt",
+      "digital-watchdog-dw-bjrr2yxxt",
+      "digital-watchdog-dw-bjt71xxt",
+      "digital-watchdog-dw-bjtr715xxt",
+      "digital-watchdog-dw-bjx2u",
+      "eagle-eye-networks-cmvr-426-plus",
+      "ganz-dt-1x-xtb",
+      "ganz-znr-1u",
+      "ganz-znr-mini-ultra",
+      "ganz-znr-mini",
+      "ganz-znr-miniip",
+      "genetec-sv-1041e-rs2",
+      "genetec-sv-1041e-t3",
+      "genetec-sv-4041ex-r6s",
+      "genetec-svr-101a",
+      "genetec-svr-101ar",
+      "grundig-gd-rx-ac1416r",
+      "grundig-gd-rx-ac1432r",
+      "grundig-gd-rx-ap1408r",
+      "grundig-gd-rx-ap1416r",
+      "grundig-gd-rx-ap2424r",
+      "grundig-gd-rx-ap2432r",
+      "grundig-gd-rx-ap2496r",
+      "grundig-gd-rx-ap3448r",
+      "grundig-gd-rx-ap3464r",
+      "grundig-gd-rx-ap3496r",
+      "hanwha-brs-12bay-hserver",
+      "hanwha-brs-12bay-server",
+      "hanwha-brs-36bay-hserver",
+      "hanwha-brs-4bay-server",
+      "hanwha-pro-108-series",
+      "hanwha-pro-108x-series",
+      "hanwha-prp-104-series",
+      "hanwha-taw-4000h16",
+      "hanwha-wrn-1632",
+      "hanwha-wrn-1632s",
+      "hanwha-wrn-2010s",
+      "hanwha-wrn-2110b1",
+      "hanwha-wrn-2110sb1",
+      "hanwha-wrn-816s",
+      "hanwha-wrr-5301",
+      "hanwha-wrr-5501",
+      "hanwha-wrr-p-e200s3",
+      "hanwha-wrr-p-e201l",
+      "hanwha-wrr-p-e201l2",
+      "hanwha-wrr-p-e204l",
+      "hanwha-wrr-p-e204s",
+      "hanwha-wrr-p-s202w1",
+      "hanwha-wrr-p-s204l2",
+      "hanwha-wrr-p-s206s",
+      "hanwha-wrr-p-s206s2",
+      "hanwha-wrr-q-a200w",
+      "hanwha-wrr-q-a201w",
+      "hanwha-wrt-3301",
+      "hanwha-wrt-5301",
+      "hanwha-wrt-p-3101l",
+      "hanwha-wrt-p-3102l",
+      "hanwha-wrt-p-5200w",
+      "hanwha-wrt-p-5201w",
+      "hanwha-wrt-p-5202l",
+      "hi-focus-hd-nvr-5208s",
+      "hiseeu-tz-nvr12vz",
+      "i-pro-k-nl404k",
+      "i-pro-k-nl408k",
+      "i-pro-k-nl416k",
+      "i-pro-nvr-dtl-1-16tb-80tb",
+      "i-pro-nvr-r-1-12tb",
+      "i-pro-nvr-r-1-36tb-60tb",
+      "i-pro-nvr-r-2-180tb-240tb",
+      "i-pro-nvr-r-2-336tb-500tb",
+      "i-pro-nvr-r-2-84tb-160tb",
+      "i-pro-nvr-rl-1-36tb-80tb",
+      "i-pro-nvr-rl-1-8tb-20tb",
+      "i-pro-nvr-rl-2-176tb-240tb",
+      "i-pro-nvr-rl-2-320tb-400tb",
+      "i-pro-nvr-rl-2-48tb-160tb",
+      "i-pro-nvr-sfl-1-4tb-20tb",
+      "idis-ir-100",
+      "idis-ir-300",
+      "idis-ir-300a",
+      "idis-ir-310",
+      "idis-ir-310d",
+      "imou-n236-16p",
+      "invid-tech-pn1a-16x16",
+      "invid-tech-pn1a-16x16f",
+      "invid-tech-pn3a-32fnh",
+      "invid-tech-sn1a-32x16tf",
+      "invid-tech-vn3a-uni",
+      "kbvision-kx-a4k8104pn2",
+      "kbvision-kx-cai4k8104n2-i2",
+      "kbvision-kx-cai4k8108n2-i2",
+      "kbvision-kx-cai4k8116n2-i2",
+      "kbvision-kx-dwai4k8832zn3-ei",
+      "kbvision-kx-fsv2000",
+      "lilin-nav08108a",
+      "lilin-nav08630",
+      "lilin-nav16108e",
+      "lilin-nav2036f",
+      "lilin-nav24072a",
+      "lilin-nav24108a",
+      "lilin-nvr404c",
+      "march-networks-8508-s",
+      "march-networks-8516-s",
+      "march-networks-8516-sr",
+      "march-networks-8532-s",
+      "march-networks-8704-s",
+      "march-networks-8708-s",
+      "march-networks-8724-v",
+      "march-networks-8732-r",
+      "march-networks-el08",
+      "march-networks-el16",
+      "march-networks-el24",
+      "march-networks-ridesafe-mt",
+      "march-networks-ridesafe-xt",
+      "march-networks-x0408",
+      "march-networks-x0412",
+      "march-networks-x1216r",
+      "march-networks-x1224r",
+      "march-networks-x1232r",
+      "milestone-husky-m20-hm20-2t-8p",
+      "milestone-husky-m20-hm20-4t-16",
+      "milestone-husky-m20-hm20-4t-16p",
+      "openeye-oe-mlx16",
+      "openeye-oe-mlx24",
+      "pelco-vxp-e",
+      "pelco-vxp-e2",
+      "pelco-vxp-e3",
+      "pelco-vxp-f",
+      "pelco-vxp-f2",
+      "pelco-vxp-p",
+      "pelco-vxp-p2",
+      "pelco-vxp-p3",
+      "pelco-vxs2-e",
+      "pelco-vxs2-t",
+      "pelco-vxs2b-e",
+      "pelco-vxs2b-r",
+      "pelco-vxs2b-t",
+      "pelco-vxs2c-e",
+      "pelco-vxs5300",
+      "qnap-qvp-21a",
+      "qnap-qvp-41a",
+      "qnap-qvp-63a",
+      "qnap-qvp-85a",
+      "sannce-n44wef",
+      "tvt-td-s316e-e",
+      "tvt-td-s324e-e",
+      "tvt-td-s324e2-e",
+      "urmet-1098-455",
+      "vicon-nera-1u22tf-n02",
+      "vicon-nera-2u180s-n02",
+      "vicon-viconnet-shadow-elite-2u-raid5-recording-server",
+      "vicon-vpk-12tbv7-r5",
+      "vicon-vpk-6tbv7-r5",
+      "vitek-vt-tmss24en"
+    ],
+    "empty_sources": 0,
+    "schema_validation": {
+      "available": true,
+      "invalid_records": 0,
+      "error_count": 0,
+      "error_categories": []
+    },
+    "extra_keys_vs_schema": [],
+    "last_verified_min": "2026-11-01",
+    "last_verified_max": "2026-11-28",
+    "release_vs_raw": {
+      "ids_equal": true,
+      "records_differing_only_by_extra_keys": true,
+      "raw_extra_keys": {
+        "added": 4544
+      },
+      "added_date_min": "2026-11-06",
+      "added_date_max": "2026-11-28"
+    }
+  },
+  "csv": {
+    "columns": 14,
+    "column_names": [
+      "id",
+      "brand",
+      "model",
+      "type",
+      "resolution_label",
+      "megapixels",
+      "sensor",
+      "field_of_view_deg",
+      "night_vision_type",
+      "ip_rating",
+      "ik_rating",
+      "two_way_audio",
+      "release_year",
+      "community_notes_count"
+    ],
+    "rows": 30218,
+    "unique_ids": 30218,
+    "ids_match_json": true
+  },
+  "upstream_claims": {
+    "readme": {
+      "claimed_cameras": 30218,
+      "claimed_brands": 239,
+      "matches_release": true
+    },
+    "coverage": {
+      "claimed_cameras": 24975,
+      "claimed_brands": 217,
+      "last_updated": "2026-09-25",
+      "camera_delta_vs_release": 5243,
+      "brand_delta_vs_release": 22
+    },
+    "release_metadata": {
+      "version": "2.38.0",
+      "tag": "v2.38.0",
+      "commit_sha": "41d32787190c409b3be7c9d5da59aaf0a3cf3908",
+      "camera_count": 30218,
+      "recorder_count": 4544,
+      "matches_camera_count": true,
+      "matches_recorder_count": true
+    }
+  },
+  "credential_scan": {
+    "method": "Targeted pattern scan over strings excluding top-level sources; values redacted and not recorded.",
+    "cameras": {
+      "records_with_match": 402,
+      "fields": {
+        "configs": 372,
+        "features": 29,
+        "community_notes": 2,
+        "release_notes": 11
+      }
+    },
+    "nvrs": {
+      "records_with_match": 3,
+      "fields": {
+        "features": 3
+      }
+    },
+    "camera_configs_present": 23637,
+    "camera_config_url_strings": 36631,
+    "source_urls_with_userinfo": 0
+  },
+  "checks": {
+    "release_asset_digests_match": true,
+    "release_member_checksums_match": true,
+    "camera_count_matches_metadata": true,
+    "recorder_count_matches_metadata": true,
+    "csv_ids_match_json": true,
+    "camera_ids_unique": true,
+    "camera_id_pattern_valid": true,
+    "brand_model_exact_duplicates_absent": false,
+    "brand_model_normalized_duplicates_absent": false,
+    "published_schema_accepts_all_release_records": false,
+    "extended_schema_accepts_all_release_records": true,
+    "all_cameras_have_sources": false,
+    "all_nvrs_have_sources": true,
+    "release_nvr_ids_match_raw": true,
+    "release_nvr_values_match_raw": true
+  },
+  "verdict": {
+    "checksum_and_count_integrity": true,
+    "schema_integrity_with_extended_release_schema": true,
+    "catalogue_unique_ids": true,
+    "provenance_complete": false,
+    "import_approved": false,
+    "approval_reason": "CC0/trademark review (OD-011, B-009) and the import profile are unresolved"
+  }
+}
