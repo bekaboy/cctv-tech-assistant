@@ -125,12 +125,6 @@ jobs:
       - name: Run unit tests
         run: pnpm test:unit
 
-      - name: Upload coverage
-        uses: codecov/codecov-action@v3
-        with:
-          files: ./coverage/lcov.info
-          fail_ci_if_error: false
-
   database-migration:
     name: Database Migration
     needs: install
@@ -142,7 +136,8 @@ jobs:
           POSTGRES_USER: cctv
           POSTGRES_PASSWORD: cctv
           POSTGRES_DB: cctv_test
-        ports: 5432:5432
+        ports:
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U cctv -d cctv_test"
           --health-interval 10s
@@ -304,8 +299,10 @@ jobs:
 
       - name: Run Snyk
         uses: snyk/actions/node@master
-        if: ${{ secrets.SNYK_TOKEN != '' }}
+        if: ${{ vars.SNYK_ENABLED == 'true' }}
         continue-on-error: true
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           command: test
           args: --severity-threshold=high

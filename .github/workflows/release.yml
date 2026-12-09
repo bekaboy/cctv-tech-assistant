@@ -1,26 +1,30 @@
-name: Release
+name: Release Preflight
+
+# This workflow only verifies that a tagged commit passes the current gates.
+# It does not build a signed APK, publish an admin PWA, publish npm packages,
+# or create a GitHub release. Those steps need real artifacts and signing
+# authority first. See docs/progress.md for the current blockers.
 
 on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 env:
   NODE_VERSION: "20"
   PNPM_VERSION: "9"
 
 jobs:
-  release:
-    name: Create Release
+  preflight:
+    name: Release Gate Preflight
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v3
@@ -32,7 +36,6 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "pnpm"
-          registry-url: "https://registry.npmjs.org"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -40,35 +43,24 @@ jobs:
       - name: Generate Prisma Client
         run: pnpm db:generate
 
-      - name: Build all
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint and format
+        run: |
+          pnpm lint
+          pnpm format:check
+
+      - name: Unit tests
+        run: pnpm test:unit
+
+      - name: Build
         run: pnpm build
 
-      - name: Run tests
-        run: pnpm test
+      - name: Design and contrast gates
+        run: |
+          pnpm check:contrast
+          SCAN_ALL=1 pnpm check:design
 
-      - name: Create changelog
-        run: pnpm changeset version
-
-      - name: Publish packages
-        run: pnpm changeset publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-
-      - name: Build Android APK
-        run: pnpm --filter @cctv/mobile build:android
-        env:
-          EAS_PROJECT_ID: ${{ secrets.EAS_PROJECT_ID }}
-          EXPO_OWNER: ${{ secrets.EXPO_OWNER }}
-
-      - name: Build Admin PWA
-        run: pnpm --filter @cctv/admin build
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          files: |
-            apps/mobile/*.apk
-            apps/admin/dist.zip
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check documentation links
+        run: pnpm docs:links
