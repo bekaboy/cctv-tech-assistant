@@ -9,12 +9,12 @@
 
 ## 1. Environments
 
-| Environment | Host | Data | Access |
-|---|---|---|---|
-| Local | Developer machine | Synthetic | Developer |
-| CI | Ephemeral runners | Fixtures | CI |
-| Pilot | Oracle ARM VM | Real pilot data under reviewed notice | Ops + pilot orgs |
-| Production | Paid/contracted host | Paying customers | Blocked |
+| Environment | Host                 | Data                                  | Access           |
+| ----------- | -------------------- | ------------------------------------- | ---------------- |
+| Local       | Developer machine    | Synthetic                             | Developer        |
+| CI          | Ephemeral runners    | Fixtures                              | CI               |
+| Pilot       | Oracle ARM VM        | Real pilot data under reviewed notice | Ops + pilot orgs |
+| Production  | Paid/contracted host | Paying customers                      | Blocked          |
 
 Separate databases, buckets, secrets, domains. No production data locally.
 
@@ -190,13 +190,13 @@ Before paid customers:
 
 ## 10. Contacts and ownership
 
-| Role | Name | Contact |
-|---|---|---|
-| Product owner | TBD | TBD |
-| Ops/on-call | TBD | TBD |
-| Security | TBD | TBD |
-| Legal/privacy | TBD | TBD |
-| Oracle account | TBD | TBD |
+| Role           | Name | Contact |
+| -------------- | ---- | ------- |
+| Product owner  | TBD  | TBD     |
+| Ops/on-call    | TBD  | TBD     |
+| Security       | TBD  | TBD     |
+| Legal/privacy  | TBD  | TBD     |
+| Oracle account | TBD  | TBD     |
 
 No contact is invented; fill before pilot.
 

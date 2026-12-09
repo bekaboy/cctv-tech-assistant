@@ -5,7 +5,9 @@
 **Version:** 0.2 - blueprint for review  
 **Date:** 2026-12-07  
 **Status:** Pre-code. All screens and flows are proposed until validated with technicians and approved.  
-**Precedence:** [DESIGN.md](../../DESIGN.md) is the binding visual contract; [ui-execution-spec.md](ui-execution-spec.md) is the binding screen-execution contract. Where this blueprint conflicts with either, they win. Banned patterns from earlier drafts have been removed.
+**Precedence:** [DESIGN.md](../../DESIGN.md) is the binding visual contract;
+[ui-execution-spec.md](ui-execution-spec.md) is the binding screen-execution contract. Where this blueprint conflicts
+with either, they win. Banned patterns from earlier drafts have been removed.
 
 ---
 
@@ -13,7 +15,8 @@
 
 Design a **field instrument**, not a dashboard that happens to run on a phone.
 
-The technician is often standing on a ladder, holding a camera, wearing gloves, working in bright sun or a dark ceiling void, and may have no usable connection. The interface must:
+The technician is often standing on a ladder, holding a camera, wearing gloves, working in bright sun or a dark ceiling
+void, and may have no usable connection. The interface must:
 
 - Make the next action obvious.
 - Survive interruption and resume without losing work.
@@ -22,7 +25,8 @@ The technician is often standing on a ladder, holding a camera, wearing gloves, 
 - Use evidence capture as a first-class interaction, not a hidden attachment field.
 - Avoid decorative complexity that slows field work.
 
-The design quality bar is professional utility: clear hierarchy, strong contrast, predictable navigation, large touch targets, and calm handling of failure.
+The design quality bar is professional utility: clear hierarchy, strong contrast, predictable navigation, large touch
+targets, and calm handling of failure.
 
 ---
 
@@ -30,49 +34,59 @@ The design quality bar is professional utility: clear hierarchy, strong contrast
 
 ### 2.1 One job, one thread
 
-Every screen answers: **which job am I in, which stage, and what happens next?** Features never feel like separate apps. Survey answers feed design; design feeds quote; quote feeds install; install feeds commissioning; commissioning feeds handover and maintenance.
+Every screen answers: **which job am I in, which stage, and what happens next?** Features never feel like separate apps.
+Survey answers feed design; design feeds quote; quote feeds install; install feeds commissioning; commissioning feeds
+handover and maintenance.
 
 ### 2.2 Evidence has a shape
 
-Photos, measurements, signatures, and notes look different. A measured value shows a unit and method. A declared statement is labelled as declared. An imported specification shows its source. A missing field says "Unknown". The interface must never make a guess look like a measurement.
+Photos, measurements, signatures, and notes look different. A measured value shows a unit and method. A declared
+statement is labelled as declared. An imported specification shows its source. A missing field says "Unknown". The
+interface must never make a guess look like a measurement.
 
 ### 2.3 Progressive depth
 
-The common path is short. Advanced inputs are available without cluttering the first screen. A technician can complete a small job with defaults and open "Assumptions" or "Advanced" when needed.
+The common path is short. Advanced inputs are available without cluttering the first screen. A technician can complete a
+small job with defaults and open "Assumptions" or "Advanced" when needed.
 
 ### 2.4 Offline is visible, not embarrassing
 
-Local-only, pending, syncing, synced, failed, and conflict states are ordinary text-and-dot states and sheets. The app does not pretend to be online, and it does not block field work because the network is absent.
+Local-only, pending, syncing, synced, failed, and conflict states are ordinary text-and-dot states and sheets. The app
+does not pretend to be online, and it does not block field work because the network is absent.
 
 ### 2.5 Bilingual by construction
 
-Amharic and English share one layout system. Nothing is designed in English and "translated later". Text containers wrap, technical names stay exact, and the Ethiopic font is part of the component system, not a special case.
+Amharic and English share one layout system. Nothing is designed in English and "translated later". Text containers
+wrap, technical names stay exact, and the Ethiopic font is part of the component system, not a special case.
 
 ### 2.6 Safety before cleverness
 
-Network and configuration guidance defaults to read-only. Destructive or security-weakening actions require explicit confirmation, scope, and explanation. The product never recommends exposing a camera or NVR directly to the public internet.
+Network and configuration guidance defaults to read-only. Destructive or security-weakening actions require explicit
+confirmation, scope, and explanation. The product never recommends exposing a camera or NVR directly to the public
+internet.
 
 ### 2.7 Field calm
 
-No noisy charts, no confetti, no fake progress. Success is a clear completed state with evidence, not an animation. Errors say what happened, what was preserved, and what to do next.
+No noisy charts, no confetti, no fake progress. Success is a clear completed state with evidence, not an animation.
+Errors say what happened, what was preserved, and what to do next.
 
 ---
 
 ## 3. Contexts of use
 
-| Context | Design implication |
-|---|---|
+| Context              | Design implication                                                      |
+| -------------------- | ----------------------------------------------------------------------- |
 | Bright outdoor light | High contrast, large type, avoid pale gray text, strong primary buttons |
-| Dark ceiling/riser | Dark theme support, torch shortcut, avoid pure-white flashes |
-| Gloves | 48 dp minimum targets, generous spacing, no tiny steppers |
-| One hand | Primary actions in lower thumb zone, bottom sheets for quick tasks |
-| Interrupted work | Autosave, resume state, background upload, no modal traps |
-| Poor connectivity | Local-first states, explicit sync, no spinner-only screens |
-| Customer present | Professional summary/report views, no internal cost visible |
-| Team review | Clear version, reviewer comments, approval state |
-| Low-end device | Lightweight screens, compressed images, no heavy animation |
-| Amharic reader | Ethiopic font, 1.5-1.6 line height, longer labels, no RTL |
-| English reader | Same information architecture; technical terms unchanged |
+| Dark ceiling/riser   | Dark theme support, torch shortcut, avoid pure-white flashes            |
+| Gloves               | 48 dp minimum targets, generous spacing, no tiny steppers               |
+| One hand             | Primary actions in lower thumb zone, bottom sheets for quick tasks      |
+| Interrupted work     | Autosave, resume state, background upload, no modal traps               |
+| Poor connectivity    | Local-first states, explicit sync, no spinner-only screens              |
+| Customer present     | Professional summary/report views, no internal cost visible             |
+| Team review          | Clear version, reviewer comments, approval state                        |
+| Low-end device       | Lightweight screens, compressed images, no heavy animation              |
+| Amharic reader       | Ethiopic font, 1.5-1.6 line height, longer labels, no RTL               |
+| English reader       | Same information architecture; technical terms unchanged                |
 
 ---
 
@@ -82,15 +96,16 @@ No noisy charts, no confetti, no fake progress. Success is a clear completed sta
 
 Five bottom tabs:
 
-| Tab | Purpose |
-|---|---|
-| **Today** | What needs attention now: next actions, due maintenance, reviews, sync status, quick create |
-| **Jobs** | Search, filter, and open job files across stages |
-| **Equipment** | Search the catalogue, scan a label/QR, review specifications and compatibility |
-| **Tools** | Calculators, design helpers, fault finder (later), diagnostics (later) |
-| **More** | Organization, team, language, devices, reports, help, settings, version |
+| Tab           | Purpose                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| **Today**     | What needs attention now: next actions, due maintenance, reviews, sync status, quick create |
+| **Jobs**      | Search, filter, and open job files across stages                                            |
+| **Equipment** | Search the catalogue, scan a label/QR, review specifications and compatibility              |
+| **Tools**     | Calculators, design helpers, fault finder (later), diagnostics (later)                      |
+| **More**      | Organization, team, language, devices, reports, help, settings, version                     |
 
-A global **+** action is available from Today and Jobs for "New job", "New customer", and "Quick survey". It must not float over critical controls or the keyboard.
+A global **+** action is available from Today and Jobs for "New job", "New customer", and "Quick survey". It must not
+float over critical controls or the keyboard.
 
 ### 4.2 Navigation map
 
@@ -167,11 +182,14 @@ More
 1. **Language selection** - Amharic / English, with the device locale suggested but not forced.
 2. **Value orientation** - three short panels: job file, evidence-backed design, offline field use. Skippable.
 3. **Sign in / create account** - email/password proposed; phone is contact data. Social login is not required.
-4. **Organization setup** - create a new organization or accept an invitation. Organization name, country (Ethiopia default), and timezone.
+4. **Organization setup** - create a new organization or accept an invitation. Organization name, country (Ethiopia
+   default), and timezone.
 5. **Role and profile** - name, phone (optional), role/title, profile photo optional.
-6. **Device registration** - generate installation key, register with backend, show device name. Explain device/session management.
+6. **Device registration** - generate installation key, register with backend, show device name. Explain device/session
+   management.
 7. **Permissions** - camera, notifications (optional), files. Request in context later where possible.
-8. **First job** - create a job, open a demo job, or import a customer. Demo data is clearly labelled and never mistaken for real work.
+8. **First job** - create a job, open a demo job, or import a customer. Demo data is clearly labelled and never mistaken
+   for real work.
 
 ### 5.2 Rules
 
@@ -217,7 +235,8 @@ Each job row shows:
 - Sync/offline state if not synced.
 - Risk flags: missing survey, failed test, quote expired.
 
-Filters: stage, assignee, customer, site, date, sync state, job type. Search covers reference, customer, site, and equipment model. Saved filters are v1.1.
+Filters: stage, assignee, customer, site, date, sync state, job type. Search covers reference, customer, site, and
+equipment model. Saved filters are v1.1.
 
 ### 7.2 Job detail
 
@@ -229,7 +248,8 @@ Filters: stage, assignee, customer, site, date, sync state, job type. Search cov
 
 **Stage rail**
 
-A horizontal, scrollable rail on phones; all stages visible on tablet. Completed stages show a check; current is highlighted; blocked stages show a lock with reason. The rail is navigation, not a progress decoration.
+A horizontal, scrollable rail on phones; all stages visible on tablet. Completed stages show a check; current is
+highlighted; blocked stages show a lock with reason. The rail is navigation, not a progress decoration.
 
 **Overview**
 
@@ -242,7 +262,8 @@ A horizontal, scrollable rail on phones; all stages visible on tablet. Completed
 
 **Section navigation**
 
-Overview, Survey, Design, Quote, Install, Commission, Handover, Maintain, Files, Activity. Sections appear according to job type and stage, but completed evidence remains accessible.
+Overview, Survey, Design, Quote, Install, Commission, Handover, Maintain, Files, Activity. Sections appear according to
+job type and stage, but completed evidence remains accessible.
 
 ### 7.3 Stage transition sheet
 
@@ -254,7 +275,8 @@ Overview, Survey, Design, Quote, Install, Commission, Handover, Maintain, Files,
 
 ### 7.4 Activity
 
-A readable timeline, not a raw audit dump: "Hanna added 3 survey photos", "Dawit approved commissioning with 1 exception", "Quote v2 issued". Technical audit detail is available to authorized users.
+A readable timeline, not a raw audit dump: "Hanna added 3 survey photos", "Dawit approved commissioning with 1
+exception", "Quote v2 issued". Technical audit detail is available to authorized users.
 
 ---
 
@@ -270,7 +292,8 @@ A readable timeline, not a raw audit dump: "Hanna added 3 survey photos", "Dawit
 
 ### 8.2 Sections
 
-1. **Customer goals** - what the system must achieve, priorities, budget sensitivity (optional, no invented ranges), language for report.
+1. **Customer goals** - what the system must achieve, priorities, budget sensitivity (optional, no invented ranges),
+   language for report.
 2. **Site and access** - address, contact, access constraints, working hours, permits, safety notes.
 3. **Areas and camera positions** - room/zone, purpose, mounting surface/height, target, distance, obstructions, light.
 4. **Power** - source, outlets, UPS, circuit notes, cable route, isolation.
@@ -320,7 +343,8 @@ Two linked views:
 1. **Coverage** - camera purposes, positions, targets, lens/FOV, pixel density.
 2. **System sizing** - storage, bandwidth, PoE, UPS, materials.
 
-A top summary shows cameras designed, pass/marginal/fail/insufficient, total estimated storage, PoE load, and unresolved assumptions.
+A top summary shows cameras designed, pass/marginal/fail/insufficient, total estimated storage, PoE load, and unresolved
+assumptions.
 
 ### 9.2 Camera design row
 
@@ -335,13 +359,13 @@ A top summary shows cameras designed, pass/marginal/fail/insufficient, total est
 
 ### 9.3 Result presentation
 
-| State | Presentation | Meaning |
-|---|---|---|
-| Pass | "Pass" plus "Meets {purpose}" as plain text with a 6 px neutral dot | Meets selected threshold with stated assumptions |
-| Marginal | "Marginal" plus "Close to threshold"; review recommended | Within a configurable tolerance |
-| Fail | "Fail" plus "Below threshold"; explain what would change it | Does not meet selected purpose |
-| Insufficient data | "Insufficient data" plus "Needs sensor, lens, or target" | Cannot calculate honestly |
-| Exception | "Exception" plus "Accepted by {role}" and the reason | Authorized acceptance of a limitation |
+| State             | Presentation                                                        | Meaning                                          |
+| ----------------- | ------------------------------------------------------------------- | ------------------------------------------------ |
+| Pass              | "Pass" plus "Meets {purpose}" as plain text with a 6 px neutral dot | Meets selected threshold with stated assumptions |
+| Marginal          | "Marginal" plus "Close to threshold"; review recommended            | Within a configurable tolerance                  |
+| Fail              | "Fail" plus "Below threshold"; explain what would change it         | Does not meet selected purpose                   |
+| Insufficient data | "Insufficient data" plus "Needs sensor, lens, or target"            | Cannot calculate honestly                        |
+| Exception         | "Exception" plus "Accepted by {role}" and the reason                | Authorized acceptance of a limitation            |
 
 Never use color alone. Every state has words; no colored result boxes, chips, or badges.
 
@@ -377,7 +401,8 @@ A calculator workspace with:
 - "Save to job" and "Use in quote".
 - Revision indicator if inputs changed after saving.
 
-Calculator sheets use the numeric keypad, inline validation, and a persistent result summary. Errors are specific: "Retention must be at least 1 day", not "Invalid input".
+Calculator sheets use the numeric keypad, inline validation, and a persistent result summary. Errors are specific:
+"Retention must be at least 1 day", not "Invalid input".
 
 ### 9.7 Design gate
 
@@ -396,14 +421,17 @@ The Design gate shows:
 
 ### 10.1 Quote list
 
-Version, status, total ETB, validity date, customer decision, and last updated. Accepted/issued versions are visually distinct from drafts.
+Version, status, total ETB, validity date, customer decision, and last updated. Accepted/issued versions are visually
+distinct from drafts.
 
 ### 10.2 Quote editor
 
 - **Header:** customer/site, quote number, version, status, issue/valid-until dates.
 - **Scope summary:** copied from design but editable with a reason.
-- **Line items:** description, source design item, quantity, unit, unit price, line total. Group by equipment, labor, services, other.
-- **Totals:** subtotal, discount, tax (if configured), grand total. Tax is shown only when the organization has an approved rate; otherwise "Tax not configured" rather than zero-as-fact.
+- **Line items:** description, source design item, quantity, unit, unit price, line total. Group by equipment, labor,
+  services, other.
+- **Totals:** subtotal, discount, tax (if configured), grand total. Tax is shown only when the organization has an
+  approved rate; otherwise "Tax not configured" rather than zero-as-fact.
 - **Terms and assumptions:** editable template with required coverage/limitations language.
 - **Internal section:** cost/margin, permission-controlled, excluded from customer PDF.
 - **Actions:** save draft, preview, issue, duplicate to new version, record customer decision.
@@ -427,11 +455,13 @@ A sheet captures:
 - Signature or photo evidence where appropriate.
 - Note.
 
-The UI says **"Quote accepted - not a payment"** to prevent confusion while payments are deferred. No paid state, receipt, or subscription activation is implied.
+The UI says **"Quote accepted - not a payment"** to prevent confusion while payments are deferred. No paid state,
+receipt, or subscription activation is implied.
 
 ### 10.5 PDF preview
 
-A true preview of the customer document, with language switch. Internal cost is never in this view. A visible "Customer copy" label and generated report ID reduce mix-ups.
+A true preview of the customer document, with language switch. Internal cost is never in this view. A visible "Customer
+copy" label and generated report ID reduce mix-ups.
 
 ---
 
@@ -453,7 +483,8 @@ Sections:
 
 ### 11.2 Task board
 
-A simple list grouped by area or sequence, not a Kanban board on a phone. Each task shows status, assignee, dependency, and evidence. Blocked tasks require a reason.
+A simple list grouped by area or sequence, not a Kanban board on a phone. Each task shows status, assignee, dependency,
+and evidence. Blocked tasks require a reason.
 
 ### 11.3 As-built deviation
 
@@ -467,7 +498,8 @@ When a position, model, cable route, or quantity changes:
 
 ### 11.4 Credentials
 
-The app does not display or store NVR/camera passwords. If a future secure credential feature is approved, it must use a dedicated vault-backed flow, not notes or photos.
+The app does not display or store NVR/camera passwords. If a future secure credential feature is approved, it must use a
+dedicated vault-backed flow, not notes or photos.
 
 ---
 
@@ -493,7 +525,8 @@ A progress indicator shows required tests completed, failures, and exceptions - 
 - Notes.
 - Timestamp and actor.
 
-A pass button is disabled until required evidence/measurement is present. The system may allow a technician declaration for tests that cannot be measured, but it must label the result as declared, not measured.
+A pass button is disabled until required evidence/measurement is present. The system may allow a technician declaration
+for tests that cannot be measured, but it must label the result as declared, not measured.
 
 ### 12.3 Fail and retest
 
@@ -527,7 +560,8 @@ A pass button is disabled until required evidence/measurement is present. The sy
 
 ### 13.2 Asset register
 
-Each asset row shows type, model, location, serial (masked in list if needed), asset ID, QR action, warranty note, and status. Bulk actions: print label sheet, export CSV (permission-controlled), add to maintenance plan.
+Each asset row shows type, model, location, serial (masked in list if needed), asset ID, QR action, warranty note, and
+status. Bulk actions: print label sheet, export CSV (permission-controlled), add to maintenance plan.
 
 ### 13.3 Asset detail
 
@@ -581,7 +615,8 @@ Each asset row shows type, model, location, serial (masked in list if needed), a
 
 ### 14.3 Service history
 
-A chronological, filterable list per asset/site. Each entry links to the job, visit, tests, and report. Prior history is never overwritten by a new visit.
+A chronological, filterable list per asset/site. Each entry links to the job, visit, tests, and report. Prior history is
+never overwritten by a new visit.
 
 ---
 
@@ -756,31 +791,43 @@ When payments are deferred, the access screen may show:
 
 ### 19.1 Authority
 
-The binding visual contract is [DESIGN.md](../../DESIGN.md). The binding screen-execution contract is [ui-execution-spec.md](ui-execution-spec.md). This section records product intent only; if any detail conflicts, those two documents win.
+The binding visual contract is [DESIGN.md](../../DESIGN.md). The binding screen-execution contract is
+[ui-execution-spec.md](ui-execution-spec.md). This section records product intent only; if any detail conflicts, those
+two documents win.
 
 No UI code starts until the token file with accent B (`#1F5C8B` / `#7FB3D9`) passes the contrast gate.
 
 ### 19.2 System summary
 
-- **Color:** pure-neutral surfaces, one accent, token-only values. No raw hex, default palette colors, brand tint, or alpha on the accent.
-- **Type:** Inter for Latin and Noto Sans Ethiopic for Amharic. Two families only; tabular numerals for every figure; technical identifiers stay exact.
+- **Color:** pure-neutral surfaces, one accent, token-only values. No raw hex, default palette colors, brand tint, or
+  alpha on the accent.
+- **Type:** Inter for Latin and Noto Sans Ethiopic for Amharic. Two families only; tabular numerals for every figure;
+  technical identifiers stay exact.
 - **Space and shape:** 4/8 px spacing, radii 6/10/16, two shadow levels, 1 px borders preferred over shadow.
-- **Status:** plain text plus an optional 6-8 px dot. No pills, badges, chips, tags, colored boxes, or colored side stripes.
-- **Cards:** only for separable objects such as a job, customer, file, person, or asset. No feature cards, step cards, stat-card walls, or nested cards.
+- **Status:** plain text plus an optional 6-8 px dot. No pills, badges, chips, tags, colored boxes, or colored side
+  stripes.
+- **Cards:** only for separable objects such as a job, customer, file, person, or asset. No feature cards, step cards,
+  stat-card walls, or nested cards.
 - **Signature:** a hairline survey tick rule beside stage labels and reference numbers.
 - **Motion:** 150 ms press/hover, 220 ms menus, 400 ms single entrance; transform/opacity only; reduced motion honored.
 
 ### 19.3 Brand status
 
-Product name, logo, and domain remain **OPEN** (`OD-001`). The accent is decided: **B. Instrument blue**, `#1F5C8B` light and `#7FB3D9` dark (D-016). The withdrawn teal `#0F5C5A` must not be used. Values and measured contrast are in `DESIGN.md` §1.2.
+Product name, logo, and domain remain **OPEN** (`OD-001`). The accent is decided: **B. Instrument blue**, `#1F5C8B`
+light and `#7FB3D9` dark (D-016). The withdrawn teal `#0F5C5A` must not be used. Values and measured contrast are in
+`DESIGN.md` §1.2.
 
 ### 19.4 Components
 
-The component inventory, state matrix, tables, forms, sheets, and navigation rules are defined in `ui-execution-spec.md`. Components use semantic tokens, not palette names. A calculated value always exposes its assumptions; a status always has words.
+The component inventory, state matrix, tables, forms, sheets, and navigation rules are defined in
+`ui-execution-spec.md`. Components use semantic tokens, not palette names. A calculated value always exposes its
+assumptions; a status always has words.
 
 ### 19.5 Removed patterns
 
-The permanently banned patterns are listed in `DESIGN.md` §7. The important ones for this blueprint: the old teal brand, pale brand boxes, pills/badges/chips, gradients/glows, colored side stripes, card-in-card, three identical stat cards, greeting headlines, green/amber/red status boxes, emoji, and `100vh` layouts.
+The permanently banned patterns are listed in `DESIGN.md` §7. The important ones for this blueprint: the old teal brand,
+pale brand boxes, pills/badges/chips, gradients/glows, colored side stripes, card-in-card, three identical stat cards,
+greeting headlines, green/amber/red status boxes, emoji, and `100vh` layouts.
 
 ---
 
@@ -797,16 +844,16 @@ The permanently banned patterns are listed in `DESIGN.md` §7. The important one
 
 ### 20.2 Formatting
 
-| Data | Rule |
-|---|---|
-| Date | Localized medium date; store UTC; show timezone where ambiguity matters |
-| Time | Localized 24-hour or locale-appropriate; test with users |
-| Number | Locale grouping; tabular numerals in tables |
-| Currency | `ETB` plus localized label where approved; two decimal places for money display unless the organization configures otherwise |
-| Units | Metric canonical; display `m`, `mm`, `m²`, `GB`, `Mbps`, `W`, `Ah` |
-| Technical IDs | Never translate or alter case; use selectable text |
-| Phone | Preserve country code; format for display only |
-| Percent | Localized symbol/space; test Amharic rendering |
+| Data          | Rule                                                                                                                         |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Date          | Localized medium date; store UTC; show timezone where ambiguity matters                                                      |
+| Time          | Localized 24-hour or locale-appropriate; test with users                                                                     |
+| Number        | Locale grouping; tabular numerals in tables                                                                                  |
+| Currency      | `ETB` plus localized label where approved; two decimal places for money display unless the organization configures otherwise |
+| Units         | Metric canonical; display `m`, `mm`, `m²`, `GB`, `Mbps`, `W`, `Ah`                                                           |
+| Technical IDs | Never translate or alter case; use selectable text                                                                           |
+| Phone         | Preserve country code; format for display only                                                                               |
+| Percent       | Localized symbol/space; test Amharic rendering                                                                               |
 
 ### 20.3 Content rules
 
@@ -832,7 +879,8 @@ sync.state.conflict
 common.action.retry
 ```
 
-No string concatenation for sentences with variables. Use ICU-style interpolation/plurals where supported and test Amharic plurals explicitly.
+No string concatenation for sentences with variables. Use ICU-style interpolation/plurals where supported and test
+Amharic plurals explicitly.
 
 ### 20.5 Font and PDF checks
 
@@ -879,14 +927,14 @@ No string concatenation for sentences with variables. Use ICU-style interpolatio
 
 ### 22.1 Status model
 
-| State | Copy pattern | Action |
-|---|---|---|
-| Local only | "Saved on this device" | "Sync when connected" |
-| Pending | "Waiting to sync" | "Retry now" |
-| Syncing | "Syncing 3 of 7" | Progress, cancel-safe |
-| Synced | "Synced just now" | Details |
-| Failed | "Couldn't sync - [reason]" | Retry, review |
-| Conflict | "This changed on another device" | Compare and resolve |
+| State      | Copy pattern                     | Action                |
+| ---------- | -------------------------------- | --------------------- |
+| Local only | "Saved on this device"           | "Sync when connected" |
+| Pending    | "Waiting to sync"                | "Retry now"           |
+| Syncing    | "Syncing 3 of 7"                 | Progress, cancel-safe |
+| Synced     | "Synced just now"                | Details               |
+| Failed     | "Couldn't sync - [reason]"       | Retry, review         |
+| Conflict   | "This changed on another device" | Compare and resolve   |
 
 ### 22.2 Global sync panel
 
@@ -910,7 +958,8 @@ A side-by-side or stacked comparison:
 
 ### 22.4 Offline boundaries
 
-- Survey, design, calculators, quote drafts, install tasks, commissioning drafts, notes, photos, and signatures are editable offline.
+- Survey, design, calculators, quote drafts, install tasks, commissioning drafts, notes, photos, and signatures are
+  editable offline.
 - Catalogue search works on a downloaded subset; full search requires connectivity.
 - Admin is online-only.
 - Entitlement is cached for a bounded period; the UI shows when verification is stale.
@@ -929,15 +978,15 @@ A side-by-side or stacked comparison:
 
 ### 23.1 Report set
 
-| Report | Audience | Content |
-|---|---|---|
-| Survey summary | Internal/customer | Site, scope, positions, constraints, unknowns, photos |
-| Quote | Customer | Scope, line items, totals, assumptions, exclusions, validity, acceptance |
-| Installation pack | Installer | Scope, positions, materials, cable, tasks, safety, IP plan |
-| Commissioning record | Internal/customer | Tests, measurements, evidence, failures, exceptions, sign-off |
-| Handover report | Customer | System summary, assets, coverage, tests, limitations, support, acceptance |
-| Maintenance visit report | Customer/internal | Checks, findings, measurements, recommendations, next visit |
-| Fault report | Internal/customer | Symptom, tests, probable cause, action, evidence |
+| Report                   | Audience          | Content                                                                   |
+| ------------------------ | ----------------- | ------------------------------------------------------------------------- |
+| Survey summary           | Internal/customer | Site, scope, positions, constraints, unknowns, photos                     |
+| Quote                    | Customer          | Scope, line items, totals, assumptions, exclusions, validity, acceptance  |
+| Installation pack        | Installer         | Scope, positions, materials, cable, tasks, safety, IP plan                |
+| Commissioning record     | Internal/customer | Tests, measurements, evidence, failures, exceptions, sign-off             |
+| Handover report          | Customer          | System summary, assets, coverage, tests, limitations, support, acceptance |
+| Maintenance visit report | Customer/internal | Checks, findings, measurements, recommendations, next visit               |
+| Fault report             | Internal/customer | Symptom, tests, probable cause, action, evidence                          |
 
 ### 23.2 Report design
 
@@ -974,16 +1023,16 @@ A side-by-side or stacked comparison:
 
 ### 24.2 Standard messages
 
-| Situation | English | Amharic draft (review required) |
-|---|---|---|
-| Saved locally | Saved on this device | በዚህ መሣሪያ ላይ ተቀምጧል |
-| Offline | You're offline. Your work is saved. | ከመስመር ውጭ ነዎት። ሥራዎ ተቀምጧል። |
-| Sync pending | Waiting to sync | ለማመሳሰል በመጠበቅ ላይ |
-| Conflict | This changed on another device | ይህ በሌላ መሣሪያ ላይ ተለውጧል |
-| Unknown | Unknown | አይታወቅም |
-| Estimate | Estimate - verify on site | ግምት - በቦታው ያረጋግጡ |
-| Exception | Accepted limitation | ተቀባይነት ያገኘ ገደብ |
-| Quote accepted | Quote accepted - not a payment | ዋጋው ተቀባይነት አግኝቷል - ክፍያ አይደለም |
+| Situation         | English                                               | Amharic draft (review required)   |
+| ----------------- | ----------------------------------------------------- | --------------------------------- |
+| Saved locally     | Saved on this device                                  | በዚህ መሣሪያ ላይ ተቀምጧል                 |
+| Offline           | You're offline. Your work is saved.                   | ከመስመር ውጭ ነዎት። ሥራዎ ተቀምጧል።          |
+| Sync pending      | Waiting to sync                                       | ለማመሳሰል በመጠበቅ ላይ                   |
+| Conflict          | This changed on another device                        | ይህ በሌላ መሣሪያ ላይ ተለውጧል              |
+| Unknown           | Unknown                                               | አይታወቅም                            |
+| Estimate          | Estimate - verify on site                             | ግምት - በቦታው ያረጋግጡ                  |
+| Exception         | Accepted limitation                                   | ተቀባይነት ያገኘ ገደብ                    |
+| Quote accepted    | Quote accepted - not a payment                        | ዋጋው ተቀባይነት አግኝቷል - ክፍያ አይደለም      |
 | Permission denied | Camera access is off. You can attach a photo instead. | የካሜራ ፈቃድ ጠፍቷል። በምትኩ ፎቶ ማያያዝ ይችላሉ። |
 
 These drafts require fluent technical review. They are not production translations.
@@ -1018,7 +1067,8 @@ No production code should depend on an unvalidated high-fidelity visual.
 
 ### 25.2 Usability tests
 
-Recruit 5-8 technicians matching the beachhead, including at least three Amharic-first users. Test on their own phones where possible.
+Recruit 5-8 technicians matching the beachhead, including at least three Amharic-first users. Test on their own phones
+where possible.
 
 Tasks:
 
@@ -1065,44 +1115,44 @@ Measure:
 
 ## 26. Screen acceptance checklist
 
-| Area | Acceptance |
-|---|---|
-| Onboarding | Language switch immediate; device registration failure recoverable; no payment CTA |
-| Today | Next action accurate; offline state visible; cached work accessible |
-| Job list | Search/filter accurate; sync state visible; empty/error states |
-| Job detail | Stage rail accurate; gate blockers explained; timeline readable |
-| Survey | Offline autosave; unknown supported; photo/voice; completeness |
-| Coverage | Formula/assumptions visible; pass/marginal/fail/insufficient; standard label |
-| Sizing | Units and validation correct; save/revision; caveat |
-| Quote | Exact ETB totals; versioning; internal fields hidden from PDF; "not a payment" |
-| Install | Approved version visible; tasks; deviations; no credentials |
-| Commission | Measured values; fail/retest; exceptions; gate |
-| Handover | Asset creation idempotent; QR safe; bilingual PDF; acceptance |
-| Maintenance | Due/overdue; history append-only; reminders honest |
-| Equipment | Source/verification visible; unknown rows; four compatibility states |
-| Offline | Local/pending/synced/failed/conflict states; no silent loss |
-| Admin | RBAC; audit; accessible tables; no payment module |
-| Accessibility | Targets, contrast, focus, screen reader, dynamic text |
-| Bilingual | Full string coverage; Ethiopic rendering; no RTL; technical IDs intact |
+| Area          | Acceptance                                                                         |
+| ------------- | ---------------------------------------------------------------------------------- |
+| Onboarding    | Language switch immediate; device registration failure recoverable; no payment CTA |
+| Today         | Next action accurate; offline state visible; cached work accessible                |
+| Job list      | Search/filter accurate; sync state visible; empty/error states                     |
+| Job detail    | Stage rail accurate; gate blockers explained; timeline readable                    |
+| Survey        | Offline autosave; unknown supported; photo/voice; completeness                     |
+| Coverage      | Formula/assumptions visible; pass/marginal/fail/insufficient; standard label       |
+| Sizing        | Units and validation correct; save/revision; caveat                                |
+| Quote         | Exact ETB totals; versioning; internal fields hidden from PDF; "not a payment"     |
+| Install       | Approved version visible; tasks; deviations; no credentials                        |
+| Commission    | Measured values; fail/retest; exceptions; gate                                     |
+| Handover      | Asset creation idempotent; QR safe; bilingual PDF; acceptance                      |
+| Maintenance   | Due/overdue; history append-only; reminders honest                                 |
+| Equipment     | Source/verification visible; unknown rows; four compatibility states               |
+| Offline       | Local/pending/synced/failed/conflict states; no silent loss                        |
+| Admin         | RBAC; audit; accessible tables; no payment module                                  |
+| Accessibility | Targets, contrast, focus, screen reader, dynamic text                              |
+| Bilingual     | Full string coverage; Ethiopic rendering; no RTL; technical IDs intact             |
 
 ---
 
 ## 27. Open design decisions
 
-| ID | Decision | Status | Consequence |
-|---|---|---|---|
-| DD-001 | Final brand name, logo, palette, typography, domain | OPEN | Tokens are provisional |
-| DD-002 | Light-only vs light + dark in MVP | OPEN | Night field use and battery |
-| DD-003 | Exact mobile navigation labels in Amharic | OPEN | Needs technical reviewer and user test |
-| DD-004 | PWA capability boundary and offline behavior on iOS | BLOCKED | Test on real devices; browser limits |
-| DD-005 | Voice note transcription provider and consent | DEFERRED | Voice notes remain audio-only until approved |
-| DD-006 | Floor-plan calibration method and sketch tool | OPEN | Affects coverage canvas accuracy |
-| DD-007 | Report template variants by customer type | OPEN | MVP uses one professional template |
-| DD-008 | QR label sizes/print workflow | OPEN | MVP may use shareable label sheet |
-| DD-009 | Commissioning test set and thresholds | OPEN | Needs field validation |
-| DD-010 | Signature legal acceptability per customer | BLOCKED | Legal review, not a design assumption |
-| DD-011 | Translation reviewer and glossary | BLOCKED | Production copy cannot ship unreviewed |
-| DD-012 | Accessibility conformance target for PDF | OPEN | Tagged PDF library constraints |
+| ID     | Decision                                            | Status   | Consequence                                  |
+| ------ | --------------------------------------------------- | -------- | -------------------------------------------- |
+| DD-001 | Final brand name, logo, palette, typography, domain | OPEN     | Tokens are provisional                       |
+| DD-002 | Light-only vs light + dark in MVP                   | OPEN     | Night field use and battery                  |
+| DD-003 | Exact mobile navigation labels in Amharic           | OPEN     | Needs technical reviewer and user test       |
+| DD-004 | PWA capability boundary and offline behavior on iOS | BLOCKED  | Test on real devices; browser limits         |
+| DD-005 | Voice note transcription provider and consent       | DEFERRED | Voice notes remain audio-only until approved |
+| DD-006 | Floor-plan calibration method and sketch tool       | OPEN     | Affects coverage canvas accuracy             |
+| DD-007 | Report template variants by customer type           | OPEN     | MVP uses one professional template           |
+| DD-008 | QR label sizes/print workflow                       | OPEN     | MVP may use shareable label sheet            |
+| DD-009 | Commissioning test set and thresholds               | OPEN     | Needs field validation                       |
+| DD-010 | Signature legal acceptability per customer          | BLOCKED  | Legal review, not a design assumption        |
+| DD-011 | Translation reviewer and glossary                   | BLOCKED  | Production copy cannot ship unreviewed       |
+| DD-012 | Accessibility conformance target for PDF            | OPEN     | Tagged PDF library constraints               |
 
 ---
 

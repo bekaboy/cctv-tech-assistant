@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 import { readFileSync, readdirSync, statSync } from 'fs';
-import { join, extname, relative } from 'path';
+import { join, extname, relative, resolve } from 'path';
 
-const ROOT = join(process.cwd(), '..', '..');
+const ROOT = resolve(process.cwd(), '..', '..');
 const EXTENSIONS = ['.ts', '.tsx', '.js', '.jsx'];
-const IGNORE_DIRS = ['node_modules', 'dist', 'build', '.turbo', '.git', 'spikes'];
+const IGNORE_DIRS = ['node_modules', 'dist', 'build', '.turbo', '.git', 'spikes', '.expo'];
 
 const BANNED_PATTERNS = [
   { pattern: /linear-gradient|radial-gradient|conic-gradient/i, message: 'Gradients are banned. Use token colors only.' },
@@ -24,13 +24,15 @@ const BANNED_PATTERNS = [
   { pattern: /overflow\s*:\s*hidden.*card/i, message: 'Card overflow hidden for clipping is banned. Use proper layout.' },
 ];
 
-function walk(dir: string): string[] {
-  let files: string[] = [];
+function walk(dir) {
+  let files = [];
   for (const entry of readdirSync(dir)) {
     const full = join(dir, entry);
+    // Skip ignored directories
+    if (IGNORE_DIRS.some(ignored => full.includes(resolve(dir, ignored)))) continue;
     const stat = statSync(full);
     if (stat.isDirectory()) {
-      if (!IGNORE_DIRS.includes(entry) && !entry.startsWith('.')) {
+      if (!entry.startsWith('.')) {
         files.push(...walk(full));
       }
     } else if (EXTENSIONS.includes(extname(entry))) {
@@ -44,6 +46,16 @@ const files = walk(ROOT);
 let violations = 0;
 
 for (const file of files) {
+  // Only check files within our source directories
+  const relPath = relative(ROOT, file);
+  const isSourceFile = relPath.startsWith('packages/') || 
+                       relPath.startsWith('apps/') || 
+                       relPath.startsWith('tools/') ||
+                       relPath.startsWith('scripts/') ||
+                       relPath.startsWith('infra/');
+  
+  if (!isSourceFile) continue;
+  
   const content = readFileSync(file, 'utf-8');
   const lines = content.split('\n');
   for (let i = 0; i < lines.length; i++) {
@@ -60,9 +72,9 @@ for (const file of files) {
 
 console.log('\n═══════════════════════════════════════════════════════════════');
 if (violations === 0) {
-  console.log('✅ DESIGN SCAN PASSED — No banned patterns found');
+  console.log('✅ DESIGN SCAN PASSED — No banned patterns found in source code');
   process.exit(0);
 } else {
-  console.log(`❌ DESIGN SCAN FAILED — ${violations} violation(s)`);
+  console.log(`❌ DESIGN SCAN FAILED — ${violations} violation(s) in source code`);
   process.exit(1);
 }

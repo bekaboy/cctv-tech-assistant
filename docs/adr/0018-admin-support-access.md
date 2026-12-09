@@ -8,12 +8,15 @@
 
 ## Context
 
-Platform admins may need to help a pilot customer, but default browse access to customer jobs would violate tenant privacy and create a high-risk insider capability. The product needs a support path that is narrow, consented, and audited.
+Platform admins may need to help a pilot customer, but default browse access to customer jobs would violate tenant
+privacy and create a high-risk insider capability. The product needs a support path that is narrow, consented, and
+audited.
 
 ## Decision (proposed)
 
 - No default platform-wide job browse.
-- Support access is a **scoped, time-bound grant** requested by the customer or approved by an authorized owner, with a reason and ticket reference.
+- Support access is a **scoped, time-bound grant** requested by the customer or approved by an authorized owner, with a
+  reason and ticket reference.
 - The grant names the organization, job(s), actions (read/export), and expiry.
 - Every support action is audited; the customer can see the access record.
 - Support cannot see credentials (none stored), payment data (deferred), or unrelated jobs.

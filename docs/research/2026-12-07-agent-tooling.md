@@ -1,6 +1,7 @@
 # Agent Tooling, Skills, and MCP Safety
 
-**Question:** How should coding agents and MCP tools be used on this project without leaking secrets, corrupting data, or bypassing review?
+**Question:** How should coding agents and MCP tools be used on this project without leaking secrets, corrupting data,
+or bypassing review?
 
 **Date accessed:** 2026-12-07  
 **Status:** Policy baseline; no MCP server or external skill is installed.  
@@ -12,24 +13,26 @@
 
 1. **Least privilege.** An agent gets only the tools needed for the current task.
 2. **No production access.** Agents do not hold production credentials or customer data.
-3. **Human review for irreversible actions.** Destructive migrations, releases, payments, and legal/privacy changes need a human.
+3. **Human review for irreversible actions.** Destructive migrations, releases, payments, and legal/privacy changes need
+   a human.
 4. **Source-backed work.** Official docs, repository code, and tests beat memory or blog posts.
 5. **Reproducible commands.** Record the command and actual result; never claim a build/test/deploy that did not run.
 6. **No secrets in context.** Do not paste tokens, keys, customer data, receipts, or camera credentials into prompts.
-7. **Design skill is mandatory for UI.** Follow `design-taste-SKILL.md`; no UI build without Direction and token contract.
+7. **Design skill is mandatory for UI.** Follow `design-taste-SKILL.md`; no UI build without Direction and token
+   contract.
 
 ---
 
 ## 2. Approved tool categories
 
-| Category | Examples | Rules |
-|---|---|---|
-| Local filesystem | read/write/edit/glob/grep | Stay inside the project; do not overwrite user work without inspection |
-| Shell | build/test/lint/git | No destructive commands without confirmation; no secrets in shell history |
-| Web | official docs, GitHub | Cite URL/date; do not treat blogs as authority |
-| Database | local/test only | Never connect to production; use disposable databases |
-| Browser automation | local/dev URLs | No credentialed production sessions |
-| MCP | future | Explicit allowlist, scoped credentials, audit, and review |
+| Category           | Examples                  | Rules                                                                     |
+| ------------------ | ------------------------- | ------------------------------------------------------------------------- |
+| Local filesystem   | read/write/edit/glob/grep | Stay inside the project; do not overwrite user work without inspection    |
+| Shell              | build/test/lint/git       | No destructive commands without confirmation; no secrets in shell history |
+| Web                | official docs, GitHub     | Cite URL/date; do not treat blogs as authority                            |
+| Database           | local/test only           | Never connect to production; use disposable databases                     |
+| Browser automation | local/dev URLs            | No credentialed production sessions                                       |
+| MCP                | future                    | Explicit allowlist, scoped credentials, audit, and review                 |
 
 ---
 

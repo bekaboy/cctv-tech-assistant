@@ -21,17 +21,19 @@
 
 Each synced entity has:
 
-| Field | Meaning |
-|---|---|
-| `id` | UUID generated on device; accepted by server |
-| `organization_id` | Tenant |
-| `version` | Last known server version |
-| `local_updated_at` | Device clock, metadata only |
-| `sync_state` | `local_only | pending | syncing | synced | failed | conflict` |
-| `deleted_at` | Tombstone where applicable |
-| `server_snapshot` | Last acknowledged snapshot/hash |
+| Field              | Meaning                                      |
+| ------------------ | -------------------------------------------- |
+| `id`               | UUID generated on device; accepted by server |
+| `organization_id`  | Tenant                                       |
+| `version`          | Last known server version                    |
+| `local_updated_at` | Device clock, metadata only                  |
+| `sync_state`       | `local_only                                  | pending | syncing | synced | failed | conflict` |
+| `deleted_at`       | Tombstone where applicable                   |
+| `server_snapshot`  | Last acknowledged snapshot/hash              |
 
-Local tables (proposed): `local_jobs`, `local_customers`, `local_sites`, `local_surveys`, `local_designs`, `local_quotes`, `local_assets`, `local_tests`, `local_tasks`, `local_equipment`, `outbox_operations`, `outbox_attachments`, `sync_cursors`, `sync_conflicts`, `local_settings`, `entitlement_cache`.
+Local tables (proposed): `local_jobs`, `local_customers`, `local_sites`, `local_surveys`, `local_designs`,
+`local_quotes`, `local_assets`, `local_tests`, `local_tasks`, `local_equipment`, `outbox_operations`,
+`outbox_attachments`, `sync_cursors`, `sync_conflicts`, `local_settings`, `entitlement_cache`.
 
 ---
 
@@ -66,28 +68,28 @@ Rules:
 
 ### 3.1 Operation types (initial)
 
-| Type | Entity | Notes |
-|---|---|---|
-| `customer.create` / `customer.update` | Customer | Field-level merge |
-| `site.create` / `site.update` | Site | Field-level merge |
-| `job.create` / `job.update` | Job | Metadata |
-| `job.transition` | Job | Server-version conflict; manual |
-| `survey.update` | Survey | Section-level merge |
-| `survey.camera_position.upsert` | Camera position | Entity-level |
-| `survey.photo.link` | Survey | After file finalize |
-| `design.camera.upsert` | Design camera | Entity-level |
-| `design.version.approve` | Design | High-risk; online review may be required |
-| `sizing.snapshot.create` | Sizing snapshot | Immutable |
-| `quote.line.upsert` / `delete` | Quote line | Draft only; field-level conflict |
-| `quote.issue` | Quote | Requires all lines; immutable result |
-| `quote.decision.create` | Quote decision | Append-only |
-| `install.task.update` | Install task | Manual conflict |
-| `install.deviation.create` | Deviation | Append-only |
-| `commission.result.create` | Test result | Append-only |
-| `commission.signoff` | Commission | High-risk; online review may be required |
-| `handover.acceptance.create` | Acceptance | Append-only |
-| `asset.create` / `asset.update` | Asset | Idempotent by UUID/item key |
-| `maintenance.visit.update` | Maintenance visit | Manual conflict |
+| Type                                  | Entity            | Notes                                    |
+| ------------------------------------- | ----------------- | ---------------------------------------- |
+| `customer.create` / `customer.update` | Customer          | Field-level merge                        |
+| `site.create` / `site.update`         | Site              | Field-level merge                        |
+| `job.create` / `job.update`           | Job               | Metadata                                 |
+| `job.transition`                      | Job               | Server-version conflict; manual          |
+| `survey.update`                       | Survey            | Section-level merge                      |
+| `survey.camera_position.upsert`       | Camera position   | Entity-level                             |
+| `survey.photo.link`                   | Survey            | After file finalize                      |
+| `design.camera.upsert`                | Design camera     | Entity-level                             |
+| `design.version.approve`              | Design            | High-risk; online review may be required |
+| `sizing.snapshot.create`              | Sizing snapshot   | Immutable                                |
+| `quote.line.upsert` / `delete`        | Quote line        | Draft only; field-level conflict         |
+| `quote.issue`                         | Quote             | Requires all lines; immutable result     |
+| `quote.decision.create`               | Quote decision    | Append-only                              |
+| `install.task.update`                 | Install task      | Manual conflict                          |
+| `install.deviation.create`            | Deviation         | Append-only                              |
+| `commission.result.create`            | Test result       | Append-only                              |
+| `commission.signoff`                  | Commission        | High-risk; online review may be required |
+| `handover.acceptance.create`          | Acceptance        | Append-only                              |
+| `asset.create` / `asset.update`       | Asset             | Idempotent by UUID/item key              |
+| `maintenance.visit.update`            | Maintenance visit | Manual conflict                          |
 
 Unsupported type → `400 UNSUPPORTED_OPERATION`; the client marks it failed, not retried blindly.
 
@@ -155,14 +157,14 @@ Unsupported type → `400 UNSUPPORTED_OPERATION`; the client marks it failed, no
 
 Statuses:
 
-| Status | Meaning | Client action |
-|---|---|---|
-| `applied` | Committed; version returned | Mark synced |
-| `duplicate` | Already processed; original result returned | Mark synced |
-| `conflict` | Version/domain conflict | Create conflict record; manual |
-| `blocked` | Dependency not applied | Keep pending; retry after dependency |
-| `rejected` | Validation/auth/domain failure | Mark failed; show error; no blind retry |
-| `requires_online_review` | High-risk change needs review | Keep pending; prompt user |
+| Status                   | Meaning                                     | Client action                           |
+| ------------------------ | ------------------------------------------- | --------------------------------------- |
+| `applied`                | Committed; version returned                 | Mark synced                             |
+| `duplicate`              | Already processed; original result returned | Mark synced                             |
+| `conflict`               | Version/domain conflict                     | Create conflict record; manual          |
+| `blocked`                | Dependency not applied                      | Keep pending; retry after dependency    |
+| `rejected`               | Validation/auth/domain failure              | Mark failed; show error; no blind retry |
+| `requires_online_review` | High-risk change needs review               | Keep pending; prompt user               |
 
 ### 4.2 Batch rules
 
@@ -223,18 +225,18 @@ Rules:
 
 ## 6. Conflict policy
 
-| Entity/operation | Policy | Resolution |
-|---|---|---|
-| Stage transition | Server-version conflict | Manual; show both; no blind overwrite |
-| Issued quote/version | Immutable | Create a new draft revision; never edit issued |
-| Quote draft lines | Field-level base-version conflict | Manual merge for amount/quantity/tax |
-| Survey answers | Section-level merge if independent | Same-field change → manual |
-| Customer/site metadata | Field-level merge where independent | Same-field → manual |
-| Install task status | Manual; preserve both histories | Blockers never silently closed |
-| Test result | Append-only | Both retained |
-| Evidence/photo/signature | Append-only; dedupe by hash | Never drop |
-| Asset creation | Idempotent by client UUID/item key | Duplicate prevented |
-| Entitlement | Server wins | Refresh before protected action |
+| Entity/operation         | Policy                              | Resolution                                     |
+| ------------------------ | ----------------------------------- | ---------------------------------------------- |
+| Stage transition         | Server-version conflict             | Manual; show both; no blind overwrite          |
+| Issued quote/version     | Immutable                           | Create a new draft revision; never edit issued |
+| Quote draft lines        | Field-level base-version conflict   | Manual merge for amount/quantity/tax           |
+| Survey answers           | Section-level merge if independent  | Same-field change → manual                     |
+| Customer/site metadata   | Field-level merge where independent | Same-field → manual                            |
+| Install task status      | Manual; preserve both histories     | Blockers never silently closed                 |
+| Test result              | Append-only                         | Both retained                                  |
+| Evidence/photo/signature | Append-only; dedupe by hash         | Never drop                                     |
+| Asset creation           | Idempotent by client UUID/item key  | Duplicate prevented                            |
+| Entitlement              | Server wins                         | Refresh before protected action                |
 
 **No generic last-write-wins** for money, gates, approvals, signatures, or evidence.
 
@@ -247,15 +249,16 @@ Rules:
   "entityId": "uuid",
   "opId": "uuid",
   "code": "SECTION_CONFLICT",
-  "local": {"version": 7, "payload": {}, "updatedAt": "..."},
-  "server": {"version": 9, "payload": {}, "updatedAt": "..."},
+  "local": { "version": 7, "payload": {}, "updatedAt": "..." },
+  "server": { "version": 9, "payload": {}, "updatedAt": "..." },
   "createdAt": "...",
   "resolvedAt": null,
   "resolution": null
 }
 ```
 
-The UI shows a side-by-side diff, field-level choices, and a clear consequence. Resolution creates a new operation with the current server version.
+The UI shows a side-by-side diff, field-level choices, and a clear consequence. Resolution creates a new operation with
+the current server version.
 
 ---
 

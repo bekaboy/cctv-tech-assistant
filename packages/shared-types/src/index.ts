@@ -1,52 +1,60 @@
 import { z } from 'zod';
-import { createBrandedType } from 'zod-branded';
 
-export const OrganizationId = createBrandedType(z.string().uuid(), 'OrganizationId');
+/**
+ * Brand a schema with a stable type name. Zod brands are erased at runtime;
+ * the name only exists in the TypeScript type to stop raw numbers/strings
+ * from crossing a domain boundary.
+ */
+function createBrandedType<T extends z.ZodTypeAny, B extends string>(schema: T, _brand: B) {
+  return schema.brand<B>();
+}
+
+export const OrganizationId = z.string().uuid().brand<'OrganizationId'>();
 export type OrganizationId = z.infer<typeof OrganizationId>;
 
-export const UserId = createBrandedType(z.string().uuid(), 'UserId');
+export const UserId = z.string().uuid().brand<'UserId'>();
 export type UserId = z.infer<typeof UserId>;
 
-export const JobId = createBrandedType(z.string().uuid(), 'JobId');
+export const JobId = z.string().uuid().brand<'JobId'>();
 export type JobId = z.infer<typeof JobId>;
 
-export const StageId = createBrandedType(z.string().uuid(), 'StageId');
+export const StageId = z.string().uuid().brand<'StageId'>();
 export type StageId = z.infer<typeof StageId>;
 
-export const EquipmentId = createBrandedType(z.string().uuid(), 'EquipmentId');
+export const EquipmentId = z.string().uuid().brand<'EquipmentId'>();
 export type EquipmentId = z.infer<typeof EquipmentId>;
 
-export const CameraId = createBrandedType(z.string().uuid(), 'CameraId');
+export const CameraId = z.string().uuid().brand<'CameraId'>();
 export type CameraId = z.infer<typeof CameraId>;
 
-export const RecorderId = createBrandedType(z.string().uuid(), 'RecorderId');
+export const RecorderId = z.string().uuid().brand<'RecorderId'>();
 export type RecorderId = z.infer<typeof RecorderId>;
 
-export const DesignId = createBrandedType(z.string().uuid(), 'DesignId');
+export const DesignId = z.string().uuid().brand<'DesignId'>();
 export type DesignId = z.infer<typeof DesignId>;
 
-export const QuoteId = createBrandedType(z.string().uuid(), 'QuoteId');
+export const QuoteId = z.string().uuid().brand<'QuoteId'>();
 export type QuoteId = z.infer<typeof QuoteId>;
 
-export const CommissionId = createBrandedType(z.string().uuid(), 'CommissionId');
+export const CommissionId = z.string().uuid().brand<'CommissionId'>();
 export type CommissionId = z.infer<typeof CommissionId>;
 
-export const HandoverId = createBrandedType(z.string().uuid(), 'HandoverId');
+export const HandoverId = z.string().uuid().brand<'HandoverId'>();
 export type HandoverId = z.infer<typeof HandoverId>;
 
-export const MaintenanceId = createBrandedType(z.string().uuid(), 'MaintenanceId');
+export const MaintenanceId = z.string().uuid().brand<'MaintenanceId'>();
 export type MaintenanceId = z.infer<typeof MaintenanceId>;
 
-export const FileId = createBrandedType(z.string().uuid(), 'FileId');
+export const FileId = z.string().uuid().brand<'FileId'>();
 export type FileId = z.infer<typeof FileId>;
 
-export const SyncOpId = createBrandedType(z.string().uuid(), 'SyncOpId');
+export const SyncOpId = z.string().uuid().brand<'SyncOpId'>();
 export type SyncOpId = z.infer<typeof SyncOpId>;
 
-export const DeviceId = createBrandedType(z.string().uuid(), 'DeviceId');
+export const DeviceId = z.string().uuid().brand<'DeviceId'>();
 export type DeviceId = z.infer<typeof DeviceId>;
 
-export const IdempotencyKey = createBrandedType(z.string().min(32).max(64), 'IdempotencyKey');
+export const IdempotencyKey = z.string().min(32).max(64).brand<'IdempotencyKey'>();
 export type IdempotencyKey = z.infer<typeof IdempotencyKey>;
 
 export const MoneyMinor = createBrandedType(z.number().int().nonnegative(), 'MoneyMinor');
@@ -87,46 +95,25 @@ export type FocalLengthMm = z.infer<typeof FocalLengthMm>;
 export const FieldOfViewDeg = createBrandedType(z.number().positive().max(180), 'FieldOfViewDeg');
 export type FieldOfViewDeg = z.infer<typeof FieldOfViewDeg>;
 
-export const IpRating = createBrandedType(
-  z.string().regex(/^IP[0-6][0-9]$/),
-  'IpRating'
-);
+export const IpRating = createBrandedType(z.string().regex(/^IP[0-6][0-9]$/), 'IpRating');
 export type IpRating = z.infer<typeof IpRating>;
 
-export const IkRating = createBrandedType(
-  z.string().regex(/^IK(0[0-9]|1[0-1])$/),
-  'IkRating'
-);
+export const IkRating = createBrandedType(z.string().regex(/^IK(0[0-9]|1[0-1])$/), 'IkRating');
 export type IkRating = z.infer<typeof IkRating>;
 
-export const IsoDateTime = createBrandedType(
-  z.string().datetime({ offset: true }),
-  'IsoDateTime'
-);
+export const IsoDateTime = createBrandedType(z.string().datetime({ offset: true }), 'IsoDateTime');
 export type IsoDateTime = z.infer<typeof IsoDateTime>;
 
-export const IsoDate = createBrandedType(
-  z.string().date(),
-  'IsoDate'
-);
+export const IsoDate = createBrandedType(z.string().date(), 'IsoDate');
 export type IsoDate = z.infer<typeof IsoDate>;
 
-export const LocaleCode = createBrandedType(
-  z.enum(['en', 'am']),
-  'LocaleCode'
-);
+export const LocaleCode = createBrandedType(z.enum(['en', 'am']), 'LocaleCode');
 export type LocaleCode = z.infer<typeof LocaleCode>;
 
-export const CurrencyCode = createBrandedType(
-  z.literal('ETB'),
-  'CurrencyCode'
-);
+export const CurrencyCode = createBrandedType(z.literal('ETB'), 'CurrencyCode');
 export type CurrencyCode = z.infer<typeof CurrencyCode>;
 
-export const Timezone = createBrandedType(
-  z.literal('Africa/Addis_Ababa'),
-  'Timezone'
-);
+export const Timezone = createBrandedType(z.literal('Africa/Addis_Ababa'), 'Timezone');
 export type Timezone = z.infer<typeof Timezone>;
 
 export const JobStage = z.enum([
@@ -141,13 +128,7 @@ export const JobStage = z.enum([
 ]);
 export type JobStage = z.infer<typeof JobStage>;
 
-export const JobStatus = z.enum([
-  'draft',
-  'active',
-  'on_hold',
-  'completed',
-  'cancelled',
-]);
+export const JobStatus = z.enum(['draft', 'active', 'on_hold', 'completed', 'cancelled']);
 export type JobStatus = z.infer<typeof JobStatus>;
 
 export const EntityType = z.enum([
@@ -169,12 +150,7 @@ export type EntityType = z.infer<typeof EntityType>;
 export const OperationType = z.enum(['upsert', 'delete']);
 export type OperationType = z.infer<typeof OperationType>;
 
-export const ConflictResolution = z.enum([
-  'server_wins',
-  'client_wins',
-  'manual',
-  'merge',
-]);
+export const ConflictResolution = z.enum(['server_wins', 'client_wins', 'manual', 'merge']);
 export type ConflictResolution = z.infer<typeof ConflictResolution>;
 
 export const VerificationState = z.enum([
@@ -186,15 +162,21 @@ export const VerificationState = z.enum([
 ]);
 export type VerificationState = z.infer<typeof VerificationState>;
 
-export const EquipmentType = z.enum([
-  'camera',
-  'recorder',
-]);
+export const EquipmentType = z.enum(['camera', 'recorder']);
 export type EquipmentType = z.infer<typeof EquipmentType>;
 
 export const CameraType = z.enum([
-  'bullet', 'dome', 'turret', 'ptz', 'dual-lens', 'fisheye',
-  'covert', 'box', 'panoramic', 'floodlight', 'doorbell',
+  'bullet',
+  'dome',
+  'turret',
+  'ptz',
+  'dual-lens',
+  'fisheye',
+  'covert',
+  'box',
+  'panoramic',
+  'floodlight',
+  'doorbell',
 ]);
 export type CameraType = z.infer<typeof CameraType>;
 
@@ -228,13 +210,27 @@ export const FileStatus = z.enum(['pending', 'available', 'quarantined', 'delete
 export type FileStatus = z.infer<typeof FileStatus>;
 
 export const FilePurpose = z.enum([
-  'photo', 'signature', 'floor_plan', 'report', 'certificate', 'other',
+  'photo',
+  'signature',
+  'floor_plan',
+  'report',
+  'certificate',
+  'other',
 ]);
 export type FilePurpose = z.infer<typeof FilePurpose>;
 
 export const AuditAction = z.enum([
-  'create', 'update', 'delete', 'stage_transition', 'approve', 'reject',
-  'sync_conflict', 'login', 'logout', 'device_register', 'export',
+  'create',
+  'update',
+  'delete',
+  'stage_transition',
+  'approve',
+  'reject',
+  'sync_conflict',
+  'login',
+  'logout',
+  'device_register',
+  'export',
 ]);
 export type AuditAction = z.infer<typeof AuditAction>;
 
@@ -259,7 +255,7 @@ export function toMinor(input: z.infer<typeof MoneyInputSchema>): MoneyMinor {
 }
 
 export function fromMinor(minor: MoneyMinor): { amount: number; currency: CurrencyCode } {
-  return { amount: minor / 100, currency: 'ETB' };
+  return { amount: minor / 100, currency: CurrencyCode.parse('ETB') };
 }
 
 export const DimensionsSchema = z.object({
@@ -278,7 +274,7 @@ export const RangeSchema = z.object({
   unit: z.string(),
 });
 
-export type Range<T extends z.ZodNumberAny> = {
+export type Range<T extends z.ZodNumber> = {
   min: z.infer<T>;
   max: z.infer<T>;
   unit: string;
@@ -294,10 +290,12 @@ export const AddressSchema = z.object({
   building: z.string().optional(),
   floor: z.string().optional(),
   room: z.string().optional(),
-  coordinates: z.object({
-    lat: z.number().min(-90).max(90),
-    lng: z.number().min(-180).max(180),
-  }).optional(),
+  coordinates: z
+    .object({
+      lat: z.number().min(-90).max(90),
+      lng: z.number().min(-180).max(180),
+    })
+    .optional(),
 });
 
 export type Address = z.infer<typeof AddressSchema>;

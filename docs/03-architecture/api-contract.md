@@ -27,12 +27,12 @@
 
 ## 2. Authentication
 
-| Mechanism | Use |
-|---|---|
-| Bearer access JWT | Mobile/PWA/admin API calls |
+| Mechanism                     | Use                                          |
+| ----------------------------- | -------------------------------------------- |
+| Bearer access JWT             | Mobile/PWA/admin API calls                   |
 | Opaque rotating refresh token | Mobile secure storage; admin HttpOnly cookie |
-| Device challenge/response | Bind a device installation to a session |
-| Admin MFA (TOTP proposed) | Admin login/step-up |
+| Device challenge/response     | Bind a device installation to a session      |
+| Admin MFA (TOTP proposed)     | Admin login/step-up                          |
 
 Headers:
 
@@ -58,34 +58,32 @@ Access token claims: `sub`, `session_id`, `device_id`, `org_id`, `role`, `iat`, 
   "status": 409,
   "code": "JOB_STAGE_GATE_INCOMPLETE",
   "detail": "Three required survey fields are missing.",
-  "errors": [
-    {"field": "survey.cameraPositions[2].purpose", "code": "REQUIRED", "message": "Select a purpose."}
-  ],
+  "errors": [{ "field": "survey.cameraPositions[2].purpose", "code": "REQUIRED", "message": "Select a purpose." }],
   "traceId": "01J..."
 }
 ```
 
 ### 3.1 Stable codes
 
-| HTTP | Code | Meaning |
-|---:|---|---|
-| 400 | `VALIDATION_FAILED` | Schema/field validation |
-| 400 | `UNKNOWN_FILTER` | Filter/sort not allowlisted |
-| 401 | `AUTH_REQUIRED` | Missing/expired access token |
-| 401 | `REFRESH_INVALID` | Refresh token invalid/revoked/reused |
-| 403 | `FORBIDDEN` | Authenticated but not allowed |
-| 403 | `MFA_REQUIRED` | Step-up needed |
-| 404 | `NOT_FOUND` | Resource absent or not visible |
-| 409 | `VERSION_CONFLICT` | `baseVersion` mismatch |
-| 409 | `JOB_STAGE_GATE_INCOMPLETE` | Gate requirements missing |
-| 409 | `ILLEGAL_STAGE_TRANSITION` | Invalid transition |
-| 409 | `IDEMPOTENCY_KEY_REUSED` | Same key, different payload |
-| 409 | `QUOTE_IMMUTABLE` | Attempt to edit issued version |
-| 409 | `SYNC_CURSOR_EXPIRED` | Full resync required |
-| 422 | `DOMAIN_RULE_FAILED` | Valid shape, invalid domain state |
-| 429 | `RATE_LIMITED` | Retry-After provided |
-| 500 | `INTERNAL_ERROR` | No internal detail |
-| 503 | `DEPENDENCY_UNAVAILABLE` | DB/storage/queue issue |
+| HTTP | Code                        | Meaning                              |
+| ---: | --------------------------- | ------------------------------------ |
+|  400 | `VALIDATION_FAILED`         | Schema/field validation              |
+|  400 | `UNKNOWN_FILTER`            | Filter/sort not allowlisted          |
+|  401 | `AUTH_REQUIRED`             | Missing/expired access token         |
+|  401 | `REFRESH_INVALID`           | Refresh token invalid/revoked/reused |
+|  403 | `FORBIDDEN`                 | Authenticated but not allowed        |
+|  403 | `MFA_REQUIRED`              | Step-up needed                       |
+|  404 | `NOT_FOUND`                 | Resource absent or not visible       |
+|  409 | `VERSION_CONFLICT`          | `baseVersion` mismatch               |
+|  409 | `JOB_STAGE_GATE_INCOMPLETE` | Gate requirements missing            |
+|  409 | `ILLEGAL_STAGE_TRANSITION`  | Invalid transition                   |
+|  409 | `IDEMPOTENCY_KEY_REUSED`    | Same key, different payload          |
+|  409 | `QUOTE_IMMUTABLE`           | Attempt to edit issued version       |
+|  409 | `SYNC_CURSOR_EXPIRED`       | Full resync required                 |
+|  422 | `DOMAIN_RULE_FAILED`        | Valid shape, invalid domain state    |
+|  429 | `RATE_LIMITED`              | Retry-After provided                 |
+|  500 | `INTERNAL_ERROR`            | No internal detail                   |
+|  503 | `DEPENDENCY_UNAVAILABLE`    | DB/storage/queue issue               |
 
 ---
 
@@ -102,8 +100,8 @@ Response:
 ```json
 {
   "data": [],
-  "page": {"nextCursor": "...", "hasMore": true},
-  "meta": {"requestId": "..."}
+  "page": { "nextCursor": "...", "hasMore": true },
+  "meta": { "requestId": "..." }
 }
 ```
 
@@ -148,56 +146,56 @@ No blind overwrite. Critical entities (stage, quote, test, approval) require man
 
 ### 5.1 Auth and me
 
-| Method | Path | Purpose | Auth |
-|---|---|---|---|
-| POST | `/auth/register` | Create account | Public, rate-limited |
-| POST | `/auth/login` | Sign in | Public, rate-limited |
-| POST | `/auth/refresh` | Rotate refresh | Refresh token |
-| POST | `/auth/logout` | Revoke session | Bearer |
-| POST | `/auth/password/forgot` | Request reset | Public, rate-limited |
-| POST | `/auth/password/reset` | Reset password | Token |
-| POST | `/auth/mfa/enroll` | Begin TOTP enrollment | Bearer |
-| POST | `/auth/mfa/verify` | Verify TOTP/step-up | Bearer |
-| GET | `/me` | Current profile/memberships | Bearer |
-| PATCH | `/me` | Update profile | Bearer |
-| GET/PATCH | `/me/preferences` | Language, units, notifications | Bearer |
+| Method    | Path                    | Purpose                        | Auth                 |
+| --------- | ----------------------- | ------------------------------ | -------------------- |
+| POST      | `/auth/register`        | Create account                 | Public, rate-limited |
+| POST      | `/auth/login`           | Sign in                        | Public, rate-limited |
+| POST      | `/auth/refresh`         | Rotate refresh                 | Refresh token        |
+| POST      | `/auth/logout`          | Revoke session                 | Bearer               |
+| POST      | `/auth/password/forgot` | Request reset                  | Public, rate-limited |
+| POST      | `/auth/password/reset`  | Reset password                 | Token                |
+| POST      | `/auth/mfa/enroll`      | Begin TOTP enrollment          | Bearer               |
+| POST      | `/auth/mfa/verify`      | Verify TOTP/step-up            | Bearer               |
+| GET       | `/me`                   | Current profile/memberships    | Bearer               |
+| PATCH     | `/me`                   | Update profile                 | Bearer               |
+| GET/PATCH | `/me/preferences`       | Language, units, notifications | Bearer               |
 
 ### 5.2 Organizations, members, devices
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/organizations` | Create organization |
-| GET | `/organizations/current` | Current organization |
-| PATCH | `/organizations/current` | Update organization |
-| GET | `/organizations/current/members` | List members |
-| POST | `/organizations/current/invitations` | Invite member |
-| POST | `/invitations/:token/accept` | Accept invitation |
-| PATCH | `/organizations/current/members/:userId` | Change role/status |
-| GET | `/devices` | List devices |
-| POST | `/devices/register` | Register installation |
-| POST | `/devices/:id/challenge` | Request challenge |
-| POST | `/devices/:id/verify` | Verify challenge |
-| DELETE | `/devices/:id` | Revoke device |
-| GET | `/entitlements/current` | Current entitlement snapshot |
-| POST | `/admin/organizations/:id/entitlements` | Admin pilot provisioning |
+| Method | Path                                     | Purpose                      |
+| ------ | ---------------------------------------- | ---------------------------- |
+| POST   | `/organizations`                         | Create organization          |
+| GET    | `/organizations/current`                 | Current organization         |
+| PATCH  | `/organizations/current`                 | Update organization          |
+| GET    | `/organizations/current/members`         | List members                 |
+| POST   | `/organizations/current/invitations`     | Invite member                |
+| POST   | `/invitations/:token/accept`             | Accept invitation            |
+| PATCH  | `/organizations/current/members/:userId` | Change role/status           |
+| GET    | `/devices`                               | List devices                 |
+| POST   | `/devices/register`                      | Register installation        |
+| POST   | `/devices/:id/challenge`                 | Request challenge            |
+| POST   | `/devices/:id/verify`                    | Verify challenge             |
+| DELETE | `/devices/:id`                           | Revoke device                |
+| GET    | `/entitlements/current`                  | Current entitlement snapshot |
+| POST   | `/admin/organizations/:id/entitlements`  | Admin pilot provisioning     |
 
 ### 5.3 Customers, sites, jobs
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET/POST | `/customers` | List/create |
-| GET/PATCH | `/customers/:id` | Detail/update |
-| GET/POST | `/customers/:id/contacts` | Contacts |
-| GET/POST | `/sites` | List/create |
-| GET/PATCH | `/sites/:id` | Detail/update |
-| GET/POST | `/jobs` | List/create |
-| GET/PATCH | `/jobs/:id` | Detail/update |
-| POST | `/jobs/:id/stage-transitions` | Transition command |
-| GET | `/jobs/:id/stage-events` | Stage history |
-| POST | `/jobs/:id/stage-exceptions` | Authorized exception |
-| GET/POST | `/jobs/:id/assignments` | Assignees |
-| GET/POST | `/jobs/:id/comments` | Comments |
-| GET | `/jobs/:id/activity` | Readable timeline |
+| Method    | Path                          | Purpose              |
+| --------- | ----------------------------- | -------------------- |
+| GET/POST  | `/customers`                  | List/create          |
+| GET/PATCH | `/customers/:id`              | Detail/update        |
+| GET/POST  | `/customers/:id/contacts`     | Contacts             |
+| GET/POST  | `/sites`                      | List/create          |
+| GET/PATCH | `/sites/:id`                  | Detail/update        |
+| GET/POST  | `/jobs`                       | List/create          |
+| GET/PATCH | `/jobs/:id`                   | Detail/update        |
+| POST      | `/jobs/:id/stage-transitions` | Transition command   |
+| GET       | `/jobs/:id/stage-events`      | Stage history        |
+| POST      | `/jobs/:id/stage-exceptions`  | Authorized exception |
+| GET/POST  | `/jobs/:id/assignments`       | Assignees            |
+| GET/POST  | `/jobs/:id/comments`          | Comments             |
+| GET       | `/jobs/:id/activity`          | Readable timeline    |
 
 Create job example:
 
@@ -227,30 +225,30 @@ POST /v1/jobs/:id/stage-transitions
 
 ### 5.4 Survey
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET/PUT | `/jobs/:id/survey` | Read/upsert survey |
-| PATCH | `/jobs/:id/survey/sections/:key` | Section answers |
-| GET/POST | `/jobs/:id/survey/camera-positions` | Positions |
-| PATCH/DELETE | `/jobs/:id/survey/camera-positions/:positionId` | Edit/remove |
-| POST | `/jobs/:id/survey/photos` | Link uploaded photo |
-| GET | `/jobs/:id/survey/completeness` | Required/recommended/unknown |
+| Method       | Path                                            | Purpose                      |
+| ------------ | ----------------------------------------------- | ---------------------------- |
+| GET/PUT      | `/jobs/:id/survey`                              | Read/upsert survey           |
+| PATCH        | `/jobs/:id/survey/sections/:key`                | Section answers              |
+| GET/POST     | `/jobs/:id/survey/camera-positions`             | Positions                    |
+| PATCH/DELETE | `/jobs/:id/survey/camera-positions/:positionId` | Edit/remove                  |
+| POST         | `/jobs/:id/survey/photos`                       | Link uploaded photo          |
+| GET          | `/jobs/:id/survey/completeness`                 | Required/recommended/unknown |
 
 ### 5.5 Design, coverage, sizing
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET/POST | `/jobs/:id/design-versions` | List/create draft |
-| GET/PATCH | `/jobs/:id/design-versions/:versionId` | Detail/update |
-| POST | `/jobs/:id/design-versions/:versionId/approve` | Approve/review |
-| GET/POST | `/jobs/:id/design-versions/:versionId/cameras` | Design cameras |
-| PATCH/DELETE | `/design-cameras/:id` | Edit/remove |
-| POST | `/design-cameras/:id/coverage` | Compute coverage |
-| GET | `/jobs/:id/design-versions/:versionId/coverage` | Results |
-| GET | `/coverage-standards` | Available standards/versions |
-| POST | `/jobs/:id/sizing-snapshots` | Save sizing snapshot |
-| GET | `/jobs/:id/sizing-snapshots` | List snapshots |
-| GET/POST | `/jobs/:id/bom` | BOM lines |
+| Method       | Path                                            | Purpose                      |
+| ------------ | ----------------------------------------------- | ---------------------------- |
+| GET/POST     | `/jobs/:id/design-versions`                     | List/create draft            |
+| GET/PATCH    | `/jobs/:id/design-versions/:versionId`          | Detail/update                |
+| POST         | `/jobs/:id/design-versions/:versionId/approve`  | Approve/review               |
+| GET/POST     | `/jobs/:id/design-versions/:versionId/cameras`  | Design cameras               |
+| PATCH/DELETE | `/design-cameras/:id`                           | Edit/remove                  |
+| POST         | `/design-cameras/:id/coverage`                  | Compute coverage             |
+| GET          | `/jobs/:id/design-versions/:versionId/coverage` | Results                      |
+| GET          | `/coverage-standards`                           | Available standards/versions |
+| POST         | `/jobs/:id/sizing-snapshots`                    | Save sizing snapshot         |
+| GET          | `/jobs/:id/sizing-snapshots`                    | List snapshots               |
+| GET/POST     | `/jobs/:id/bom`                                 | BOM lines                    |
 
 Coverage response:
 
@@ -258,7 +256,7 @@ Coverage response:
 {
   "id": "uuid",
   "state": "pass",
-  "standard": {"key": "dori_2014", "version": 1, "label": "DORI 2014"},
+  "standard": { "key": "dori_2014", "version": 1, "label": "DORI 2014" },
   "purpose": "recognize",
   "thresholdPxPerM": 125,
   "result": {
@@ -267,7 +265,7 @@ Coverage response:
     "coverageWidthM": 9.6,
     "pxPerM": 208.3
   },
-  "assumptions": {"distanceM": 5, "sensor": "1/2.8\"", "focalLengthMm": 4},
+  "assumptions": { "distanceM": 5, "sensor": "1/2.8\"", "focalLengthMm": 4 },
   "formulaVersion": "coverage-1",
   "computedAt": "2026-12-07T10:00:00Z"
 }
@@ -275,75 +273,76 @@ Coverage response:
 
 ### 5.6 Quotes
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET/POST | `/jobs/:id/quotes` | List/create |
-| GET | `/quotes/:id` | Quote detail |
-| POST | `/quotes/:id/versions` | New draft version |
-| GET/PATCH | `/quotes/:id/versions/:versionId` | Draft edit |
-| POST | `/quotes/:id/versions/:versionId/lines` | Add line |
-| PATCH/DELETE | `/quote-lines/:id` | Edit/remove draft line |
-| POST | `/quotes/:id/versions/:versionId/issue` | Issue immutable version |
-| POST | `/quotes/:id/versions/:versionId/decisions` | Customer decision |
-| POST | `/quotes/:id/versions/:versionId/pdf` | Generate PDF |
-| GET | `/quotes/:id/versions/:versionId/pdf` | Signed download |
+| Method       | Path                                        | Purpose                 |
+| ------------ | ------------------------------------------- | ----------------------- |
+| GET/POST     | `/jobs/:id/quotes`                          | List/create             |
+| GET          | `/quotes/:id`                               | Quote detail            |
+| POST         | `/quotes/:id/versions`                      | New draft version       |
+| GET/PATCH    | `/quotes/:id/versions/:versionId`           | Draft edit              |
+| POST         | `/quotes/:id/versions/:versionId/lines`     | Add line                |
+| PATCH/DELETE | `/quote-lines/:id`                          | Edit/remove draft line  |
+| POST         | `/quotes/:id/versions/:versionId/issue`     | Issue immutable version |
+| POST         | `/quotes/:id/versions/:versionId/decisions` | Customer decision       |
+| POST         | `/quotes/:id/versions/:versionId/pdf`       | Generate PDF            |
+| GET          | `/quotes/:id/versions/:versionId/pdf`       | Signed download         |
 
 Rules: server recalculates totals; issued version immutable; no payment status; tax state explicit.
 
 ### 5.7 Install, commission, handover, maintenance
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET/POST | `/jobs/:id/install/tasks` | Tasks |
-| PATCH | `/install/tasks/:id` | Status/assignment |
-| GET/POST | `/jobs/:id/install/deviations` | Deviations |
-| POST | `/install/deviations/:id/review` | Approve/reject |
-| GET/POST | `/jobs/:id/ip-allocations` | IP plan |
-| GET/POST | `/jobs/:id/commissioning-runs` | Runs |
-| GET/PATCH | `/commissioning-runs/:id` | Run detail |
-| POST | `/commissioning-runs/:id/results` | Append test result |
-| POST | `/commissioning-runs/:id/exceptions` | Exception |
-| POST | `/commissioning-runs/:id/sign-off` | Sign off |
-| POST | `/jobs/:id/handover` | Create handover |
-| GET/POST | `/jobs/:id/assets` | Assets |
-| GET/PATCH | `/assets/:id` | Asset detail |
-| GET | `/assets/by-qr/:token` | Authorized QR lookup |
-| POST | `/jobs/:id/handover/acceptance` | Signature/acceptance |
-| GET/POST | `/maintenance/plans` | Plans |
-| GET/POST | `/maintenance/visits` | Visits |
-| PATCH | `/maintenance/visits/:id` | Update visit |
-| POST | `/maintenance/visits/:id/findings` | Findings |
+| Method    | Path                                 | Purpose              |
+| --------- | ------------------------------------ | -------------------- |
+| GET/POST  | `/jobs/:id/install/tasks`            | Tasks                |
+| PATCH     | `/install/tasks/:id`                 | Status/assignment    |
+| GET/POST  | `/jobs/:id/install/deviations`       | Deviations           |
+| POST      | `/install/deviations/:id/review`     | Approve/reject       |
+| GET/POST  | `/jobs/:id/ip-allocations`           | IP plan              |
+| GET/POST  | `/jobs/:id/commissioning-runs`       | Runs                 |
+| GET/PATCH | `/commissioning-runs/:id`            | Run detail           |
+| POST      | `/commissioning-runs/:id/results`    | Append test result   |
+| POST      | `/commissioning-runs/:id/exceptions` | Exception            |
+| POST      | `/commissioning-runs/:id/sign-off`   | Sign off             |
+| POST      | `/jobs/:id/handover`                 | Create handover      |
+| GET/POST  | `/jobs/:id/assets`                   | Assets               |
+| GET/PATCH | `/assets/:id`                        | Asset detail         |
+| GET       | `/assets/by-qr/:token`               | Authorized QR lookup |
+| POST      | `/jobs/:id/handover/acceptance`      | Signature/acceptance |
+| GET/POST  | `/maintenance/plans`                 | Plans                |
+| GET/POST  | `/maintenance/visits`                | Visits               |
+| PATCH     | `/maintenance/visits/:id`            | Update visit         |
+| POST      | `/maintenance/visits/:id/findings`   | Findings             |
 
 ### 5.8 Equipment
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/equipment/search?q=&filters=` | Search |
-| GET | `/equipment/models/:id` | Model detail |
-| GET | `/equipment/models/:id/sources` | Sources |
-| GET | `/equipment/catalogue/version` | Active version |
-| GET | `/equipment/catalogue/delta?fromVersion=` | Delta |
-| POST | `/equipment/corrections` | Submit correction |
-| GET | `/admin/equipment/imports` | Import runs |
-| POST | `/admin/equipment/imports` | Start import |
-| POST | `/admin/equipment/imports/:id/publish` | Publish |
-| POST | `/admin/equipment/imports/:id/rollback` | Rollback |
-| GET | `/admin/equipment/corrections` | Review queue |
-| PATCH | `/admin/equipment/corrections/:id` | Accept/reject |
+| Method | Path                                      | Purpose           |
+| ------ | ----------------------------------------- | ----------------- |
+| GET    | `/equipment/search?q=&filters=`           | Search            |
+| GET    | `/equipment/models/:id`                   | Model detail      |
+| GET    | `/equipment/models/:id/sources`           | Sources           |
+| GET    | `/equipment/catalogue/version`            | Active version    |
+| GET    | `/equipment/catalogue/delta?fromVersion=` | Delta             |
+| POST   | `/equipment/corrections`                  | Submit correction |
+| GET    | `/admin/equipment/imports`                | Import runs       |
+| POST   | `/admin/equipment/imports`                | Start import      |
+| POST   | `/admin/equipment/imports/:id/publish`    | Publish           |
+| POST   | `/admin/equipment/imports/:id/rollback`   | Rollback          |
+| GET    | `/admin/equipment/corrections`            | Review queue      |
+| PATCH  | `/admin/equipment/corrections/:id`        | Accept/reject     |
 
-Search response includes `matchReason`, `verificationState`, `missingFields`, `sourceCount`, `lastVerifiedAt`. Never invent specs.
+Search response includes `matchReason`, `verificationState`, `missingFields`, `sourceCount`, `lastVerifiedAt`. Never
+invent specs.
 
 ### 5.9 Files and reports
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/files/presign` | Authorize upload; return short-lived URL |
-| POST | `/files/:id/finalize` | Finalize/verify |
-| GET | `/files/:id/access` | Short-lived download |
-| DELETE | `/files/:id` | Policy-permitted delete |
-| POST | `/jobs/:id/reports` | Request report |
-| GET | `/reports/:id` | Report metadata |
-| GET | `/reports/:id/download` | Signed download |
+| Method | Path                    | Purpose                                  |
+| ------ | ----------------------- | ---------------------------------------- |
+| POST   | `/files/presign`        | Authorize upload; return short-lived URL |
+| POST   | `/files/:id/finalize`   | Finalize/verify                          |
+| GET    | `/files/:id/access`     | Short-lived download                     |
+| DELETE | `/files/:id`            | Policy-permitted delete                  |
+| POST   | `/jobs/:id/reports`     | Request report                           |
+| GET    | `/reports/:id`          | Report metadata                          |
+| GET    | `/reports/:id/download` | Signed download                          |
 
 Upload flow:
 
@@ -356,28 +355,28 @@ Upload flow:
 
 ### 5.10 Sync
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | `/sync/push` | Batch operations |
-| GET | `/sync/pull?cursor=&limit=` | Change feed |
-| GET | `/sync/status` | Device/server sync state |
+| Method | Path                        | Purpose                  |
+| ------ | --------------------------- | ------------------------ |
+| POST   | `/sync/push`                | Batch operations         |
+| GET    | `/sync/pull?cursor=&limit=` | Change feed              |
+| GET    | `/sync/status`              | Device/server sync state |
 
 See [sync protocol](sync-protocol.md).
 
 ### 5.11 Admin
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/admin/organizations` | List organizations |
-| GET/PATCH | `/admin/organizations/:id` | Detail/status |
-| GET | `/admin/users` | Users |
-| GET | `/admin/devices` | Devices |
-| POST | `/admin/support-grants` | Scoped support access |
-| DELETE | `/admin/support-grants/:id` | Revoke |
-| GET | `/admin/audit` | Audit query |
-| GET/POST | `/admin/announcements` | Announcements |
-| GET/POST | `/admin/releases` | Release metadata |
-| GET/PATCH | `/admin/feature-flags` | Flags |
+| Method    | Path                        | Purpose               |
+| --------- | --------------------------- | --------------------- |
+| GET       | `/admin/organizations`      | List organizations    |
+| GET/PATCH | `/admin/organizations/:id`  | Detail/status         |
+| GET       | `/admin/users`              | Users                 |
+| GET       | `/admin/devices`            | Devices               |
+| POST      | `/admin/support-grants`     | Scoped support access |
+| DELETE    | `/admin/support-grants/:id` | Revoke                |
+| GET       | `/admin/audit`              | Audit query           |
+| GET/POST  | `/admin/announcements`      | Announcements         |
+| GET/POST  | `/admin/releases`           | Release metadata      |
+| GET/PATCH | `/admin/feature-flags`      | Flags                 |
 
 No payment endpoints.
 
@@ -389,39 +388,40 @@ No payment endpoints.
 
 ## 6. Authorization matrix
 
-| Action | Owner | Admin | Supervisor | Technician | Viewer |
-|---|---|---|---|---|---|
-| Organization settings | ✅ | ✅ | — | — | — |
-| Invite/remove member | ✅ | ✅ | — | — | — |
-| Create/edit customer/site | ✅ | ✅ | ✅ | ✅ | — |
-| Create job | ✅ | ✅ | ✅ | ✅ | — |
-| Edit survey | ✅ | ✅ | ✅ | ✅ | — |
-| Approve design | ✅ | ✅ | ✅ | — | — |
-| Issue quote | ✅ | ✅ | ✅ | — | — |
-| Record customer decision | ✅ | ✅ | ✅ | ✅ | — |
-| Update install task | ✅ | ✅ | ✅ | ✅ | — |
-| Sign off commissioning | ✅ | ✅ | ✅ | — | — |
-| Handover acceptance | ✅ | ✅ | ✅ | ✅ | — |
-| Export customer report | ✅ | ✅ | ✅ | — | — |
-| View audit | ✅ | ✅ | — | — | — |
-| Support grant | Platform admin only, with approval | — | — | — | — |
+| Action                    | Owner                              | Admin | Supervisor | Technician | Viewer |
+| ------------------------- | ---------------------------------- | ----- | ---------- | ---------- | ------ |
+| Organization settings     | ✅                                 | ✅    | —          | —          | —      |
+| Invite/remove member      | ✅                                 | ✅    | —          | —          | —      |
+| Create/edit customer/site | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Create job                | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Edit survey               | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Approve design            | ✅                                 | ✅    | ✅         | —          | —      |
+| Issue quote               | ✅                                 | ✅    | ✅         | —          | —      |
+| Record customer decision  | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Update install task       | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Sign off commissioning    | ✅                                 | ✅    | ✅         | —          | —      |
+| Handover acceptance       | ✅                                 | ✅    | ✅         | ✅         | —      |
+| Export customer report    | ✅                                 | ✅    | ✅         | —          | —      |
+| View audit                | ✅                                 | ✅    | —          | —          | —      |
+| Support grant             | Platform admin only, with approval | —     | —          | —          | —      |
 
-Rules: deny by default; resource load checks organization; foreign IDs return 404; role changes invalidate sessions; platform admin is separate from organization membership.
+Rules: deny by default; resource load checks organization; foreign IDs return 404; role changes invalidate sessions;
+platform admin is separate from organization membership.
 
 ---
 
 ## 7. Rate limits (proposed)
 
-| Area | Limit |
-|---|---|
-| Login | 5/min/IP + account backoff |
-| Refresh | 30/min/device |
-| General API | 120/min/user |
-| Search | 60/min/user |
-| File access | 60/min/user |
-| QR resolution | 30/min/user |
-| Sync push | 10/min/device |
-| Report generation | 5/hour/organization |
+| Area              | Limit                      |
+| ----------------- | -------------------------- |
+| Login             | 5/min/IP + account backoff |
+| Refresh           | 30/min/device              |
+| General API       | 120/min/user               |
+| Search            | 60/min/user                |
+| File access       | 60/min/user                |
+| QR resolution     | 30/min/user                |
+| Sync push         | 10/min/device              |
+| Report generation | 5/hour/organization        |
 
 429 includes `Retry-After`. Limits are configurable; Redis-backed when multiple instances exist.
 

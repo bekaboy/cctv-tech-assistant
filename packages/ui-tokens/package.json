@@ -16,20 +16,20 @@
     "./contrast": "./scripts/check-contrast.mjs"
   },
   "scripts": {
-    "build": "tsc && cp tokens.json dist/tokens.json",
+    "build": "tsc && mkdir -p dist && cp tokens.json dist/tokens.json",
     "dev": "tsc --watch",
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:design": "node scripts/check-design.mjs",
+    "check:design": "node ../../scripts/design-scan.mjs",
     "clean": "rm -rf dist"
   },
   "devDependencies": {
     "@cctv/config": "workspace:*",
-    "typescript": "^5.3.3",
+    "@types/tinycolor2": "^1.4.6",
     "eslint": "^8.56.0",
     "tinycolor2": "^1.6.0",
-    "@types/tinycolor2": "^1.4.6"
-  },
-  "dependencies": {}
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
 }

@@ -1,0 +1,69 @@
+import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import {
+  NotoSansEthiopic_400Regular,
+  NotoSansEthiopic_500Medium,
+  NotoSansEthiopic_600SemiBold,
+} from '@expo-google-fonts/noto-sans-ethiopic';
+import { useFonts } from 'expo-font';
+import { getLocales } from 'expo-localization';
+import { StatusBar } from 'expo-status-bar';
+import { useState } from 'react';
+import { ActivityIndicator, Platform, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import type { Locale } from './i18n';
+import { TodayScreen, type TodayVariant } from './screens/TodayScreen';
+import { useTheme } from './theme';
+
+function webParam(name: string): string | null {
+  if (Platform.OS !== 'web') return null;
+  const location = (globalThis as { location?: { search?: string } }).location;
+  if (!location?.search) return null;
+  return new URLSearchParams(location.search).get(name);
+}
+
+function initialLocale(): Locale {
+  const requested = webParam('lang');
+  if (requested === 'am' || requested === 'en') return requested;
+  const languageCode = getLocales()[0]?.languageCode;
+  return languageCode === 'am' ? 'am' : 'en';
+}
+
+function initialVariant(): TodayVariant {
+  return webParam('state') === 'empty' ? 'empty' : 'sample';
+}
+
+export default function App() {
+  const [locale, setLocale] = useState<Locale>(initialLocale);
+  const variant = initialVariant();
+  const theme = useTheme();
+  const [fontsLoaded, fontError] = useFonts({
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    NotoSansEthiopic_400Regular,
+    NotoSansEthiopic_500Medium,
+    NotoSansEthiopic_600SemiBold,
+  });
+
+  const ready = fontsLoaded || Boolean(fontError);
+
+  return (
+    <SafeAreaProvider>
+      <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
+      {ready ? (
+        <TodayScreen locale={locale} onLocaleChange={setLocale} variant={variant} />
+      ) : (
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: theme.color.bg,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <ActivityIndicator color={theme.color.brand} />
+        </View>
+      )}
+    </SafeAreaProvider>
+  );
+}

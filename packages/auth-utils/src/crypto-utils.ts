@@ -1,11 +1,18 @@
 export class CryptoUtils {
-  static async hash(data: string, algorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256'): Promise<string> {
+  static async hash(
+    data: string,
+    algorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256'
+  ): Promise<string> {
     const encoder = new TextEncoder();
     const hash = await crypto.subtle.digest(algorithm, encoder.encode(data));
     return btoa(String.fromCharCode(...new Uint8Array(hash)));
   }
 
-  static async hmac(key: string, data: string, algorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256'): Promise<string> {
+  static async hmac(
+    key: string,
+    data: string,
+    algorithm: 'SHA-256' | 'SHA-384' | 'SHA-512' = 'SHA-256'
+  ): Promise<string> {
     const encoder = new TextEncoder();
     const cryptoKey = await crypto.subtle.importKey(
       'raw',
@@ -48,14 +55,10 @@ export class CryptoUtils {
       false,
       ['decrypt']
     );
-    const combined = Uint8Array.from(atob(ciphertextB64), (c) => c.charCodeAt(0));
+    const combined = Uint8Array.from(atob(ciphertextB64), c => c.charCodeAt(0));
     const iv = combined.slice(0, 12);
     const ciphertext = combined.slice(12);
-    const plaintext = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv },
-      cryptoKey,
-      ciphertext
-    );
+    const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, ciphertext);
     return new TextDecoder().decode(plaintext);
   }
 
@@ -63,7 +66,7 @@ export class CryptoUtils {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
     const random = new Uint8Array(length);
     crypto.getRandomValues(random);
-    return Array.from(random, (byte) => chars[byte % chars.length]).join('');
+    return Array.from(random, byte => chars[byte % chars.length]).join('');
   }
 
   static generateIdempotencyKey(): string {

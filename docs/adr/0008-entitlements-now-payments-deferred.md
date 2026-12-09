@@ -8,12 +8,15 @@
 
 ## Context
 
-The owner has deferred all payment and subscription-purchase work. The product still needs to control pilot access, seats, and features, and the architecture should not paint itself into a corner for a future payment phase.
+The owner has deferred all payment and subscription-purchase work. The product still needs to control pilot access,
+seats, and features, and the architecture should not paint itself into a corner for a future payment phase.
 
 ## Decision
 
-- Implement an **entitlement seam**: organization feature/seat/status state, admin-provisioned for the pilot, server-authoritative.
-- No payment tables, endpoints, checkout, receipt upload, price, trial, billing UI, or purchase CTA in the current phase.
+- Implement an **entitlement seam**: organization feature/seat/status state, admin-provisioned for the pilot,
+  server-authoritative.
+- No payment tables, endpoints, checkout, receipt upload, price, trial, billing UI, or purchase CTA in the current
+  phase.
 - No payment admin screens.
 - A future payment phase requires a new ADR, provider/merchant evidence, tax/refund policy, and end-to-end tests.
 - Offline clients may cache a signed entitlement snapshot with a bounded grace window; exact grace is OPEN.

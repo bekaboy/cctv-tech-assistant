@@ -65,7 +65,7 @@ export class AttachmentSync {
     if (this.activeUploads >= this.MAX_CONCURRENT) return;
 
     const pending = Array.from(this.uploadQueue.values())
-      .filter((item) => item.status === 'pending' || item.status === 'failed')
+      .filter(item => item.status === 'pending' || item.status === 'failed')
       .slice(0, this.MAX_CONCURRENT - this.activeUploads);
 
     for (const item of pending) {
@@ -92,7 +92,7 @@ export class AttachmentSync {
       this.uploadQueue.set(item.id, { ...item });
 
       const file = await this.readFile(item.localPath);
-      await this.uploadToSignedUrl(uploadUrlResponse.uploadUrl, file, (progress) => {
+      await this.uploadToSignedUrl(uploadUrlResponse.uploadUrl, file, progress => {
         this.updateStatus(item.id, 'uploading', progress);
       });
 
@@ -123,7 +123,7 @@ export class AttachmentSync {
   ): Promise<void> {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.upload.onprogress = (event) => {
+      xhr.upload.onprogress = event => {
         if (event.lengthComputable) {
           onProgress(Math.round((event.loaded / event.total) * 100));
         }

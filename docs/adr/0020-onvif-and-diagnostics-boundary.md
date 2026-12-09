@@ -8,7 +8,9 @@
 
 ## Context
 
-Technicians need to confirm device identity, capabilities, and stream reachability. ONVIF is common, but discovery and device access require credentials and an authorized network. The MVP does not store camera/NVR credentials. A diagnostics feature could easily become an unsafe network scanner.
+Technicians need to confirm device identity, capabilities, and stream reachability. ONVIF is common, but discovery and
+device access require credentials and an authorized network. The MVP does not store camera/NVR credentials. A
+diagnostics feature could easily become an unsafe network scanner.
 
 ## Decision
 
@@ -16,7 +18,8 @@ Technicians need to confirm device identity, capabilities, and stream reachabili
 - A future diagnostics adapter may use `agsh/onvif` (MIT) behind an interface.
 - Default is **read-only**: device info, capabilities, media profiles, stream reachability.
 - No default-credential testing, no brute force, no arbitrary public scanning, no silent writes.
-- Credentials, if ever supported, require a vault, per-job authorization, audit, rotation, and a separate ADR superseding ADR-0013.
+- Credentials, if ever supported, require a vault, per-job authorization, audit, rotation, and a separate ADR
+  superseding ADR-0013.
 - Diagnostic scope is an explicitly authorized subnet/job; results carry timestamp, scope, tool version, and evidence.
 - No compatibility guarantee from a successful ONVIF response.
 - A Site Agent, if ever built, is outbound-only, signed-job, scoped, and revocable.

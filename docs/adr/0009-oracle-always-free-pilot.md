@@ -8,15 +8,19 @@
 
 ## Context
 
-The pilot needs low-cost centralized hosting. Oracle Cloud Always Free is available, but has no Ethiopia region, no SLA, limited ARM/block/object storage, home-region binding, and idle reclamation. It cannot be treated as production-ready for paying customers or regulated data at scale.
+The pilot needs low-cost centralized hosting. Oracle Cloud Always Free is available, but has no Ethiopia region, no SLA,
+limited ARM/block/object storage, home-region binding, and idle reclamation. It cannot be treated as production-ready
+for paying customers or regulated data at scale.
 
 ## Decision
 
 - Use Oracle Cloud Always Free for **development/pilot only**.
-- Single ARM VM, Docker Compose/minimal runtime, Caddy/NGINX, PostgreSQL on a persistent volume, Redis for jobs/rate limits, worker, S3-compatible object storage.
+- Single ARM VM, Docker Compose/minimal runtime, Caddy/NGINX, PostgreSQL on a persistent volume, Redis for jobs/rate
+  limits, worker, S3-compatible object storage.
 - Nightly encrypted backups to separate storage/account; external uptime check.
 - No Kubernetes, no multi-region, no availability claim.
-- Production requires a paid/contracted environment with SLA, capacity, data-residency review, restore drill, monitoring, and security review.
+- Production requires a paid/contracted environment with SLA, capacity, data-residency review, restore drill,
+  monitoring, and security review.
 - Re-verify quotas/terms in the actual tenancy before provisioning.
 
 ## Alternatives considered
@@ -31,7 +35,8 @@ Positive: low pilot cost; simple topology.
 
 Negative: capacity/reclamation risk; cross-border data questions; no HA; ARM64 compatibility work.
 
-Security: single VM is a broad compromise target; minimal services, patching, least privilege, no public DB, monitoring, and a rebuild runbook are required.
+Security: single VM is a broad compromise target; minimal services, patching, least privilege, no public DB, monitoring,
+and a rebuild runbook are required.
 
 ## Validation
 

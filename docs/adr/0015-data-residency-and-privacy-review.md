@@ -8,11 +8,14 @@
 
 ## Context
 
-The product processes customer names, addresses, photos, signatures, device metadata, and job evidence. Oracle Johannesburg hosting may involve cross-border transfer. Ethiopian Personal Data Protection Proclamation No. 1321/2024 and related requirements need qualified legal review. This ADR cannot be accepted by engineering alone.
+The product processes customer names, addresses, photos, signatures, device metadata, and job evidence. Oracle
+Johannesburg hosting may involve cross-border transfer. Ethiopian Personal Data Protection Proclamation No. 1321/2024
+and related requirements need qualified legal review. This ADR cannot be accepted by engineering alone.
 
 ## Decision (proposed)
 
-- Do not collect real pilot data until a reviewed privacy notice, consent flow, retention schedule, processor list, and cross-border assessment exist.
+- Do not collect real pilot data until a reviewed privacy notice, consent flow, retention schedule, processor list, and
+  cross-border assessment exist.
 - Prefer data minimization and private storage.
 - Keep customer PII separate from equipment/catalogue data.
 - Provide access/export/deletion paths subject to legal retention.

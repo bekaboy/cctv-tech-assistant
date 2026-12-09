@@ -8,13 +8,17 @@
 
 ## Context
 
-The API must cover identity, organizations, jobs, surveys, design, quotes, files, sync, equipment, reports, and admin. The initial scale assumption is up to 100 organizations and 1,000 monthly active technicians. A microservice split would add network, deployment, and consistency complexity before it is justified.
+The API must cover identity, organizations, jobs, surveys, design, quotes, files, sync, equipment, reports, and admin.
+The initial scale assumption is up to 100 organizations and 1,000 monthly active technicians. A microservice split would
+add network, deployment, and consistency complexity before it is justified.
 
 ## Decision
 
 Build the backend as a **NestJS modular monolith** with explicit modules:
 
-`auth`, `organizations`, `users`, `devices`, `customers`, `sites`, `jobs`, `survey`, `design`, `calculators`, `quotes`, `install`, `commissioning`, `handover`, `assets`, `maintenance`, `equipment`, `files`, `sync`, `reports`, `admin`, `audit`, `notifications`.
+`auth`, `organizations`, `users`, `devices`, `customers`, `sites`, `jobs`, `survey`, `design`, `calculators`, `quotes`,
+`install`, `commissioning`, `handover`, `assets`, `maintenance`, `equipment`, `files`, `sync`, `reports`, `admin`,
+`audit`, `notifications`.
 
 Rules:
 
@@ -36,9 +40,11 @@ Rules:
 
 Positive: one deploy, shared transactions, clear module boundaries, easier debugging.
 
-Negative: a monolith can become tangled; module boundaries must be enforced in review/CI. A single process is a single failure domain for the pilot.
+Negative: a monolith can become tangled; module boundaries must be enforced in review/CI. A single process is a single
+failure domain for the pilot.
 
-Security: authorization guards and tenant scope are centralized but must be tested per module; no module may bypass policy.
+Security: authorization guards and tenant scope are centralized but must be tested per module; no module may bypass
+policy.
 
 ## Validation
 

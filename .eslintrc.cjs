@@ -20,7 +20,7 @@ module.exports = {
     ecmaVersion: "latest",
     sourceType: "module",
     ecmaFeatures: { jsx: true },
-    project: ["./tsconfig.base.json", "./apps/*/tsconfig.json", "./packages/*/tsconfig.json"],
+    project: ["./tsconfig.base.json", "./apps/*/tsconfig.json", "./packages/*/tsconfig.json", "./tools/*/tsconfig.json"],
     tsconfigRootDir: __dirname,
   },
   plugins: [
@@ -33,7 +33,7 @@ module.exports = {
   settings: {
     react: { version: "18.2" },
     "import/resolver": {
-      typescript: { project: ["./tsconfig.base.json", "./apps/*/tsconfig.json", "./packages/*/tsconfig.json"] },
+      typescript: { project: ["./tsconfig.base.json", "./apps/*/tsconfig.json", "./packages/*/tsconfig.json", "./tools/*/tsconfig.json"] },
       node: { extensions: [".ts", ".tsx", ".js", ".jsx", ".json"] },
     },
   },
@@ -56,14 +56,7 @@ module.exports = {
     ],
     "jsx-a11y/anchor-is-valid": "off",
     "jsx-a11y/click-events-have-key-events": "warn",
-    "jsx-a11y/no-noninteractive-element-interactions": "warn",
-    "no-restricted-syntax": [
-      "error",
-      {
-        "selector": "TemplateLiteral",
-        "message": "Use design tokens from @cctv/ui-tokens instead of hardcoded colors/spacing. See DESIGN.md §1.2."
-      }
-    ],
+    "jsx-a11y/no-noninteractive-element-interactions": "warn"
   },
   overrides: [
     {

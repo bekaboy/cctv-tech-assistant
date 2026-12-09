@@ -1,5 +1,8 @@
-export { QuoteEngine } from './quote-engine';
-export { BomBuilder } from './bom-builder';
-export { EtbPricing } from './etb-pricing';
-export { QuotePdfGenerator } from './quote-pdf-generator';
-export { QuoteVersioning } from './quote-versioning';
+/**
+ * Quote engine, BOM, ETB pricing, versioning, and PDF.
+ *
+ * Status: planned. This package is a typed placeholder; no implementation is
+ * shipped in Piece 0. Do not import it from a screen until the domain piece
+ * that owns it is implemented and tested.
+ */
+export {};

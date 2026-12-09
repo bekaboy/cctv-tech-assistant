@@ -183,7 +183,9 @@ export class SyncEngine {
     return { synced, conflicts, failed };
   }
 
-  private async pushOperation(op: SyncOperation): Promise<{ conflict: boolean; serverVersion?: unknown }> {
+  private async pushOperation(
+    op: SyncOperation
+  ): Promise<{ conflict: boolean; serverVersion?: unknown }> {
     // This would call the API client to push the operation
     // For now, return no conflict as placeholder
     return { conflict: false };
@@ -218,14 +220,15 @@ export class SyncEngine {
         Date.now(),
       ]
     );
-    this.db.runSync(
-      `UPDATE sync_operations SET status = 'conflict', updated_at = ? WHERE id = ?`,
-      [Date.now(), op.id]
-    );
+    this.db.runSync(`UPDATE sync_operations SET status = 'conflict', updated_at = ? WHERE id = ?`, [
+      Date.now(),
+      op.id,
+    ]);
   }
 
   async pull(entityTypes?: EntityType[]): Promise<PullResult> {
-    if (!this.isOnline) return { entities: {} as Record<EntityType, unknown[]>, cursor: '', hasMore: false };
+    if (!this.isOnline)
+      return { entities: {} as Record<EntityType, unknown[]>, cursor: '', hasMore: false };
 
     // Placeholder for pull implementation
     return { entities: {} as Record<EntityType, unknown[]>, cursor: '', hasMore: false };
@@ -242,38 +245,48 @@ export class SyncEngine {
     }
   }
 
-  async getConflicts(): Promise<Array<{
-    id: string;
-    opId: string;
-    entityType: EntityType;
-    entityId: string;
-    localPayload: unknown;
-    serverPayload: unknown;
-  }>> {
+  async getConflicts(): Promise<
+    Array<{
+      id: string;
+      opId: string;
+      entityType: EntityType;
+      entityId: string;
+      localPayload: unknown;
+      serverPayload: unknown;
+    }>
+  > {
     return this.db.getAllSync(
       `SELECT id, op_id, entity_type, entity_id, local_payload, server_payload
        FROM sync_conflicts WHERE resolution IS NULL`
     );
   }
 
-  async resolveConflict(conflictId: string, resolution: 'local' | 'server' | 'merged', mergedPayload?: unknown): Promise<void> {
-    const conflict = this.db.getFirstSync(
-      `SELECT * FROM sync_conflicts WHERE id = ?`,
-      [conflictId]
-    );
+  async resolveConflict(
+    conflictId: string,
+    resolution: 'local' | 'server' | 'merged',
+    mergedPayload?: unknown
+  ): Promise<void> {
+    const conflict = this.db.getFirstSync(`SELECT * FROM sync_conflicts WHERE id = ?`, [
+      conflictId,
+    ]);
     if (!conflict) throw new Error('Conflict not found');
 
-    const finalPayload = resolution === 'merged' ? mergedPayload :
-      resolution === 'local' ? JSON.parse(conflict.local_payload) : JSON.parse(conflict.server_payload);
+    const finalPayload =
+      resolution === 'merged'
+        ? mergedPayload
+        : resolution === 'local'
+          ? JSON.parse(conflict.local_payload)
+          : JSON.parse(conflict.server_payload);
 
     if (resolution !== 'server') {
       await this.enqueue(conflict.entity_type, conflict.entity_id, 'upsert', finalPayload);
     }
 
-    this.db.runSync(
-      `UPDATE sync_conflicts SET resolution = ?, resolved_at = ? WHERE id = ?`,
-      [resolution, Date.now(), conflictId]
-    );
+    this.db.runSync(`UPDATE sync_conflicts SET resolution = ?, resolved_at = ? WHERE id = ?`, [
+      resolution,
+      Date.now(),
+      conflictId,
+    ]);
     this.db.runSync(
       `UPDATE sync_operations SET status = 'completed', updated_at = ? WHERE id = ?`,
       [Date.now(), conflict.op_id]

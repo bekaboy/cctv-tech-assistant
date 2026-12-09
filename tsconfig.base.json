@@ -12,24 +12,7 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "noEmit": true,
-    "baseUrl": ".",
-    "paths": {
-      "@cctv/api-client": ["packages/api-client/src"],
-      "@cctv/shared-types": ["packages/shared-types/src"],
-      "@cctv/ui-tokens": ["packages/ui-tokens/src"],
-      "@cctv/config": ["packages/config/src"],
-      "@cctv/db-schema": ["packages/db-schema/src"],
-      "@cctv/auth-utils": ["packages/auth-utils/src"],
-      "@cctv/sync-engine": ["packages/sync-engine/src"],
-      "@cctv/equipment-core": ["packages/equipment-core/src"],
-      "@cctv/report-core": ["packages/report-core/src"],
-      "@cctv/coverage-core": ["packages/coverage-core/src"],
-      "@cctv/sizing-core": ["packages/sizing-core/src"],
-      "@cctv/quote-core": ["packages/quote-core/src"],
-      "@cctv/commission-core": ["packages/commission-core/src"],
-      "@cctv/identification-core": ["packages/identification-core/src"]
-    }
+    "noEmit": true
   },
   "exclude": ["node_modules", "dist", "build", ".turbo", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"]
 }

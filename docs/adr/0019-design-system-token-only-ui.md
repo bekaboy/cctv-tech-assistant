@@ -8,11 +8,14 @@
 
 ## Context
 
-The initial design blueprint proposed a teal brand, status badges/chips, colored result boxes, greeting headlines, and card-heavy screens. Those patterns conflict with the mandatory design skill and create a generic dashboard rather than a field instrument. The product needs one enforceable visual language across mobile, admin, and PWA.
+The initial design blueprint proposed a teal brand, status badges/chips, colored result boxes, greeting headlines, and
+card-heavy screens. Those patterns conflict with the mandatory design skill and create a generic dashboard rather than a
+field instrument. The product needs one enforceable visual language across mobile, admin, and PWA.
 
 ## Decision
 
-- Adopt `DESIGN.md` as the visual contract: pure-neutral surfaces, one accent, token-only colors, 4/8 spacing, 6/10/16 radii, two font families, text+dot status, no pills/badges/gradients/side stripes/glass/emoji.
+- Adopt `DESIGN.md` as the visual contract: pure-neutral surfaces, one accent, token-only colors, 4/8 spacing, 6/10/16
+  radii, two font families, text+dot status, no pills/badges/gradients/side stripes/glass/emoji.
 - Use Inter for Latin UI and Noto Sans Ethiopic for Amharic; no third family.
 - Use the **survey tick rule** as the signature.
 - Status is plain text + 6–8 px dot; no colored boxes.
@@ -31,7 +34,8 @@ The initial design blueprint proposed a teal brand, status badges/chips, colored
 
 Positive: consistent, accessible, distinctive, enforceable.
 
-Negative: less decorative freedom; some conventional dashboard patterns are unavailable; changing the accent now requires a new owner decision and an ADR update.
+Negative: less decorative freedom; some conventional dashboard patterns are unavailable; changing the accent now
+requires a new owner decision and an ADR update.
 
 Security: no direct security impact; accessibility and honest status reduce field error risk.
 

@@ -98,8 +98,8 @@ enum RecorderKind {
 enum Connectivity {
   wifi
   ethernet
-  _4g
-  _5g
+  four_g
+  five_g
   coax
 }
 
@@ -201,14 +201,15 @@ model Organization {
   users           User[]
   jobs            Job[]
   devices         DeviceInstallation[]
-  equipmentModels EquipmentModel[]
+  equipmentModels EquipmentModel[] @relation("EquipmentModelOrganization")
   files           File[]
   auditEvents     AuditEvent[]
   changeLogs      ChangeLog[]
   idempotencyKeys IdempotencyKey[]
   syncOperations  ProcessedSyncOperation[]
+  installedDevices InstalledDevice[] @relation("InstalledDeviceOrganization")
 
-  @@index [slug]
+  @@index([slug])
 }
 
 model User {
@@ -233,10 +234,12 @@ model User {
   passwordResetTokens PasswordResetToken[]
   auditEvents     AuditEvent[]
   changeLogs      ChangeLog[]
+  assignedJobs    Job[]          @relation("AssignedJobs")
+  createdJobs     Job[]          @relation("CreatedJobs")
 
-  @@unique [organizationId, email]
-  @@index [organizationId]
-  @@index [email]
+  @@unique([organizationId, email])
+  @@index([organizationId])
+  @@index([email])
 }
 
 model AuthIdentity {
@@ -253,8 +256,8 @@ model AuthIdentity {
 
   user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique [provider, providerId]
-  @@index [userId]
+  @@unique([provider, providerId])
+  @@index([userId])
 }
 
 model RefreshToken {
@@ -267,9 +270,9 @@ model RefreshToken {
 
   user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index [userId]
-  @@index [tokenHash]
-  @@index [expiresAt]
+  @@index([userId])
+  @@index([tokenHash])
+  @@index([expiresAt])
 }
 
 model DeviceInstallation {
@@ -291,9 +294,9 @@ model DeviceInstallation {
   user            User @relation(fields: [userId], references: [id], onDelete: Cascade)
   deviceChallenges DeviceChallenge[]
 
-  @@index [organizationId]
-  @@index [userId]
-  @@index [deviceId]
+  @@index([organizationId])
+  @@index([userId])
+  @@index([deviceId])
 }
 
 model DeviceChallenge {
@@ -306,8 +309,8 @@ model DeviceChallenge {
 
   deviceInstallation   DeviceInstallation @relation(fields: [deviceInstallationId], references: [id], onDelete: Cascade)
 
-  @@index [deviceInstallationId]
-  @@index [expiresAt]
+  @@index([deviceInstallationId])
+  @@index([expiresAt])
 }
 
 model MfaCredential {
@@ -321,7 +324,7 @@ model MfaCredential {
 
   user          User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index [userId]
+  @@index([userId])
 }
 
 model PasswordResetToken {
@@ -334,9 +337,9 @@ model PasswordResetToken {
 
   user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@index [userId]
-  @@index [tokenHash]
-  @@index [expiresAt]
+  @@index([userId])
+  @@index([tokenHash])
+  @@index([expiresAt])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -372,14 +375,14 @@ model Job {
   commissions     Commission[]
   handovers       Handover[]
   maintenances    Maintenance[]
-  files           File[]
-  auditEvents     AuditEvent[]
+  files           File[]         @relation("JobFiles")
+  auditEvents     AuditEvent[]   @relation("JobAuditEvents")
 
-  @@unique [organizationId, number]
-  @@index [organizationId]
-  @@index [status]
-  @@index [currentStage]
-  @@index [assignedTechId]
+  @@unique([organizationId, number])
+  @@index([organizationId])
+  @@index([status])
+  @@index([currentStage])
+  @@index([assignedTechId])
 }
 
 model JobStageRecord {
@@ -398,9 +401,9 @@ model JobStageRecord {
 
   job             Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-  @@unique [jobId, stage]
-  @@index [jobId]
-  @@index [stage]
+  @@unique([jobId, stage])
+  @@index([jobId])
+  @@index([stage])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -422,8 +425,8 @@ model Survey {
   job             Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
   cameraPositions SurveyCameraPosition[]
 
-  @@index [jobId]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([createdById])
 }
 
 model SurveyCameraPosition {
@@ -446,7 +449,7 @@ model SurveyCameraPosition {
 
   survey            Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
 
-  @@index [surveyId]
+  @@index([surveyId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -469,9 +472,9 @@ model Design {
   job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
   cameras           DesignCamera[]
 
-  @@index [jobId]
-  @@index [surveyId]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([surveyId])
+  @@index([createdById])
 }
 
 model DesignCamera {
@@ -497,9 +500,10 @@ model DesignCamera {
   updatedAt              DateTime @updatedAt
 
   design                 Design @relation(fields: [designId], references: [id], onDelete: Cascade)
+  equipmentModel         EquipmentModel? @relation("DesignCameraEquipmentModel", fields: [equipmentModelId], references: [id], onDelete: SetNull)
 
-  @@index [designId]
-  @@index [equipmentModelId]
+  @@index([designId])
+  @@index([equipmentModelId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -528,9 +532,9 @@ model Quote {
   job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
   lines             QuoteLine[]
 
-  @@index [jobId]
-  @@index [status]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([status])
+  @@index([createdById])
 }
 
 model QuoteLine {
@@ -549,9 +553,10 @@ model QuoteLine {
   updatedAt           DateTime @updatedAt
 
   quote               Quote @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  equipmentModel       EquipmentModel? @relation("QuoteLineEquipmentModel", fields: [equipmentModelId], references: [id], onDelete: SetNull)
 
-  @@index [quoteId]
-  @@index [equipmentModelId]
+  @@index([quoteId])
+  @@index([equipmentModelId])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -574,9 +579,9 @@ model Commission {
 
   job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-  @@index [jobId]
-  @@index [status]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([status])
+  @@index([createdById])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -598,8 +603,8 @@ model Handover {
 
   job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-  @@index [jobId]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([createdById])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -623,10 +628,10 @@ model Maintenance {
 
   job               Job @relation(fields: [jobId], references: [id], onDelete: Cascade)
 
-  @@index [jobId]
-  @@index [status]
-  @@index [scheduledAt]
-  @@index [createdById]
+  @@index([jobId])
+  @@index([status])
+  @@index([scheduledAt])
+  @@index([createdById])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -641,12 +646,13 @@ model Brand {
 
   models          EquipmentModel[]
 
-  @@index [normalizedName]
+  @@index([normalizedName])
 }
 
 model EquipmentModel {
   id                      String    @id @default(uuid())
   brandId                 String
+  organizationId          String
   model                   String
   normalizedModel         String
   deviceType              EquipmentType
@@ -662,12 +668,6 @@ model EquipmentModel {
   ikRating                String?
   operatingTempMinC       Float?
   operatingTempMaxC       Float?
-  dimensionsMm            Json?
-  weightG                 Int?
-  markets                 String[]
-  releaseYear             Int?
-  endOfSaleYear           Int?
-  endOfSupportYear        Int?
   status                  EquipmentStatus @default(available)
   lastVerifiedAt          DateTime?
   sourceUrl               String?
@@ -676,20 +676,23 @@ model EquipmentModel {
   createdAt               DateTime    @default(now())
   updatedAt               DateTime    @updatedAt
 
-  brand                   Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  brand                   Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade, map: "EquipmentModel_brandId_fkey")
+  organization            Organization @relation("EquipmentModelOrganization", fields: [organizationId], references: [id], onDelete: Cascade)
   specs                   EquipmentSpec[]
   aliases                 ModelAlias[]
   sources                 ModelSource[]
   rawRecords              EquipmentRawRecord[]
-  designCameras           DesignCamera[]
-  quoteLines              QuoteLine[]
-  installedDevices        InstalledDevice[]
+  designCameras           DesignCamera[]      @relation("DesignCameraEquipmentModel")
+  quoteLines              QuoteLine[]         @relation("QuoteLineEquipmentModel")
+  installedDevices        InstalledDevice[]   @relation("InstalledDeviceEquipmentModel")
+  catalogueVersion        EquipmentCatalogueVersion @relation("EquipmentModelCatalogueVersion", fields: [catalogueVersionId], references: [id], onDelete: Cascade)
+  correctionRequests      CorrectionRequest[] @relation("CorrectionRequestEquipmentModel")
 
-  @@unique [brandId, normalizedModel, catalogueVersionId]
-  @@index [deviceType]
-  @@index [resolutionMp]
-  @@index [status]
-  @@index [catalogueVersionId]
+  @@unique([brandId, normalizedModel, catalogueVersionId])
+  @@index([deviceType])
+  @@index([resolutionMp])
+  @@index([status])
+  @@index([catalogueVersionId])
 }
 
 model EquipmentSpec {
@@ -706,9 +709,9 @@ model EquipmentSpec {
 
   model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
 
-  @@unique [modelId, key]
-  @@index [modelId]
-  @@index [verificationState]
+  @@unique([modelId, key])
+  @@index([modelId])
+  @@index([verificationState])
 }
 
 model ModelAlias {
@@ -722,8 +725,8 @@ model ModelAlias {
 
   model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
 
-  @@unique [normalizedAlias, source]
-  @@index [modelId]
+  @@unique([normalizedAlias, source])
+  @@index([modelId])
 }
 
 model ModelSource {
@@ -739,9 +742,9 @@ model ModelSource {
 
   model                    EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
 
-  @@index [modelId]
-  @@index [url]
-  @@index [contentHash]
+  @@index([modelId])
+  @@index([url])
+  @@index([contentHash])
 }
 
 model EquipmentRawRecord {
@@ -753,12 +756,12 @@ model EquipmentRawRecord {
   createdAt           DateTime @default(now())
 
   importRun           EquipmentImportRun @relation(fields: [importRunId], references: [id], onDelete: Cascade)
-  model               EquipmentModel? @relation(fields: [sourceKey], references: [sourceKey], onDelete: SetNull)
+  model               EquipmentModel? @relation(fields: [sourceKey], references: [id], onDelete: SetNull)
 
-  @@unique [importRunId, sourceKey]
-  @@index [importRunId]
-  @@index [sourceKey]
-  @@index [recordHash]
+  @@unique([importRunId, sourceKey])
+  @@index([importRunId])
+  @@index([sourceKey])
+  @@index([recordHash])
 }
 
 model EquipmentImportRun {
@@ -780,9 +783,9 @@ model EquipmentImportRun {
 
   rawRecords            EquipmentRawRecord[]
 
-  @@index [status]
-  @@index [sourceTag]
-  @@index [sourceCommit]
+  @@index([status])
+  @@index([sourceTag])
+  @@index([sourceCommit])
 }
 
 model EquipmentCatalogueVersion {
@@ -795,10 +798,10 @@ model EquipmentCatalogueVersion {
   deltaSummary    Json
   status          String   @default("staged")
 
-  models          EquipmentModel[]
+  models          EquipmentModel[] @relation("EquipmentModelCatalogueVersion")
 
-  @@index [version]
-  @@index [publishedAt]
+  @@index([version])
+  @@index([publishedAt])
 }
 
 model CorrectionRequest {
@@ -814,10 +817,10 @@ model CorrectionRequest {
   createdAt       DateTime @default(now())
   reviewedAt      DateTime?
 
-  model           EquipmentModel @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  model           EquipmentModel @relation("CorrectionRequestEquipmentModel", fields: [modelId], references: [id], onDelete: Cascade)
 
-  @@index [modelId]
-  @@index [status]
+  @@index([modelId])
+  @@index([status])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -839,13 +842,13 @@ model InstalledDevice {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
-  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  equipmentModel      EquipmentModel? @relation(fields: [equipmentModelId], references: [id], onDelete: SetNull)
+  organization        Organization @relation("InstalledDeviceOrganization", fields: [organizationId], references: [id], onDelete: Cascade)
+  equipmentModel      EquipmentModel? @relation("InstalledDeviceEquipmentModel", fields: [equipmentModelId], references: [id], onDelete: SetNull)
 
-  @@index [organizationId]
-  @@index [jobId]
-  @@index [equipmentModelId]
-  @@index [qrToken]
+  @@index([organizationId])
+  @@index([jobId])
+  @@index([equipmentModelId])
+  @@index([qrToken])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -865,14 +868,17 @@ model File {
   createdBy       String
   createdAt       DateTime  @default(now())
   finalizedAt     DateTime?
+  jobId           String?
 
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   links           FileLink[]
+  job             Job?        @relation("JobFiles", fields: [jobId], references: [id], onDelete: SetNull)
 
-  @@index [organizationId]
-  @@index [sha256]
-  @@index [status]
-  @@index [objectKey]
+  @@index([organizationId])
+  @@index([sha256])
+  @@index([status])
+  @@index([objectKey])
+  @@index([jobId])
 }
 
 model FileLink {
@@ -885,8 +891,8 @@ model FileLink {
 
   file            File @relation(fields: [fileId], references: [id], onDelete: Cascade)
 
-  @@unique [fileId, entityType, entityId, purpose]
-  @@index [entityType, entityId]
+  @@unique([fileId, entityType, entityId, purpose])
+  @@index([entityType, entityId])
 }
 
 model AuditEvent {
@@ -902,13 +908,17 @@ model AuditEvent {
   userAgentHash   String?
   traceId         String?
   createdAt       DateTime  @default(now())
+  jobId           String?
 
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  job             Job?        @relation("JobAuditEvents", fields: [jobId], references: [id], onDelete: SetNull)
 
-  @@index [organizationId, createdAt]
-  @@index [actorId, createdAt]
-  @@index [entityType, entityId]
-  @@index [traceId]
+  @@index([organizationId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+  @@index([traceId])
+  @@index([jobId])
 }
 
 model ChangeLog {
@@ -920,11 +930,13 @@ model ChangeLog {
   version         BigInt
   payload         Json
   changedAt       DateTime  @default(now())
+  actorId         String?
 
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user            User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
 
-  @@index [organizationId, id]
-  @@index [entityType, entityId]
+  @@index([organizationId, id])
+  @@index([entityType, entityId])
 }
 
 model IdempotencyKey {
@@ -941,9 +953,9 @@ model IdempotencyKey {
 
   organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  @@unique [organizationId, key]
-  @@index [organizationId]
-  @@index [expiresAt]
+  @@unique([organizationId, key])
+  @@index([organizationId])
+  @@index([expiresAt])
 }
 
 model ProcessedSyncOperation {
@@ -959,10 +971,10 @@ model ProcessedSyncOperation {
 
   organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  @@index [organizationId]
-  @@index [deviceId]
-  @@index [opId]
-  @@index [status]
+  @@index([organizationId])
+  @@index([deviceId])
+  @@index([opId])
+  @@index([status])
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1015,6 +1027,6 @@ model JobQueueMetadata {
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
-  @@index [queueName, status]
-  @@index [scheduledAt]
+  @@index([queueName, status])
+  @@index([scheduledAt])
 }

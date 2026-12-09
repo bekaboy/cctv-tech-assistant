@@ -3,7 +3,8 @@
 **Product:** CCTV Technician Assistant (working title)  
 **Status:** Execution contract for the first build; no UI exists yet.  
 **Date:** 2026-12-07  
-**Precedence:** `DESIGN.md` → this document → `docs/02-design/app-design.md`. Where the older design blueprint uses banned patterns (badges, chips, tinted boxes, greeting headlines), this document replaces them.
+**Precedence:** `DESIGN.md` → this document → `docs/02-design/app-design.md`. Where the older design blueprint uses
+banned patterns (badges, chips, tinted boxes, greeting headlines), this document replaces them.
 
 ---
 
@@ -40,12 +41,16 @@ Translate the product design blueprint into buildable UI rules that:
 └─────────────────────────────────────┘
 ```
 
-- Header: organization name (or screen title), current job reference when inside a job, sync status text + dot, overflow menu. No greeting.
-- Bottom tabs: 5 items maximum; icon 20 px, label 11–12 px; active = `--selected` background or `--brand` icon + `--text-1` label; no pills.
-- Primary action: one per screen, in the lower thumb zone on mobile. Secondary actions are text buttons or an overflow menu.
+- Header: organization name (or screen title), current job reference when inside a job, sync status text + dot, overflow
+  menu. No greeting.
+- Bottom tabs: 5 items maximum; icon 20 px, label 11–12 px; active = `--selected` background or `--brand` icon +
+  `--text-1` label; no pills.
+- Primary action: one per screen, in the lower thumb zone on mobile. Secondary actions are text buttons or an overflow
+  menu.
 - Content width: full width minus 16 px gutters; forms max 640 px on tablet.
 - Safe areas and keyboard avoidance are mandatory.
-- Offline banner: a full-width `--surface-2` strip with 1 px `--border-subtle`, plain text, and a `Sync now` action. It is not a floating toast.
+- Offline banner: a full-width `--surface-2` strip with 1 px `--border-subtle`, plain text, and a `Sync now` action. It
+  is not a floating toast.
 
 ### 2.2 Admin web
 
@@ -101,7 +106,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 - Line 3: assignee, last activity, sync state.
 - Risk flags as plain text (`Missing survey`, `Test failed`, `Quote expired`), not colored chips.
 - Whole row tappable; overflow for secondary actions.
-- No equal 3-card grid of jobs. Use a vertical list; on tablet, a two-column list is acceptable if rows remain scannable.
+- No equal 3-card grid of jobs. Use a vertical list; on tablet, a two-column list is acceptable if rows remain
+  scannable.
 
 ### 3.4 Evidence row
 
@@ -125,7 +131,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 - Unit toggle remembers the last choice; canonical metric stored.
 - Unknown is a first-class action (`Mark unknown`), not an empty field.
 - Autosave indicator: `Saved on device` / `Synced`; no fake spinner.
-- Long forms group into sections with a sticky section navigator on tablet; on phone, a section list with completion counts.
+- Long forms group into sections with a sticky section navigator on tablet; on phone, a section list with completion
+  counts.
 - No disabled submit without a visible reason.
 
 ### 3.7 Sheets and dialogs
@@ -163,7 +170,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 ### 4.1 Onboarding
 
 - Language selection: two large rows (Amharic / English), device locale suggested, not forced.
-- Value orientation: three short sections, skippable; no carousel with dots, no illustrations that imply fake screenshots.
+- Value orientation: three short sections, skippable; no carousel with dots, no illustrations that imply fake
+  screenshots.
 - Sign in/create account: email/password; phone is contact data.
 - Organization: name, country (Ethiopia default), timezone.
 - Device registration: explain what is stored, show device name, retry on failure; no fake success.
@@ -190,7 +198,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 
 - Header: job reference, customer/site, stage, sync.
 - Stage rail.
-- Overview: next action, gate checklist summary, contacts/access notes, system summary (camera count, purposes, storage estimate, quote state, open exceptions), recent activity, pending uploads.
+- Overview: next action, gate checklist summary, contacts/access notes, system summary (camera count, purposes, storage
+  estimate, quote state, open exceptions), recent activity, pending uploads.
 - Section navigation: Overview, Survey, Design, Quote, Install, Commission, Handover, Maintain, Files, Activity.
 - Completed evidence remains accessible after stage changes.
 - No dashboard card wall; use a vertical section list with hairline separators.
@@ -198,26 +207,33 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 ### 4.5 Survey
 
 - Shell: completeness summary (required/recommended/unknown), section list, autosave state, template version.
-- Sections: goals, site/access, areas/positions, power, network, existing equipment, environment/hazards, photos/sketch, notes/voice, review.
+- Sections: goals, site/access, areas/positions, power, network, existing equipment, environment/hazards, photos/sketch,
+  notes/voice, review.
 - Camera position row: photo thumbnail, zone, purpose, mounting height, target distance, power/network needs, state.
-- Floor plan: upload/photo; optional scale calibration; if uncalibrated, show `Not to scale`; camera markers with approximate cones after design.
-- Field behavior: large numeric keypad, unit toggle, unknown action, camera permission in context, compressed upload with local original.
+- Floor plan: upload/photo; optional scale calibration; if uncalibrated, show `Not to scale`; camera markers with
+  approximate cones after design.
+- Field behavior: large numeric keypad, unit toggle, unknown action, camera permission in context, compressed upload
+  with local original.
 - No mandatory floor plan; the survey must work without one.
 
 ### 4.6 Design: coverage and sizing
 
 - Two linked views: Coverage and System sizing.
-- Summary: cameras designed, pass/marginal/fail/insufficient counts, storage estimate, PoE load, unresolved assumptions. Use one summary line or a compact table, not four equal cards.
-- Camera design row: model, purpose, target distance, mounting height, sensor, resolution, focal length, HFOV/VFOV, coverage width, px/m, result, assumptions, `Why this result?`.
+- Summary: cameras designed, pass/marginal/fail/insufficient counts, storage estimate, PoE load, unresolved assumptions.
+  Use one summary line or a compact table, not four equal cards.
+- Camera design row: model, purpose, target distance, mounting height, sensor, resolution, focal length, HFOV/VFOV,
+  coverage width, px/m, result, assumptions, `Why this result?`.
 - Result states: plain text + dot; no colored boxes.
 - Coverage canvas: plan/sketch with approximate cones; list/text equivalent for accessibility; no photorealistic claim.
-- Sizing: storage, bandwidth, PoE, UPS, cable/material, lens/FOV; every result shows formula, inputs, assumptions, and `Estimate`.
+- Sizing: storage, bandwidth, PoE, UPS, cable/material, lens/FOV; every result shows formula, inputs, assumptions, and
+  `Estimate`.
 - Gate: design cannot be marked complete with unresolved required inputs; exceptions require reason and role.
 
 ### 4.7 Quote
 
 - Quote list: version, status, total, issued date, decision; vertical rows.
-- Editor: line items (description, quantity, unit, unit price, total), sections, tax state, terms, notes; totals recalculated server-side.
+- Editor: line items (description, quantity, unit, unit price, total), sections, tax state, terms, notes; totals
+  recalculated server-side.
 - Validation: missing price, zero quantity, tax not configured, expired validity; inline summary.
 - Customer decision: accepted/declined/negotiation with timestamp, actor, and evidence; no payment status.
 - PDF preview: language selector, template version, immutable issued version; no internal cost.
@@ -256,7 +272,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 
 ### 4.12 Equipment
 
-- Search: query + filters (brand, type, resolution, environment, PoE, status); results vertical rows with match reason, verification state, missing fields.
+- Search: query + filters (brand, type, resolution, environment, PoE, status); results vertical rows with match reason,
+  verification state, missing fields.
 - Model detail: identity, specs (with source/date/state), sources, compatibility state, add to job/quote.
 - Scan: QR/barcode first; OCR candidates require confirmation; manual fallback.
 - Compare: table with selected models; missing values shown as `Not supplied`, never guessed.
@@ -270,7 +287,8 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 
 ### 4.14 More / organization / settings
 
-- Organization, team, access status (no purchase), language, devices/sessions, offline/storage, reports, help, privacy, about/version.
+- Organization, team, access status (no purchase), language, devices/sessions, offline/storage, reports, help, privacy,
+  about/version.
 - Access status: plan/seat/feature state in plain text; no price, trial, or checkout.
 - Language switch applies immediately; technical identifiers unchanged.
 - Device list: name, platform, app version, last seen, revoke; no fake attestation.
@@ -324,17 +342,17 @@ A job is a separable object, so a card is allowed. One card = one job, never nes
 
 Every screen must define:
 
-| State | Requirement |
-|---|---|
-| Loading | Cached shell or skeleton; no full-screen spinner-only |
-| Empty | Explains what is missing and one action |
-| Error | What happened, what was preserved, what to do |
-| Offline | Cached content + local-only/pending state |
-| Permission denied | Specific capability + settings path |
-| Pending sync | Per-item state, count, retry |
-| Conflict | Side-by-side versions, manual resolution |
-| Success | Evidence-based confirmation, not confetti |
-| Disabled | Visible reason, not a dead control |
+| State             | Requirement                                           |
+| ----------------- | ----------------------------------------------------- |
+| Loading           | Cached shell or skeleton; no full-screen spinner-only |
+| Empty             | Explains what is missing and one action               |
+| Error             | What happened, what was preserved, what to do         |
+| Offline           | Cached content + local-only/pending state             |
+| Permission denied | Specific capability + settings path                   |
+| Pending sync      | Per-item state, count, retry                          |
+| Conflict          | Side-by-side versions, manual resolution              |
+| Success           | Evidence-based confirmation, not confetti             |
+| Disabled          | Visible reason, not a dead control                    |
 
 No screen is complete with only the happy path.
 
@@ -362,20 +380,20 @@ Before a screen is marked complete:
 
 ## 9. Traceability
 
-| Screen area | Requirements | Architecture |
-|---|---|---|
-| Onboarding/access | IDN-001..012 | Auth, organizations, devices |
-| Today/Jobs | JOB-001..014, TEA-001..008 | Job aggregate, assignments |
-| Survey | SRV-001..012 | Survey module |
+| Screen area            | Requirements               | Architecture                        |
+| ---------------------- | -------------------------- | ----------------------------------- |
+| Onboarding/access      | IDN-001..012               | Auth, organizations, devices        |
+| Today/Jobs             | JOB-001..014, TEA-001..008 | Job aggregate, assignments          |
+| Survey                 | SRV-001..012               | Survey module                       |
 | Design/coverage/sizing | COV-001..012, SIZ-001..013 | Domain calculators, design versions |
-| Quote | QTE-001..015 | Quotes, money, PDF |
-| Install | INS-001..010 | Install tasks/deviations |
-| Commission | COM-001..011 | Commissioning runs/tests |
-| Handover/assets | HND-001..011 | Assets, QR, reports |
-| Maintain | MNT-001..008 | Maintenance |
-| Equipment | EQP-001..014 | Equipment catalogue/import |
-| Offline/bilingual | OFF-001..013, §7 | SQLite/outbox, localization |
-| Admin | ADM-001..012 | Admin modules |
-| PWA | PLT-005..007 | Companion scope |
+| Quote                  | QTE-001..015               | Quotes, money, PDF                  |
+| Install                | INS-001..010               | Install tasks/deviations            |
+| Commission             | COM-001..011               | Commissioning runs/tests            |
+| Handover/assets        | HND-001..011               | Assets, QR, reports                 |
+| Maintain               | MNT-001..008               | Maintenance                         |
+| Equipment              | EQP-001..014               | Equipment catalogue/import          |
+| Offline/bilingual      | OFF-001..013, §7           | SQLite/outbox, localization         |
+| Admin                  | ADM-001..012               | Admin modules                       |
+| PWA                    | PLT-005..007               | Companion scope                     |
 
 **Status:** Execution contract, not implementation evidence. No screen exists yet.

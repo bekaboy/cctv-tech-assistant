@@ -9,41 +9,41 @@
 
 ## 1. Conventions
 
-| Concern | Rule |
-|---|---|
-| Primary keys | UUID; prefer UUIDv7 if verified end-to-end, else UUIDv4 |
-| Tenant key | `organization_id` on every tenant-owned table; indexed |
-| Timestamps | `timestamptz`, UTC; server-set `created_at`/`updated_at` |
-| Money | `amount_minor BIGINT` + `currency CHAR(3)`; no floats |
-| Measurements | `numeric` + unit enum/column; canonical metric |
-| Versions | Integer `version` for optimistic concurrency |
-| Deletes | Soft delete/archive for operational records; no hard delete of evidence, audit, issued quotes, approvals, test results |
-| JSONB | Flexible survey answers, assumptions, provider payloads, non-primary specs only |
-| Audit | Append-only; application users cannot mutate |
-| Files | Metadata in PostgreSQL; bytes in private object storage |
-| Search | PostgreSQL full-text/trigram for equipment; no external search engine in MVP |
-| Naming | `snake_case` tables/columns; plural table names |
+| Concern      | Rule                                                                                                                   |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| Primary keys | UUID; prefer UUIDv7 if verified end-to-end, else UUIDv4                                                                |
+| Tenant key   | `organization_id` on every tenant-owned table; indexed                                                                 |
+| Timestamps   | `timestamptz`, UTC; server-set `created_at`/`updated_at`                                                               |
+| Money        | `amount_minor BIGINT` + `currency CHAR(3)`; no floats                                                                  |
+| Measurements | `numeric` + unit enum/column; canonical metric                                                                         |
+| Versions     | Integer `version` for optimistic concurrency                                                                           |
+| Deletes      | Soft delete/archive for operational records; no hard delete of evidence, audit, issued quotes, approvals, test results |
+| JSONB        | Flexible survey answers, assumptions, provider payloads, non-primary specs only                                        |
+| Audit        | Append-only; application users cannot mutate                                                                           |
+| Files        | Metadata in PostgreSQL; bytes in private object storage                                                                |
+| Search       | PostgreSQL full-text/trigram for equipment; no external search engine in MVP                                           |
+| Naming       | `snake_case` tables/columns; plural table names                                                                        |
 
 ---
 
 ## 2. Entity groups
 
-| Group | Tables |
-|---|---|
-| Identity | `users`, `auth_identities`, `refresh_tokens`, `device_installations`, `device_challenges`, `mfa_credentials`, `password_reset_tokens` |
-| Organization | `organizations`, `organization_memberships`, `invitations`, `entitlement_snapshots`, `support_access_grants` |
-| Customer/site/job | `customers`, `customer_contacts`, `sites`, `jobs`, `job_assignments`, `job_stage_events`, `stage_exceptions`, `job_comments` |
-| Survey | `surveys`, `survey_camera_positions`, `survey_photos`, `survey_sections` |
-| Design | `design_versions`, `design_cameras`, `coverage_results`, `assumption_sets`, `coverage_standard_versions`, `coverage_thresholds` |
-| Sizing/BOM | `sizing_snapshots`, `bom_lines` |
-| Quote | `quotes`, `quote_versions`, `quote_lines`, `quote_decisions` |
-| Install | `install_tasks`, `install_deviations`, `ip_allocations` |
-| Commission | `commissioning_runs`, `commissioning_tests`, `test_results`, `test_exceptions` |
-| Assets/handover | `assets`, `asset_events`, `handover_acceptances`, `report_exports` |
-| Maintenance | `maintenance_plans`, `maintenance_visits`, `maintenance_findings` |
-| Equipment | `brands`, `equipment_models`, `equipment_specs`, `model_aliases`, `model_sources`, `equipment_raw_records`, `equipment_import_runs`, `equipment_catalogue_versions`, `correction_requests` |
-| Files/audit | `files`, `file_links`, `audit_events`, `change_log`, `idempotency_keys`, `processed_sync_operations` |
-| Operations | `feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata` |
+| Group             | Tables                                                                                                                                                                                     |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Identity          | `users`, `auth_identities`, `refresh_tokens`, `device_installations`, `device_challenges`, `mfa_credentials`, `password_reset_tokens`                                                      |
+| Organization      | `organizations`, `organization_memberships`, `invitations`, `entitlement_snapshots`, `support_access_grants`                                                                               |
+| Customer/site/job | `customers`, `customer_contacts`, `sites`, `jobs`, `job_assignments`, `job_stage_events`, `stage_exceptions`, `job_comments`                                                               |
+| Survey            | `surveys`, `survey_camera_positions`, `survey_photos`, `survey_sections`                                                                                                                   |
+| Design            | `design_versions`, `design_cameras`, `coverage_results`, `assumption_sets`, `coverage_standard_versions`, `coverage_thresholds`                                                            |
+| Sizing/BOM        | `sizing_snapshots`, `bom_lines`                                                                                                                                                            |
+| Quote             | `quotes`, `quote_versions`, `quote_lines`, `quote_decisions`                                                                                                                               |
+| Install           | `install_tasks`, `install_deviations`, `ip_allocations`                                                                                                                                    |
+| Commission        | `commissioning_runs`, `commissioning_tests`, `test_results`, `test_exceptions`                                                                                                             |
+| Assets/handover   | `assets`, `asset_events`, `handover_acceptances`, `report_exports`                                                                                                                         |
+| Maintenance       | `maintenance_plans`, `maintenance_visits`, `maintenance_findings`                                                                                                                          |
+| Equipment         | `brands`, `equipment_models`, `equipment_specs`, `model_aliases`, `model_sources`, `equipment_raw_records`, `equipment_import_runs`, `equipment_catalogue_versions`, `correction_requests` |
+| Files/audit       | `files`, `file_links`, `audit_events`, `change_log`, `idempotency_keys`, `processed_sync_operations`                                                                                       |
+| Operations        | `feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata`                                                                                                                 |
 
 ---
 
@@ -130,32 +130,35 @@ erDiagram
 
 #### `users`
 
-| Column | Type | Constraints |
-|---|---|---|
-| `id` | uuid | PK |
-| `email` | citext | unique, not null |
-| `password_hash` | text | not null (Argon2id) |
-| `display_name` | text | not null |
-| `phone` | text | null |
-| `locale` | text | `am`/`en`, default `am` |
-| `status` | text | `active`/`suspended`/`deleted` |
-| `created_at`, `updated_at` | timestamptz | not null |
+| Column                     | Type        | Constraints                    |
+| -------------------------- | ----------- | ------------------------------ |
+| `id`                       | uuid        | PK                             |
+| `email`                    | citext      | unique, not null               |
+| `password_hash`            | text        | not null (Argon2id)            |
+| `display_name`             | text        | not null                       |
+| `phone`                    | text        | null                           |
+| `locale`                   | text        | `am`/`en`, default `am`        |
+| `status`                   | text        | `active`/`suspended`/`deleted` |
+| `created_at`, `updated_at` | timestamptz | not null                       |
 
 Index: `lower(email)` unique; `status`.
 
 #### `auth_identities`
 
-Optional provider identities (future SSO). Columns: `id`, `user_id`, `provider`, `provider_subject`, `created_at`; unique `(provider, provider_subject)`.
+Optional provider identities (future SSO). Columns: `id`, `user_id`, `provider`, `provider_subject`, `created_at`;
+unique `(provider, provider_subject)`.
 
 #### `refresh_tokens`
 
-`id`, `user_id`, `session_id`, `device_id`, `token_hash` (unique), `family_id`, `issued_at`, `expires_at`, `revoked_at`, `replaced_by_id`, `reuse_detected_at`, `ip_hash`, `user_agent_hash`.
+`id`, `user_id`, `session_id`, `device_id`, `token_hash` (unique), `family_id`, `issued_at`, `expires_at`, `revoked_at`,
+`replaced_by_id`, `reuse_detected_at`, `ip_hash`, `user_agent_hash`.
 
 Indexes: `(user_id, expires_at)`, `(family_id)`, `(token_hash)`.
 
 #### `device_installations`
 
-`id`, `user_id`, `organization_id`, `device_name`, `platform`, `app_version`, `public_key`/`secret_hash`, `status`, `last_seen_at`, `created_at`, `revoked_at`.
+`id`, `user_id`, `organization_id`, `device_name`, `platform`, `app_version`, `public_key`/`secret_hash`, `status`,
+`last_seen_at`, `created_at`, `revoked_at`.
 
 Unique: `(user_id, device_name)` maybe; index `(organization_id, status)`.
 
@@ -169,7 +172,8 @@ Unique: `(user_id, device_name)` maybe; index `(organization_id, status)`.
 
 #### `organization_memberships`
 
-`id`, `organization_id`, `user_id`, `role` (`owner`/`admin`/`supervisor`/`technician`/`viewer`), `status`, `created_at`, `updated_at`; unique `(organization_id, user_id)`.
+`id`, `organization_id`, `user_id`, `role` (`owner`/`admin`/`supervisor`/`technician`/`viewer`), `status`, `created_at`,
+`updated_at`; unique `(organization_id, user_id)`.
 
 #### `invitations`
 
@@ -177,17 +181,20 @@ Unique: `(user_id, device_name)` maybe; index `(organization_id, status)`.
 
 #### `entitlement_snapshots`
 
-`id`, `organization_id`, `features` jsonb, `seats`, `status`, `issued_at`, `expires_at`, `grace_until`, `signature`, `created_at`.
+`id`, `organization_id`, `features` jsonb, `seats`, `status`, `issued_at`, `expires_at`, `grace_until`, `signature`,
+`created_at`.
 
 #### `support_access_grants`
 
-`id`, `organization_id`, `granted_to_user_id`, `granted_by`, `scope` jsonb, `reason`, `ticket_ref`, `expires_at`, `revoked_at`, `created_at`.
+`id`, `organization_id`, `granted_to_user_id`, `granted_by`, `scope` jsonb, `reason`, `ticket_ref`, `expires_at`,
+`revoked_at`, `created_at`.
 
 ### 4.2 Customer, site, job
 
 #### `customers`
 
-`id`, `organization_id`, `name`, `type` (`residential`/`commercial`/`industrial`/`government`/`other`), `notes`, `created_at`, `updated_at`, `archived_at`.
+`id`, `organization_id`, `name`, `type` (`residential`/`commercial`/`industrial`/`government`/`other`), `notes`,
+`created_at`, `updated_at`, `archived_at`.
 
 Index: `(organization_id, name)`.
 
@@ -197,29 +204,31 @@ Index: `(organization_id, name)`.
 
 #### `sites`
 
-`id`, `organization_id`, `customer_id`, `name`, `address_line1`, `address_line2`, `city`, `region`, `country`, `latitude`, `longitude`, `access_notes`, `created_at`, `updated_at`, `archived_at`.
+`id`, `organization_id`, `customer_id`, `name`, `address_line1`, `address_line2`, `city`, `region`, `country`,
+`latitude`, `longitude`, `access_notes`, `created_at`, `updated_at`, `archived_at`.
 
 Index: `(organization_id, customer_id)`, `(organization_id, name)`.
 
 #### `jobs`
 
-| Column | Type | Constraints |
-|---|---|---|
-| `id` | uuid | PK |
-| `organization_id` | uuid | FK organizations, not null |
-| `customer_id` | uuid | FK customers, not null |
-| `site_id` | uuid | FK sites, not null |
-| `reference` | text | unique per org |
-| `title` | text | not null |
-| `job_type` | text | `survey`/`installation`/`service`/`maintenance`/`mixed` |
-| `current_stage` | text | enum |
-| `status` | text | `active`/`on_hold`/`completed`/`archived` |
-| `version` | integer | not null, default 1 |
-| `project_group_id` | uuid | null |
-| `created_by` | uuid | FK users |
-| `created_at`, `updated_at` | timestamptz | not null |
+| Column                     | Type        | Constraints                                             |
+| -------------------------- | ----------- | ------------------------------------------------------- |
+| `id`                       | uuid        | PK                                                      |
+| `organization_id`          | uuid        | FK organizations, not null                              |
+| `customer_id`              | uuid        | FK customers, not null                                  |
+| `site_id`                  | uuid        | FK sites, not null                                      |
+| `reference`                | text        | unique per org                                          |
+| `title`                    | text        | not null                                                |
+| `job_type`                 | text        | `survey`/`installation`/`service`/`maintenance`/`mixed` |
+| `current_stage`            | text        | enum                                                    |
+| `status`                   | text        | `active`/`on_hold`/`completed`/`archived`               |
+| `version`                  | integer     | not null, default 1                                     |
+| `project_group_id`         | uuid        | null                                                    |
+| `created_by`               | uuid        | FK users                                                |
+| `created_at`, `updated_at` | timestamptz | not null                                                |
 
-Unique: `(organization_id, reference)`. Indexes: `(organization_id, updated_at desc)`, `(organization_id, current_stage)`, `(organization_id, site_id)`.
+Unique: `(organization_id, reference)`. Indexes: `(organization_id, updated_at desc)`,
+`(organization_id, current_stage)`, `(organization_id, site_id)`.
 
 #### `job_assignments`
 
@@ -227,7 +236,8 @@ Unique: `(organization_id, reference)`. Indexes: `(organization_id, updated_at d
 
 #### `job_stage_events`
 
-`id`, `job_id`, `from_stage`, `to_stage`, `actor_id`, `reason`, `gate_snapshot` jsonb, `occurred_at`, `client_time`, `server_time`, `version_before`, `version_after`.
+`id`, `job_id`, `from_stage`, `to_stage`, `actor_id`, `reason`, `gate_snapshot` jsonb, `occurred_at`, `client_time`,
+`server_time`, `version_before`, `version_after`.
 
 Append-only. Index `(job_id, occurred_at)`.
 
@@ -251,7 +261,9 @@ Append-only. Index `(job_id, occurred_at)`.
 
 #### `survey_camera_positions`
 
-`id`, `survey_id`, `zone`, `purpose`, `mounting_surface`, `mounting_height_m`, `target_distance_m`, `power_notes`, `network_notes`, `obstructions`, `light_notes`, `state` (`complete`/`missing`/`unknown`), `version`, `created_at`, `updated_at`.
+`id`, `survey_id`, `zone`, `purpose`, `mounting_surface`, `mounting_height_m`, `target_distance_m`, `power_notes`,
+`network_notes`, `obstructions`, `light_notes`, `state` (`complete`/`missing`/`unknown`), `version`, `created_at`,
+`updated_at`.
 
 #### `survey_photos`
 
@@ -261,25 +273,32 @@ Append-only. Index `(job_id, occurred_at)`.
 
 #### `design_versions`
 
-`id`, `job_id`, `version`, `status` (`draft`/`review`/`approved`/`superseded`), `assumption_set_id`, `created_by`, `created_at`, `approved_by`, `approved_at`.
+`id`, `job_id`, `version`, `status` (`draft`/`review`/`approved`/`superseded`), `assumption_set_id`, `created_by`,
+`created_at`, `approved_by`, `approved_at`.
 
 Unique `(job_id, version)`.
 
 #### `design_cameras`
 
-`id`, `design_version_id`, `survey_camera_position_id` null, `equipment_model_id` null, `label`, `purpose`, `mounting_height_m`, `target_distance_m`, `sensor_width_mm`, `sensor_height_mm`, `resolution_px_w`, `resolution_px_h`, `focal_length_mm`, `notes`, `version`, `created_at`, `updated_at`.
+`id`, `design_version_id`, `survey_camera_position_id` null, `equipment_model_id` null, `label`, `purpose`,
+`mounting_height_m`, `target_distance_m`, `sensor_width_mm`, `sensor_height_mm`, `resolution_px_w`, `resolution_px_h`,
+`focal_length_mm`, `notes`, `version`, `created_at`, `updated_at`.
 
 #### `coverage_standard_versions`
 
-`id`, `standard_key`, `display_name_en`, `display_name_am`, `source_reference`, `source_edition`, `effective_date`, `status` (`draft`/`reviewed`/`active`/`retired`), `reviewed_by`, `reviewed_at`.
+`id`, `standard_key`, `display_name_en`, `display_name_am`, `source_reference`, `source_edition`, `effective_date`,
+`status` (`draft`/`reviewed`/`active`/`retired`), `reviewed_by`, `reviewed_at`.
 
 #### `coverage_thresholds`
 
-`id`, `standard_version_id`, `purpose_key`, `min_px_per_m`, `max_px_per_m`, `label_en`, `label_am`, `notes`; unique `(standard_version_id, purpose_key)`.
+`id`, `standard_version_id`, `purpose_key`, `min_px_per_m`, `max_px_per_m`, `label_en`, `label_am`, `notes`; unique
+`(standard_version_id, purpose_key)`.
 
 #### `coverage_results`
 
-`id`, `design_camera_id`, `standard_version_id`, `formula_version`, `hfov_deg`, `vfov_deg`, `coverage_width_m`, `px_per_m`, `state` (`pass`/`marginal`/`fail`/`insufficient_data`/`exception`), `inputs` jsonb, `assumptions` jsonb, `computed_at`.
+`id`, `design_camera_id`, `standard_version_id`, `formula_version`, `hfov_deg`, `vfov_deg`, `coverage_width_m`,
+`px_per_m`, `state` (`pass`/`marginal`/`fail`/`insufficient_data`/`exception`), `inputs` jsonb, `assumptions` jsonb,
+`computed_at`.
 
 #### `assumption_sets`
 
@@ -289,31 +308,37 @@ Unique `(job_id, version)`.
 
 #### `sizing_snapshots`
 
-`id`, `job_id`, `design_version_id` null, `kind` (`storage`/`bandwidth`/`poe`/`ups`/`cable`/`lens`), `inputs` jsonb, `result` jsonb, `formula_version`, `assumptions` jsonb, `created_by`, `created_at`.
+`id`, `job_id`, `design_version_id` null, `kind` (`storage`/`bandwidth`/`poe`/`ups`/`cable`/`lens`), `inputs` jsonb,
+`result` jsonb, `formula_version`, `assumptions` jsonb, `created_by`, `created_at`.
 
 Immutable; edits create a new row.
 
 #### `bom_lines`
 
-`id`, `design_version_id`, `equipment_model_id` null, `description`, `quantity`, `unit`, `category`, `source` (`catalogue`/`manual`), `created_at`.
+`id`, `design_version_id`, `equipment_model_id` null, `description`, `quantity`, `unit`, `category`, `source`
+(`catalogue`/`manual`), `created_at`.
 
 #### `quotes`
 
-`id`, `job_id`, `status` (`draft`/`issued`/`accepted`/`declined`/`expired`/`superseded`), `current_version`, `created_at`, `updated_at`.
+`id`, `job_id`, `status` (`draft`/`issued`/`accepted`/`declined`/`expired`/`superseded`), `current_version`,
+`created_at`, `updated_at`.
 
 #### `quote_versions`
 
-`id`, `quote_id`, `version`, `status`, `currency` (`ETB`), `subtotal_minor`, `tax_minor`, `total_minor`, `tax_state` (`not_configured`/`configured`/`exempt`), `terms`, `valid_until`, `issued_at`, `issued_by`, `pdf_file_id`, `created_at`.
+`id`, `quote_id`, `version`, `status`, `currency` (`ETB`), `subtotal_minor`, `tax_minor`, `total_minor`, `tax_state`
+(`not_configured`/`configured`/`exempt`), `terms`, `valid_until`, `issued_at`, `issued_by`, `pdf_file_id`, `created_at`.
 
 Unique `(quote_id, version)`. Issued versions immutable.
 
 #### `quote_lines`
 
-`id`, `quote_version_id`, `description`, `quantity` numeric, `unit`, `unit_price_minor`, `line_total_minor`, `category`, `sort_order`, `sizing_snapshot_id` null, `equipment_model_id` null.
+`id`, `quote_version_id`, `description`, `quantity` numeric, `unit`, `unit_price_minor`, `line_total_minor`, `category`,
+`sort_order`, `sizing_snapshot_id` null, `equipment_model_id` null.
 
 #### `quote_decisions`
 
-`id`, `quote_version_id`, `decision` (`accepted`/`declined`/`negotiation`), `actor_name`, `actor_role`, `note`, `signature_file_id` null, `decided_at`, `created_at`.
+`id`, `quote_version_id`, `decision` (`accepted`/`declined`/`negotiation`), `actor_name`, `actor_role`, `note`,
+`signature_file_id` null, `decided_at`, `created_at`.
 
 No payment status.
 
@@ -321,11 +346,13 @@ No payment status.
 
 #### `install_tasks`
 
-`id`, `job_id`, `title`, `description`, `status` (`todo`/`in_progress`/`blocked`/`done`), `assignee_id`, `due_at`, `sort_order`, `version`, `created_at`, `updated_at`.
+`id`, `job_id`, `title`, `description`, `status` (`todo`/`in_progress`/`blocked`/`done`), `assignee_id`, `due_at`,
+`sort_order`, `version`, `created_at`, `updated_at`.
 
 #### `install_deviations`
 
-`id`, `job_id`, `design_camera_id` null, `description`, `reason`, `effect`, `evidence_file_id` null, `status` (`draft`/`review`/`approved`/`rejected`), `created_by`, `reviewed_by`, `created_at`.
+`id`, `job_id`, `design_camera_id` null, `description`, `reason`, `effect`, `evidence_file_id` null, `status`
+(`draft`/`review`/`approved`/`rejected`), `created_by`, `reviewed_by`, `created_at`.
 
 #### `ip_allocations`
 
@@ -333,7 +360,8 @@ No payment status.
 
 #### `commissioning_runs`
 
-`id`, `job_id`, `status` (`draft`/`in_progress`/`passed`/`failed`/`signed_off`), `template_version`, `started_at`, `completed_at`, `signed_off_by`, `signed_off_at`, `version`.
+`id`, `job_id`, `status` (`draft`/`in_progress`/`passed`/`failed`/`signed_off`), `template_version`, `started_at`,
+`completed_at`, `signed_off_by`, `signed_off_at`, `version`.
 
 #### `commissioning_tests`
 
@@ -341,7 +369,8 @@ No payment status.
 
 #### `test_results`
 
-`id`, `commissioning_test_id`, `value`, `unit`, `state` (`pass`/`fail`/`not_applicable`/`exception`), `evidence_file_id` null, `notes`, `measured_by`, `measured_at`, `created_at`.
+`id`, `commissioning_test_id`, `value`, `unit`, `state` (`pass`/`fail`/`not_applicable`/`exception`), `evidence_file_id`
+null, `notes`, `measured_by`, `measured_at`, `created_at`.
 
 Append-only.
 
@@ -351,7 +380,8 @@ Append-only.
 
 #### `assets`
 
-`id`, `organization_id`, `job_id`, `site_id`, `equipment_model_id` null, `label`, `serial`, `location`, `qr_token` unique, `installed_at`, `state`, `created_at`, `updated_at`.
+`id`, `organization_id`, `job_id`, `site_id`, `equipment_model_id` null, `label`, `serial`, `location`, `qr_token`
+unique, `installed_at`, `state`, `created_at`, `updated_at`.
 
 #### `asset_events`
 
@@ -359,7 +389,8 @@ Append-only.
 
 #### `handover_acceptances`
 
-`id`, `job_id`, `customer_name`, `customer_role`, `signature_file_id` null, `accepted_at`, `language`, `notes`, `created_at`.
+`id`, `job_id`, `customer_name`, `customer_role`, `signature_file_id` null, `accepted_at`, `language`, `notes`,
+`created_at`.
 
 #### `maintenance_plans`
 
@@ -381,13 +412,19 @@ Append-only.
 
 #### `equipment_models`
 
-`id`, `brand_id`, `model`, `normalized_model`, `device_type`, `resolution_mp`, `sensor_format`, `lens_min_mm`, `lens_max_mm`, `field_of_view_deg`, `night_vision`, `power_source`, `poe_standard`, `ip_rating`, `ik_rating`, `operating_temp_min_c`, `operating_temp_max_c`, `dimensions_mm` jsonb, `weight_g`, `markets` text[], `release_year`, `end_of_sale_year`, `end_of_support_year`, `status`, `last_verified_at`, `source_url`, `catalogue_version_id`, `raw_record_id`, `created_at`, `updated_at`.
+`id`, `brand_id`, `model`, `normalized_model`, `device_type`, `resolution_mp`, `sensor_format`, `lens_min_mm`,
+`lens_max_mm`, `field_of_view_deg`, `night_vision`, `power_source`, `poe_standard`, `ip_rating`, `ik_rating`,
+`operating_temp_min_c`, `operating_temp_max_c`, `dimensions_mm` jsonb, `weight_g`, `markets` text[], `release_year`,
+`end_of_sale_year`, `end_of_support_year`, `status`, `last_verified_at`, `source_url`, `catalogue_version_id`,
+`raw_record_id`, `created_at`, `updated_at`.
 
-Unique `(brand_id, normalized_model, catalogue_version_id)`. Indexes: GIN trigram/tsvector on brand/model/aliases; `(device_type)`, `(resolution_mp)`, `(status)`.
+Unique `(brand_id, normalized_model, catalogue_version_id)`. Indexes: GIN trigram/tsvector on brand/model/aliases;
+`(device_type)`, `(resolution_mp)`, `(status)`.
 
 #### `equipment_specs`
 
-`id`, `model_id`, `key`, `value_text`, `value_number`, `unit`, `value_type`, `source_url`, `verification_state`, `created_at`; unique `(model_id, key)`.
+`id`, `model_id`, `key`, `value_text`, `value_number`, `unit`, `value_type`, `source_url`, `verification_state`,
+`created_at`; unique `(model_id, key)`.
 
 #### `model_aliases`
 
@@ -403,47 +440,58 @@ Unique `(brand_id, normalized_model, catalogue_version_id)`. Indexes: GIN trigra
 
 #### `equipment_import_runs`
 
-`id`, `source_repo`, `source_tag`, `source_commit`, `asset_name`, `asset_sha256`, `downloaded_at`, `record_counts` jsonb, `validation_summary` jsonb, `quarantine_count`, `published_version`, `actor`, `status`, `created_at`, `completed_at`.
+`id`, `source_repo`, `source_tag`, `source_commit`, `asset_name`, `asset_sha256`, `downloaded_at`, `record_counts`
+jsonb, `validation_summary` jsonb, `quarantine_count`, `published_version`, `actor`, `status`, `created_at`,
+`completed_at`.
 
 #### `equipment_catalogue_versions`
 
-`id`, `version`, `source_commit`, `published_at`, `counts` jsonb, `checksum`, `delta_summary` jsonb, `status` (`staged`/`active`/`rolled_back`).
+`id`, `version`, `source_commit`, `published_at`, `counts` jsonb, `checksum`, `delta_summary` jsonb, `status`
+(`staged`/`active`/`rolled_back`).
 
 #### `correction_requests`
 
-`id`, `model_id`, `field`, `current_value`, `proposed_value`, `evidence_url`, `status` (`open`/`review`/`accepted`/`rejected`), `submitted_by`, `reviewed_by`, `created_at`.
+`id`, `model_id`, `field`, `current_value`, `proposed_value`, `evidence_url`, `status`
+(`open`/`review`/`accepted`/`rejected`), `submitted_by`, `reviewed_by`, `created_at`.
 
 ### 4.8 Files, audit, sync
 
 #### `files`
 
-`id`, `organization_id`, `bucket`, `object_key`, `file_name`, `mime`, `size_bytes`, `sha256`, `status` (`pending`/`available`/`quarantined`/`deleted`), `created_by`, `created_at`, `finalized_at`.
+`id`, `organization_id`, `bucket`, `object_key`, `file_name`, `mime`, `size_bytes`, `sha256`, `status`
+(`pending`/`available`/`quarantined`/`deleted`), `created_by`, `created_at`, `finalized_at`.
 
 #### `file_links`
 
-`id`, `file_id`, `entity_type`, `entity_id`, `purpose`, `created_at`; unique `(file_id, entity_type, entity_id, purpose)`.
+`id`, `file_id`, `entity_type`, `entity_id`, `purpose`, `created_at`; unique
+`(file_id, entity_type, entity_id, purpose)`.
 
 #### `audit_events`
 
-`id`, `organization_id`, `actor_id` null, `action`, `entity_type`, `entity_id`, `before` jsonb, `after` jsonb, `ip_hash`, `user_agent_hash`, `trace_id`, `created_at`.
+`id`, `organization_id`, `actor_id` null, `action`, `entity_type`, `entity_id`, `before` jsonb, `after` jsonb,
+`ip_hash`, `user_agent_hash`, `trace_id`, `created_at`.
 
 Append-only; index `(organization_id, created_at)`, `(actor_id, created_at)`.
 
 #### `change_log`
 
-`id` bigserial, `organization_id`, `entity_type`, `entity_id`, `operation` (`upsert`/`delete`), `version`, `payload` jsonb, `changed_at`; index `(organization_id, id)`.
+`id` bigserial, `organization_id`, `entity_type`, `entity_id`, `operation` (`upsert`/`delete`), `version`, `payload`
+jsonb, `changed_at`; index `(organization_id, id)`.
 
 #### `idempotency_keys`
 
-`id`, `organization_id`, `actor_id`, `route`, `key`, `request_hash`, `response_status`, `response_body_hash`, `expires_at`, `created_at`; unique `(organization_id, key)`.
+`id`, `organization_id`, `actor_id`, `route`, `key`, `request_hash`, `response_status`, `response_body_hash`,
+`expires_at`, `created_at`; unique `(organization_id, key)`.
 
 #### `processed_sync_operations`
 
-`id`, `organization_id`, `device_id`, `op_id` unique, `operation_type`, `entity_id`, `status`, `result` jsonb, `processed_at`.
+`id`, `organization_id`, `device_id`, `op_id` unique, `operation_type`, `entity_id`, `status`, `result` jsonb,
+`processed_at`.
 
 ### 4.9 Operations
 
-`feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata` are simple operational tables; no customer data beyond an organization scope where needed.
+`feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata` are simple operational tables; no customer
+data beyond an organization scope where needed.
 
 ---
 
@@ -483,17 +531,17 @@ Indexes must be justified by query patterns and checked with `EXPLAIN`; no specu
 
 ## 7. Retention
 
-| Data class | Proposed retention | Notes |
-|---|---|---|
-| Account/organization | Life of account + legal retention | Deletion request path |
-| Customer/site | Life of relationship + legal retention | Minimize |
-| Job/design/quote | Contract/dispute period; define with counsel | Issued quotes/acceptances retained |
-| Evidence photos/signatures | Job retention + dispute hold | Consent/notice |
-| Test results/assets | Asset life + service history | Append-only |
-| Audit | Longer of policy/legal requirement | Immutable |
-| Generated PDFs | Per report policy; regenerate on demand | Hash/source versions retained |
-| Sync/idempotency | Short operational window (e.g. 30–90 days) | Proposed; tune |
-| Payment (future) | Statutory/accounting period | Not in current scope |
+| Data class                 | Proposed retention                           | Notes                              |
+| -------------------------- | -------------------------------------------- | ---------------------------------- |
+| Account/organization       | Life of account + legal retention            | Deletion request path              |
+| Customer/site              | Life of relationship + legal retention       | Minimize                           |
+| Job/design/quote           | Contract/dispute period; define with counsel | Issued quotes/acceptances retained |
+| Evidence photos/signatures | Job retention + dispute hold                 | Consent/notice                     |
+| Test results/assets        | Asset life + service history                 | Append-only                        |
+| Audit                      | Longer of policy/legal requirement           | Immutable                          |
+| Generated PDFs             | Per report policy; regenerate on demand      | Hash/source versions retained      |
+| Sync/idempotency           | Short operational window (e.g. 30–90 days)   | Proposed; tune                     |
+| Payment (future)           | Statutory/accounting period                  | Not in current scope               |
 
 Exact periods require legal/owner approval (OD-016).
 

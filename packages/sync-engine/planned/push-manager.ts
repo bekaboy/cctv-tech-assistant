@@ -85,7 +85,11 @@ export class PushManager {
     return { synced, conflicts, failed };
   }
 
-  async resolveConflict(conflictId: string, resolution: 'local' | 'server' | 'merged', mergedPayload?: unknown): Promise<boolean> {
+  async resolveConflict(
+    conflictId: string,
+    resolution: 'local' | 'server' | 'merged',
+    mergedPayload?: unknown
+  ): Promise<boolean> {
     const conflict = this.pendingConflicts.get(conflictId);
     if (!conflict) return false;
 

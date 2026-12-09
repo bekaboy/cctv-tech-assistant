@@ -1,38 +1,46 @@
 # Privacy and Data Protection: Ethiopia (Preliminary)
 
-**Question:** What privacy obligations and design constraints must be resolved before pilot data collection, especially for customer photos, site addresses, signatures, and cross-border hosting?
+**Question:** What privacy obligations and design constraints must be resolved before pilot data collection, especially
+for customer photos, site addresses, signatures, and cross-border hosting?
 
 **Date accessed:** 2026-12-07  
-**Status:** **Blocked pending qualified Ethiopian legal review.** This is not legal advice and not a compliance conclusion.  
+**Status:** **Blocked pending qualified Ethiopian legal review.** This is not legal advice and not a compliance
+conclusion.  
 **Related:** OD-009, OD-016, B-002, ADR-0015, requirements SRV-011, QTE-009, NFR security/privacy.
 
 ---
 
 ## 1. Legal baseline (to verify with counsel)
 
-- Ethiopia has a Personal Data Protection Proclamation (No. 1321/2024). Its commencement, implementing regulations, regulator guidance, and sector rules must be confirmed from official sources.
-- The product will process personal data: names, phone numbers, addresses, photos, signatures, device/session metadata, and possibly location/voice.
-- Cross-border storage/processing (for example, Oracle Johannesburg) requires a legal assessment, not an assumption that "Africa" equals compliance.
-- Consent, notice, lawful basis, retention, security, breach handling, data-subject rights, and processor agreements must be documented for the pilot scope.
-- CCTV footage itself is generally not stored by this product (it is not a VMS), but survey photos and site data can still identify people and premises.
+- Ethiopia has a Personal Data Protection Proclamation (No. 1321/2024). Its commencement, implementing regulations,
+  regulator guidance, and sector rules must be confirmed from official sources.
+- The product will process personal data: names, phone numbers, addresses, photos, signatures, device/session metadata,
+  and possibly location/voice.
+- Cross-border storage/processing (for example, Oracle Johannesburg) requires a legal assessment, not an assumption that
+  "Africa" equals compliance.
+- Consent, notice, lawful basis, retention, security, breach handling, data-subject rights, and processor agreements
+  must be documented for the pilot scope.
+- CCTV footage itself is generally not stored by this product (it is not a VMS), but survey photos and site data can
+  still identify people and premises.
 
-**Do not quote a statute section, fine, or registration threshold without counsel.** The note records the issue, not a legal answer.
+**Do not quote a statute section, fine, or registration threshold without counsel.** The note records the issue, not a
+legal answer.
 
 ---
 
 ## 2. Data map (pilot scope)
 
-| Data class | Examples | Purpose | Sensitivity | Storage |
-|---|---|---|---|---|
-| Account | Name, email, phone, role | Authentication, team access | Personal | PostgreSQL |
-| Organization | Company name, address, tax ID (optional) | Tenancy, quotes | Business/personal | PostgreSQL |
-| Customer/site | Contact, address, access notes, GPS (optional) | Survey, installation | Personal/premises | PostgreSQL |
-| Evidence | Photos, sketches, voice notes, signatures | Design, commissioning, handover | Personal/premises | Private object storage |
-| Job/design | Camera positions, coverage, BOM, quote | Service delivery | Confidential business | PostgreSQL |
-| Test/asset | Measurements, serials, IPs, QR tokens | Commissioning, maintenance | Confidential/security | PostgreSQL |
-| Device/session | Device name, app version, IP risk metadata | Security, support | Personal | PostgreSQL/logs |
-| Audit | Actor, action, timestamp | Accountability | Personal | Append-only audit |
-| Payment (future) | Provider reference, amount | Billing | Financial | Not in current scope |
+| Data class       | Examples                                       | Purpose                         | Sensitivity           | Storage                |
+| ---------------- | ---------------------------------------------- | ------------------------------- | --------------------- | ---------------------- |
+| Account          | Name, email, phone, role                       | Authentication, team access     | Personal              | PostgreSQL             |
+| Organization     | Company name, address, tax ID (optional)       | Tenancy, quotes                 | Business/personal     | PostgreSQL             |
+| Customer/site    | Contact, address, access notes, GPS (optional) | Survey, installation            | Personal/premises     | PostgreSQL             |
+| Evidence         | Photos, sketches, voice notes, signatures      | Design, commissioning, handover | Personal/premises     | Private object storage |
+| Job/design       | Camera positions, coverage, BOM, quote         | Service delivery                | Confidential business | PostgreSQL             |
+| Test/asset       | Measurements, serials, IPs, QR tokens          | Commissioning, maintenance      | Confidential/security | PostgreSQL             |
+| Device/session   | Device name, app version, IP risk metadata     | Security, support               | Personal              | PostgreSQL/logs        |
+| Audit            | Actor, action, timestamp                       | Accountability                  | Personal              | Append-only audit      |
+| Payment (future) | Provider reference, amount                     | Billing                         | Financial             | Not in current scope   |
 
 No camera/NVR credentials are stored in MVP (proposed D-013).
 
@@ -49,8 +57,10 @@ No camera/NVR credentials are stored in MVP (proposed D-013).
 7. **Redaction.** Customer-facing reports exclude internal cost, credentials, and unnecessary serials/IPs.
 8. **Location.** Strip EXIF location by default; retain only with consent and purpose.
 9. **Voice.** Store audio even if transcription is unavailable; do not send to a third party without consent.
-10. **Processors.** Object storage, email/SMS, error tracking, and hosting providers need processor terms and a transfer assessment.
-11. **Breach.** Document detection, containment, notification, and evidence preservation; verify legal timelines with counsel.
+10. **Processors.** Object storage, email/SMS, error tracking, and hosting providers need processor terms and a transfer
+    assessment.
+11. **Breach.** Document detection, containment, notification, and evidence preservation; verify legal timelines with
+    counsel.
 12. **Training.** Support staff must not browse customer jobs without a scoped, audited reason.
 13. **Deletion.** Do not destroy evidence under legal hold; document exceptions.
 14. **Children/vulnerable persons.** Avoid capturing unnecessary images; site notices may be needed.
@@ -90,4 +100,5 @@ No real customer data until this package is reviewed for the pilot scope.
 11. Any sector-specific security requirements for CCTV/security services.
 12. Tax/records retention interaction with deletion requests.
 
-**Research status:** Legal position blocked. No compliance claim. Re-verify official sources with qualified counsel before pilot or production.
+**Research status:** Legal position blocked. No compliance claim. Re-verify official sources with qualified counsel
+before pilot or production.

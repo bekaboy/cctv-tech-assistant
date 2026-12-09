@@ -2,7 +2,8 @@
 
 **Status:** Build-ready plan; no code exists.  
 **Date:** 2026-12-07  
-**Purpose:** Sequence the monorepo, the 13-capability product, and the researched repositories into deliverable phases with evidence gates.
+**Purpose:** Sequence the monorepo, the 13-capability product, and the researched repositories into deliverable phases
+with evidence gates.
 
 ---
 
@@ -10,14 +11,15 @@
 
 The surveyed repositories are inputs, not the architecture. Use them in four ways:
 
-| Mode | Repositories | How |
-|---|---|---|
-| **Data source** | `ch-bas/cctv-camera-database`, `netbox-community/devicetype-library` (later) | Pinned import, checksum, staging, QA, provenance |
-| **Runtime dependency** | `agsh/onvif` (Phase 3), PDF/font libraries after spike, Expo/NestJS/Prisma | Installed, pinned, licence/security reviewed |
-| **Pattern reference** | Snipe-IT, DocuSeal, InvoiceNinja, Leosac, Aporta, coverage planners | Read-only; no code/assets/copy copied |
-| **Rejected** | StrixCamDB (NC), unclear-licence repos | No use |
+| Mode                   | Repositories                                                                 | How                                              |
+| ---------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ |
+| **Data source**        | `ch-bas/cctv-camera-database`, `netbox-community/devicetype-library` (later) | Pinned import, checksum, staging, QA, provenance |
+| **Runtime dependency** | `agsh/onvif` (Phase 3), PDF/font libraries after spike, Expo/NestJS/Prisma   | Installed, pinned, licence/security reviewed     |
+| **Pattern reference**  | Snipe-IT, DocuSeal, InvoiceNinja, Leosac, Aporta, coverage planners          | Read-only; no code/assets/copy copied            |
+| **Rejected**           | StrixCamDB (NC), unclear-licence repos                                       | No use                                           |
 
-The defensible core remains the connected job file, evidence model, bilingual content, stage gates, and authorization. The repos accelerate catalogue, diagnostics, and document rendering; they do not replace the product.
+The defensible core remains the connected job file, evidence model, bilingual content, stage gates, and authorization.
+The repos accelerate catalogue, diagnostics, and document rendering; they do not replace the product.
 
 ---
 
@@ -96,8 +98,12 @@ Then:
 
 ### 3.3 Data spikes
 
-- Download `ch-bas` `v2.38.0` release assets; verify digests/counts/schema (executed 2026-12-08; see [equipment spike](../testing/phase-0-equipment-data-spike.md)).
-- Build `scripts/import-cctv-db.mjs` dry run into staging; quarantine report; release-specific schema contract; namespaced IDs. Contract and synthetic fixtures are specified in [equipment import contract](../04-engineering/equipment-import-contract-v2.38.0.md) and `spikes/phase-0/equipment-data/fixtures.json`; importer code is not started.
+- Download `ch-bas` `v2.38.0` release assets; verify digests/counts/schema (executed 2026-12-08; see
+  [equipment spike](../testing/phase-0-equipment-data-spike.md)).
+- Build `scripts/import-cctv-db.mjs` dry run into staging; quarantine report; release-specific schema contract;
+  namespaced IDs. Contract and synthetic fixtures are specified in
+  [equipment import contract](../04-engineering/equipment-import-contract-v2.38.0.md) and
+  `spikes/phase-0/equipment-data/fixtures.json`; importer code is not started.
 - PDF/Ethiopic spike (ADR-0011) with a 4-page sample, then 32-camera report (x86_64 executed; ARM64/reviewer pending).
 - Android SQLite/outbox spike: create/update/conflict/terminate/reopen.
 - Device key/secure storage spike.
@@ -172,7 +178,8 @@ Then:
 - No payment screens.
 - MFA/step-up; support grants.
 
-**Exit:** a technician completes survey → design → sizing → quote → lightweight commission → handover on a real Android device, offline, with reviewable evidence; PWA companion works on a real iPhone; no fabricated specs or success states.
+**Exit:** a technician completes survey → design → sizing → quote → lightweight commission → handover on a real Android
+device, offline, with reviewable evidence; PWA companion works on a real iPhone; no fabricated specs or success states.
 
 ---
 
@@ -199,7 +206,8 @@ Then:
 - NetBox/site-network documentation integration (if demanded).
 - Access-control documentation scope (no hardware).
 
-**Exit:** every intelligence result carries provenance/uncertainty; diagnostics are authorization-bound and read-only by default.
+**Exit:** every intelligence result carries provenance/uncertainty; diagnostics are authorization-bound and read-only by
+default.
 
 ---
 
@@ -208,10 +216,15 @@ Then:
 ### 7.1 `ch-bas/cctv-camera-database`
 
 1. Add an import manifest: repo, tag `v2.38.0`, commit `41d3278…`, asset SHA-256, access date.
-2. Download `cameras.json`, `cameras.csv`, `nvrs.json`, `nvrs.csv`, `release-metadata.json`, and `cameras.zip` from the release, not a moving branch. Fetch `rtsp-patterns.json` from the pinned commit only if that layer is in scope.
-3. Validate size/digests; stream parse; use the explicit [v2.38.0 import contract](../04-engineering/equipment-import-contract-v2.38.0.md) that declares the three generated fields.
-4. Normalize brands/models/specs; preserve raw JSON; namespace camera and recorder IDs; withhold `configs` and narrative fields from publication.
-5. Quarantine source-empty records, duplicate/conflict records, recorder-like camera records, and ambiguous free-text values.
+2. Download `cameras.json`, `cameras.csv`, `nvrs.json`, `nvrs.csv`, `release-metadata.json`, and `cameras.zip` from the
+   release, not a moving branch. Fetch `rtsp-patterns.json` from the pinned commit only if that layer is in scope.
+3. Validate size/digests; stream parse; use the explicit
+   [v2.38.0 import contract](../04-engineering/equipment-import-contract-v2.38.0.md) that declares the three generated
+   fields.
+4. Normalize brands/models/specs; preserve raw JSON; namespace camera and recorder IDs; withhold `configs` and narrative
+   fields from publication.
+5. Quarantine source-empty records, duplicate/conflict records, recorder-like camera records, and ambiguous free-text
+   values.
 6. Generate our own coverage/count report; do not copy upstream coverage.
 7. Curator review; publish version; build search indexes.
 8. Add provenance UI and correction/takedown path.
@@ -260,12 +273,12 @@ Then:
 
 ## 9. Environments and release
 
-| Environment | Purpose | Data |
-|---|---|---|
-| Local | Dev/test | Synthetic |
-| CI | Automated | Ephemeral |
-| Pilot | Real pilot orgs | Real data under reviewed notice |
-| Production | Paying customers | Blocked until readiness gate |
+| Environment | Purpose          | Data                            |
+| ----------- | ---------------- | ------------------------------- |
+| Local       | Dev/test         | Synthetic                       |
+| CI          | Automated        | Ephemeral                       |
+| Pilot       | Real pilot orgs  | Real data under reviewed notice |
+| Production  | Paying customers | Blocked until readiness gate    |
 
 - Docker Compose local: PostgreSQL 18, Redis, MinIO.
 - Pilot: Oracle Always Free single ARM VM; Caddy; API/worker/DB/object storage; off-instance backups.
@@ -304,18 +317,18 @@ Then:
 
 ## 11. First 10 working days (suggested)
 
-| Day | Work |
-|---|---|
-| 1 | Accent selection; scaffold monorepo; CI skeleton |
-| 2 | Tokens/contrast; fonts; Today reference screen; design scan |
-| 3 | Auth/org/device schema + API skeleton |
-| 4 | Jobs/stage events/audit/change log |
-| 5 | Survey schema/API + local SQLite/outbox spike |
-| 6 | Coverage domain + standards config + tests |
-| 7 | Design workspace UI + result/why |
-| 8 | Sizing domain + snapshots |
-| 9 | Quote schema/totals/PDF spike |
-| 10 | End-to-end hero-flow skeleton + retro/evidence |
+| Day | Work                                                        |
+| --- | ----------------------------------------------------------- |
+| 1   | Accent selection; scaffold monorepo; CI skeleton            |
+| 2   | Tokens/contrast; fonts; Today reference screen; design scan |
+| 3   | Auth/org/device schema + API skeleton                       |
+| 4   | Jobs/stage events/audit/change log                          |
+| 5   | Survey schema/API + local SQLite/outbox spike               |
+| 6   | Coverage domain + standards config + tests                  |
+| 7   | Design workspace UI + result/why                            |
+| 8   | Sizing domain + snapshots                                   |
+| 9   | Quote schema/totals/PDF spike                               |
+| 10  | End-to-end hero-flow skeleton + retro/evidence              |
 
 This is a planning estimate, not a delivery promise. Real-device, legal, and reviewer gates can change it.
 
@@ -323,17 +336,17 @@ This is a planning estimate, not a delivery promise. Real-device, legal, and rev
 
 ## 12. Risks
 
-| Risk | Mitigation |
-|---|---|
-| Scaffold/tooling drift | Pin versions; lockfile; clean-clone CI |
-| Design rework | Accent/Direction approval before screens |
-| Sync bugs | Test vectors first; chaos/device tests |
-| Equipment data quality | Staging/quarantine/provenance; curator |
-| PDF/Ethiopic failure | Early spike; fallback engine |
-| PWA limits | Narrow scope; real iPhone tests; capability copy |
-| Oracle capacity | Monitor; lifecycle/compression; production gate |
-| Legal/privacy | Counsel before real data; data map |
-| Scope creep | Payments/AI/iOS/access hardware explicitly deferred |
+| Risk                   | Mitigation                                          |
+| ---------------------- | --------------------------------------------------- |
+| Scaffold/tooling drift | Pin versions; lockfile; clean-clone CI              |
+| Design rework          | Accent/Direction approval before screens            |
+| Sync bugs              | Test vectors first; chaos/device tests              |
+| Equipment data quality | Staging/quarantine/provenance; curator              |
+| PDF/Ethiopic failure   | Early spike; fallback engine                        |
+| PWA limits             | Narrow scope; real iPhone tests; capability copy    |
+| Oracle capacity        | Monitor; lifecycle/compression; production gate     |
+| Legal/privacy          | Counsel before real data; data map                  |
+| Scope creep            | Payments/AI/iOS/access hardware explicitly deferred |
 
 ---
 

@@ -1,5 +1,8 @@
-export { CommissionEngine } from './commission-engine';
-export { ChecklistManager } from './checklist-manager';
-export { EvidenceCapture } from './evidence-capture';
-export { SignOffManager } from './sign-off-manager';
-export { TestVectors } from './test-vectors';
+/**
+ * Commissioning checklist, test vectors, evidence, and sign-off.
+ *
+ * Status: planned. This package is a typed placeholder; no implementation is
+ * shipped in Piece 0. Do not import it from a screen until the domain piece
+ * that owns it is implemented and tested.
+ */
+export {};

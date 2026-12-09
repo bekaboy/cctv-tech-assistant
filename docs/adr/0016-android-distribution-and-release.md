@@ -8,13 +8,15 @@
 
 ## Context
 
-The pilot needs an installable Android app without assuming Google Play merchant/paid-app availability. Direct APK distribution is viable but requires signing, update, checksum, and abuse controls.
+The pilot needs an installable Android app without assuming Google Play merchant/paid-app availability. Direct APK
+distribution is viable but requires signing, update, checksum, and abuse controls.
 
 ## Decision
 
 - Primary channel: **signed direct APK** from controlled HTTPS storage.
 - Build profiles: development, preview, production; protected keystore; certificate fingerprint recorded.
-- Release metadata: version code/name, runtime version, SHA-256, release notes, minimum supported version, rollback version.
+- Release metadata: version code/name, runtime version, SHA-256, release notes, minimum supported version, rollback
+  version.
 - In-app update prompt verifies a signed manifest; no silent auto-install.
 - Expo Updates for JS-only fixes within a compatible runtime; native changes require a new APK.
 - Server enforces minimum supported version.
@@ -34,7 +36,8 @@ Positive: direct control, fast pilot updates, no store dependency.
 
 Negative: users must sideload; signing-key custody; malware/abuse reputation; update UX.
 
-Security: protect keystore, verify downloads, publish checksums, monitor for tampered builds, revoke compromised keys with a migration plan.
+Security: protect keystore, verify downloads, publish checksums, monitor for tampered builds, revoke compromised keys
+with a migration plan.
 
 ## Validation
 

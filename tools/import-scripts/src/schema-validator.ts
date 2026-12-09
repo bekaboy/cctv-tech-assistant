@@ -1,4 +1,4 @@
-import { Draft202012Validator } from 'jsonschema';
+import Ajv2020, { type ErrorObject } from 'ajv/dist/2020';
 
 export interface ValidationResult {
   valid: boolean;
@@ -9,20 +9,31 @@ export interface ValidationResult {
   }>;
 }
 
+function toResult(errors: ErrorObject[] | null | undefined): ValidationResult {
+  if (!errors || errors.length === 0) return { valid: true, errors: [] };
+  return {
+    valid: false,
+    errors: errors.map(error => ({
+      instancePath: error.instancePath || 'root',
+      message: error.message ?? 'invalid value',
+      keyword: error.keyword,
+    })),
+  };
+}
+
 export function validateSchema(data: unknown[], schema: object): ValidationResult {
-  const validator = new Draft202012Validator(schema);
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  const validate = ajv.compile(schema);
   const errors: ValidationResult['errors'] = [];
 
-  for (let i = 0; i < data.length; i++) {
-    const result = validator.validate(data[i]);
-    if (!result.valid) {
-      for (const err of result.errors) {
-        errors.push({
-          instancePath: err.instancePath || `(record ${i})`,
-          message: err.message,
-          keyword: err.name || 'unknown',
-        });
-      }
+  for (let index = 0; index < data.length; index += 1) {
+    if (validate(data[index])) continue;
+    const result = toResult(validate.errors);
+    for (const error of result.errors) {
+      errors.push({
+        ...error,
+        instancePath: error.instancePath === 'root' ? `(record ${index})` : error.instancePath,
+      });
     }
   }
 
@@ -30,19 +41,6 @@ export function validateSchema(data: unknown[], schema: object): ValidationResul
 }
 
 export function validateRecord(record: unknown, schema: object): ValidationResult {
-  const validator = new Draft202012Validator(schema);
-  const result = validator.validate(record);
-  const errors: ValidationResult['errors'] = [];
-
-  if (!result.valid) {
-    for (const err of result.errors) {
-      errors.push({
-        instancePath: err.instancePath || 'root',
-        message: err.message,
-        keyword: err.name || 'unknown',
-      });
-    }
-  }
-
-  return { valid: errors.length === 0, errors };
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  return toResult(ajv.compile(schema)(record) ? null : ajv.errors);
 }

@@ -137,46 +137,16 @@
     "brands_raw_unique": 239,
     "brands_casefold_unique": 239,
     "top_brands": [
-      [
-        "Hikvision",
-        3946
-      ],
-      [
-        "Dahua",
-        2711
-      ],
-      [
-        "ACTi",
-        887
-      ],
-      [
-        "Hanwha",
-        864
-      ],
-      [
-        "i-PRO",
-        713
-      ],
-      [
-        "Intelbras",
-        679
-      ],
-      [
-        "Uniview",
-        640
-      ],
-      [
-        "Sunell",
-        629
-      ],
-      [
-        "Pelco",
-        627
-      ],
-      [
-        "Axis",
-        618
-      ]
+      ["Hikvision", 3946],
+      ["Dahua", 2711],
+      ["ACTi", 887],
+      ["Hanwha", 864],
+      ["i-PRO", 713],
+      ["Intelbras", 679],
+      ["Uniview", 640],
+      ["Sunell", 629],
+      ["Pelco", 627],
+      ["Axis", 618]
     ],
     "types": {
       "doorbell": 266,
@@ -236,11 +206,7 @@
       "community_notes": 12,
       "end_of_support_year": 10
     },
-    "extra_keys_vs_published_schema": [
-      "sensor_size_inch",
-      "substream_count",
-      "substream_max_resolution"
-    ],
+    "extra_keys_vs_published_schema": ["sensor_size_inch", "substream_count", "substream_max_resolution"],
     "schema_properties_absent_from_data": [],
     "schema_validation": {
       "published": {
@@ -252,10 +218,7 @@
             "path": "(root)",
             "validator": "additionalProperties",
             "count": 26234,
-            "sample": [
-              "2n-ip-base",
-              "Additional properties are not allowed ('sensor_size_inch', 'substream_count', 'substream_max_resolution' were unexpected)"
-            ]
+            "sample": ["2n-ip-base", "Additional properties are not allowed ('sensor_size_inch', 'substream_count', 'substream_max_resolution' were unexpected)"]
           }
         ]
       },
@@ -576,54 +539,18 @@
       "last_verified_max": "2026-12-06",
       "unique_source_domains": 603,
       "top_source_domains": [
-        [
-          "assets.hikvision.com",
-          3046
-        ],
-        [
-          "dahuasecurity.com",
-          2192
-        ],
-        [
-          "materialfile.dahuasecurity.com",
-          1845
-        ],
-        [
-          "web.archive.org",
-          1646
-        ],
-        [
-          "jiankongqicai.com",
-          1388
-        ],
-        [
-          "i-pro.com",
-          1159
-        ],
-        [
-          "acti.com",
-          1081
-        ],
-        [
-          "axis.com",
-          1046
-        ],
-        [
-          "hanwhavision.com",
-          882
-        ],
-        [
-          "longse.com",
-          864
-        ],
-        [
-          "en.tvt.net.cn",
-          777
-        ],
-        [
-          "sunellsecurity.com",
-          673
-        ]
+        ["assets.hikvision.com", 3046],
+        ["dahuasecurity.com", 2192],
+        ["materialfile.dahuasecurity.com", 1845],
+        ["web.archive.org", 1646],
+        ["jiankongqicai.com", 1388],
+        ["i-pro.com", 1159],
+        ["acti.com", 1081],
+        ["axis.com", 1046],
+        ["hanwhavision.com", 882],
+        ["longse.com", 864],
+        ["en.tvt.net.cn", 777],
+        ["sunellsecurity.com", 673]
       ]
     },
     "duplicates": {
@@ -633,10 +560,7 @@
       "normalized_brand_model_extra_rows": 1,
       "details": [
         {
-          "ids": [
-            "rvi-2ncd2089-3-6-14",
-            "rvi-2ncd2089-3-6-14-1"
-          ],
+          "ids": ["rvi-2ncd2089-3-6-14", "rvi-2ncd2089-3-6-14-1"],
           "brand": "RVi",
           "model": "RVi-2NCD2089 (3.6-14)",
           "differing_fields": [
@@ -1512,46 +1436,16 @@
     "duplicate_ids": 0,
     "brands": 97,
     "top_brands": [
-      [
-        "Hikvision",
-        283
-      ],
-      [
-        "Hanwha",
-        224
-      ],
-      [
-        "KBVision",
-        184
-      ],
-      [
-        "Uniview",
-        179
-      ],
-      [
-        "InVid Tech",
-        175
-      ],
-      [
-        "LTS",
-        138
-      ],
-      [
-        "TVT Digital",
-        133
-      ],
-      [
-        "Honeywell",
-        124
-      ],
-      [
-        "CP Plus",
-        121
-      ],
-      [
-        "IDIS",
-        109
-      ]
+      ["Hikvision", 283],
+      ["Hanwha", 224],
+      ["KBVision", 184],
+      ["Uniview", 179],
+      ["InVid Tech", 175],
+      ["LTS", 138],
+      ["TVT Digital", 133],
+      ["Honeywell", 124],
+      ["CP Plus", 121],
+      ["IDIS", 109]
     ],
     "kinds": {
       "hybrid": 936,

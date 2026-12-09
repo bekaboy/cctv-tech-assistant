@@ -1,6 +1,6 @@
 import { config } from '@cctv/config';
+import type { AppLockState } from '@cctv/shared-types';
 import { SecureStore } from './secure-store';
-import { AppLockState } from '@cctv/shared-types';
 
 export interface LockConfig {
   timeoutMs: number;

@@ -1,7 +1,7 @@
-import { SignJWT, jwtVerify, importSPKI, exportSPKI, generateKeyPair } from 'jose';
+import { SignJWT, jwtVerify } from 'jose';
 import { config } from '@cctv/config';
-import { SecureStore, TokenPair } from './secure-store';
-import { UserId, OrganizationId, DeviceId, IsoDateTime } from '@cctv/shared-types';
+import type { UserId, OrganizationId, DeviceId } from '@cctv/shared-types';
+import type { TokenPair } from './secure-store';
 
 export interface JwtPayload {
   sub: UserId;
@@ -15,22 +15,18 @@ export interface JwtPayload {
 }
 
 export class JwtManager {
-  private static accessKey: CryptoKey | null = null;
-  private static refreshKey: CryptoKey | null = null;
+  private static accessKey: Uint8Array | null = null;
+  private static refreshKey: Uint8Array | null = null;
 
   static async initialize(): Promise<void> {
-    const secret = new TextEncoder().encode(config.auth.jwtSecret);
-    this.accessKey = await importSPKI(
-      `-----BEGIN PUBLIC KEY-----\n${secret.toString()}\n-----END PUBLIC KEY-----`,
-      'HS256'
-    );
-    this.refreshKey = await importSPKI(
-      `-----BEGIN PUBLIC KEY-----\n${secret.toString()}\n-----END PUBLIC KEY-----`,
-      'HS256'
-    );
+    const encoder = new TextEncoder();
+    this.accessKey = encoder.encode(config.auth.jwtSecret);
+    this.refreshKey = encoder.encode(config.auth.jwtSecret);
   }
 
-  static async createAccessToken(payload: Omit<JwtPayload, 'iat' | 'exp' | 'iss' | 'aud'>): Promise<string> {
+  static async createAccessToken(
+    payload: Omit<JwtPayload, 'iat' | 'exp' | 'iss' | 'aud'>
+  ): Promise<string> {
     const now = Math.floor(Date.now() / 1000);
     return new SignJWT({ ...payload, iat: now })
       .setProtectedHeader({ alg: 'HS256' })
@@ -41,7 +37,9 @@ export class JwtManager {
       .sign(this.accessKey!);
   }
 
-  static async createRefreshToken(payload: Omit<JwtPayload, 'iat' | 'exp' | 'iss' | 'aud'>): Promise<string> {
+  static async createRefreshToken(
+    payload: Omit<JwtPayload, 'iat' | 'exp' | 'iss' | 'aud'>
+  ): Promise<string> {
     const now = Math.floor(Date.now() / 1000);
     return new SignJWT({ ...payload, iat: now })
       .setProtectedHeader({ alg: 'HS256' })
@@ -102,7 +100,12 @@ export class JwtManager {
     if (!match) return 15 * 60 * 1000;
     const value = parseInt(match[1], 10);
     const unit = match[2];
-    const multipliers: Record<string, number> = { s: 1000, m: 60 * 1000, h: 60 * 60 * 1000, d: 24 * 60 * 60 * 1000 };
+    const multipliers: Record<string, number> = {
+      s: 1000,
+      m: 60 * 1000,
+      h: 60 * 60 * 1000,
+      d: 24 * 60 * 60 * 1000,
+    };
     return value * (multipliers[unit] ?? 1000);
   }
 }

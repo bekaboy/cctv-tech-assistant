@@ -1,9 +1,5 @@
 export interface ColorValue {
   hex: string;
-  contrastOnWhite?: number;
-  contrastOnBlack?: number;
-  contrastOnSurfaceBase?: number;
-  contrastOnSurfaceDarkBase?: number;
 }
 
 export interface ColorGroup {
@@ -15,6 +11,9 @@ export interface ColorGroup {
 export interface SurfaceGroup {
   base: ColorValue;
   elevated: ColorValue;
+  raised: ColorValue;
+  sunken: ColorValue;
+  selected: ColorValue;
   overlay: ColorValue;
 }
 
@@ -22,12 +21,16 @@ export interface TextGroup {
   primary: ColorValue;
   secondary: ColorValue;
   tertiary: ColorValue;
-  inverse: ColorValue;
   disabled: ColorValue;
+  inverse: ColorValue;
 }
 
 export interface BorderGroup {
+  subtle: ColorValue;
+  strong: ColorValue;
   control: ColorValue;
+  subtleDark: ColorValue;
+  strongDark: ColorValue;
   controlDark: ColorValue;
   focus: ColorValue;
   focusDark: ColorValue;
@@ -47,7 +50,6 @@ export interface ColorTokens {
   textDark: TextGroup;
   border: BorderGroup;
   danger: SemanticColorGroup;
-  success: SemanticColorGroup;
   warning: SemanticColorGroup;
 }
 
@@ -61,14 +63,13 @@ export interface RadiusTokens {
   sm: number;
   md: number;
   lg: number;
-  xl: number;
   full: number;
 }
 
 export interface FontFamilyTokens {
   sans: string;
   sansEthiopic: string;
-  mono: string;
+  reportMono: string;
 }
 
 export interface FontSizeTokens {
@@ -86,13 +87,13 @@ export interface FontWeightTokens {
   regular: number;
   medium: number;
   semibold: number;
-  bold: number;
 }
 
 export interface LineHeightTokens {
   tight: number;
   normal: number;
   relaxed: number;
+  ethiopic: number;
 }
 
 export interface LetterSpacingTokens {
@@ -113,8 +114,6 @@ export interface ShadowTokens {
   none: string;
   sm: string;
   md: string;
-  lg: string;
-  xl: string;
 }
 
 export interface BreakpointTokens {
@@ -126,6 +125,7 @@ export interface BreakpointTokens {
 }
 
 export interface TransitionTokens {
+  ease: string;
   fast: string;
   normal: string;
   slow: string;
@@ -158,3 +158,10 @@ export interface TokenSet {
   transitions: TransitionTokens;
   zIndex: ZIndexTokens;
 }
+
+export type ColorToken = ColorValue;
+export type ColorMode = 'light' | 'dark';
+export type SpacingToken = number;
+export type RadiusToken = number;
+export type TypographyToken = TypographyTokens;
+export type ShadowToken = string;

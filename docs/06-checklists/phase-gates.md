@@ -9,13 +9,16 @@
 
 - [ ] Product requirements reviewed; no unresolved P0 scope ambiguity.
 - [ ] Core design/architecture docs reviewed.
-- [ ] ADRs for stack, platform, job aggregate, sync, auth, payments deferral, Oracle, equipment, PDF, security, design recorded (accepted or explicitly proposed).
+- [ ] ADRs for stack, platform, job aggregate, sync, auth, payments deferral, Oracle, equipment, PDF, security, design
+      recorded (accepted or explicitly proposed).
 - [ ] ERD/API/sync/threat/privacy/test docs reviewed.
 - [ ] Accent selected; token contrast passes; Direction approved.
 - [x] PDF/Ethiopic spike executed on x86_64 with evidence; ARM64, real content, and Amharic review remain open.
-- [x] Equipment data integrity/quality spike executed with evidence; import approval, legal/trademark review, and importer dry-run remain open.
+- [x] Equipment data integrity/quality spike executed with evidence; import approval, legal/trademark review, and
+      importer dry-run remain open.
 - [x] v2.38.0 import contract and synthetic fixtures defined; fixture execution in an importer test suite remains open.
-- [ ] Remaining Phase 0 spikes planned with owners/dates (SQLite/outbox, device key, PWA, Amharic rendering) and real hardware.
+- [ ] Remaining Phase 0 spikes planned with owners/dates (SQLite/outbox, device key, PWA, Amharic rendering) and real
+      hardware.
 - [ ] Legal/privacy pilot scope understood; real data still blocked until review.
 - [ ] No unresolved decision silently assumed.
 

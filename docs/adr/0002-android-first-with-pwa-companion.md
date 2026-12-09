@@ -8,19 +8,23 @@
 
 ## Context
 
-The master specification treats native Android and iOS as equal first-class targets. The owner has chosen Android as the primary field client and an iPhone PWA companion for the pilot. Native iOS requires macOS/Xcode or EAS, an Apple Developer account, store review, and payment-policy analysis; none is available now.
+The master specification treats native Android and iOS as equal first-class targets. The owner has chosen Android as the
+primary field client and an iPhone PWA companion for the pilot. Native iOS requires macOS/Xcode or EAS, an Apple
+Developer account, store review, and payment-policy analysis; none is available now.
 
 ## Decision
 
 1. Build the full field workflow as an Expo/React Native **Android** app.
 2. Ship a **PWA companion** for iPhone: job viewing, handover, asset lookup, maintenance updates, and limited capture.
 3. **Defer native iOS.** Do not claim TestFlight, App Store, or native parity.
-4. Record the specification conflict (C-001) explicitly; revisit with a new ADR when Apple distribution/payment policy is resolved.
+4. Record the specification conflict (C-001) explicitly; revisit with a new ADR when Apple distribution/payment policy
+   is resolved.
 
 ## Alternatives considered
 
 - **Native iOS now:** best parity but blocked by accounts, build host, and policy; rejected for current phase.
-- **Expo web export as the companion:** less control over offline/service-worker behavior; separate React PWA proposed (OD-021).
+- **Expo web export as the companion:** less control over offline/service-worker behavior; separate React PWA proposed
+  (OD-021).
 - **No iPhone support:** loses a real customer segment; rejected.
 
 ## Consequences

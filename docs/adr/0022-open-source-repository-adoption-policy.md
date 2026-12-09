@@ -8,14 +8,18 @@
 
 ## Context
 
-The project has surveyed equipment datasets, ONVIF clients, offline databases, asset/quote/signature systems, network documentation, access-control libraries, coverage planners, and PDF/font tools. Some are permissively licensed, some are AGPL/ELv2/NC, and some have unclear rights. Using them without a policy would create legal and security risk.
+The project has surveyed equipment datasets, ONVIF clients, offline databases, asset/quote/signature systems, network
+documentation, access-control libraries, coverage planners, and PDF/font tools. Some are permissively licensed, some are
+AGPL/ELv2/NC, and some have unclear rights. Using them without a policy would create legal and security risk.
 
 ## Decision
 
 Adopt a four-category policy:
 
-1. **Runtime dependency** — permissive licence (MIT/Apache-2.0/BSD/ISC), security review, pinned version, SBOM/notices, CI licence scan.
-2. **Data source** — licence review, pinned commit/tag/checksum, provenance, QA, trademark/takedown review, no runtime trust.
+1. **Runtime dependency** — permissive licence (MIT/Apache-2.0/BSD/ISC), security review, pinned version, SBOM/notices,
+   CI licence scan.
+2. **Data source** — licence review, pinned commit/tag/checksum, provenance, QA, trademark/takedown review, no runtime
+   trust.
 3. **Pattern reference** — read-only; no code/assets/copy copied; used to validate UX/domain patterns.
 4. **Rejected** — NC, unclear, or incompatible licence; no use.
 

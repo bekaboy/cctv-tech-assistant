@@ -1,10 +1,13 @@
 # Design Direction and Token Contract
 
 **Project:** CCTV Technician Assistant (working title)  
-**Status:** Direction proposed; brand accent selected (B. Instrument blue, 2026-12-07).  
-**Date:** 2026-12-07  
-**Authority:** This file governs every UI decision. Where `docs/02-design/app-design.md` conflicts with this file, this file and `docs/02-design/ui-execution-spec.md` win.  
-**UI code status:** None. Do not build UI until the token file is created and passes the contrast gate.
+**Status:** Direction approved by the owner in conversation; brand accent selected (B. Instrument blue, 2026-12-07).  
+**Date:** 2026-12-07, updated 2026-12-09  
+**Authority:** This file governs every UI decision. Where `docs/02-design/app-design.md` conflicts with this file, this
+file and `docs/02-design/ui-execution-spec.md` win.  
+**UI code status:** Piece 0 reference Today screen implemented in `apps/mobile`; no other product UI exists. The admin
+app has configuration only, and no API or domain feature UI is built. Piece 0 is a reference composition, not a claim
+that the full job-file flow is implemented.
 
 ---
 
@@ -18,44 +21,53 @@ Moments:   the coverage result with its "why" disclosure; the handover asset she
 Signature: a hairline survey tick rule beside stage and reference numbers, with tabular figures
 ```
 
-**Template check:** swap in another product's name. A generic project-management app would not have coverage results, DORI purposes, camera positions, commissioning evidence, or handover asset sheets. The copy, the Moments, and the Signature keep this product specific.
+**Template check:** swap in another product's name. A generic project-management app would not have coverage results,
+DORI purposes, camera positions, commissioning evidence, or handover asset sheets. The copy, the Moments, and the
+Signature keep this product specific.
 
 ---
 
 ## 1. Brand status
 
-The working title, logo, and domain remain **OPEN** (`OD-001`). The brand accent was **selected by the owner on 2026-12-07: B. Instrument blue** (`#1F5C8B`, dark variant `#7FB3D9`), recorded as decision D-016. The old blueprint teal `#0F5C5A` is withdrawn and must not appear in UI code.
+The working title, logo, and domain remain **OPEN** (`OD-001`). The brand accent was **selected by the owner on
+2026-12-07: B. Instrument blue** (`#1F5C8B`, dark variant `#7FB3D9`), recorded as decision D-016. The old blueprint teal
+`#0F5C5A` is withdrawn and must not appear in UI code.
 
-The neutral, state, and system tokens are fixed. Brand tokens are now resolved; changing them requires a new owner decision and an update to ADR-0019.
+The neutral, state, and system tokens are fixed. Brand tokens are now resolved; changing them requires a new owner
+decision and an update to ADR-0019.
 
 ### 1.1 Accent candidates (selection history)
 
-All candidates were contrast-checked on 2026-12-07 against the token surfaces using WCAG relative luminance. "White text" means `--on-brand: #ffffff`; "dark text" means `--on-brand: #0a0a0a`.
+All candidates were contrast-checked on 2026-12-07 against the token surfaces using WCAG relative luminance. "White
+text" means `--on-brand: #ffffff`; "dark text" means `--on-brand: #0a0a0a`.
 
-| Candidate | Light hex | White text on accent | On `--bg` #ffffff | On `--surface-1` #f7f7f7 | On dark #0a0a0a | Dark-mode variant | On dark bg | Dark text on variant |
-|---|---|---:|---:|---:|---:|---|---:|---:|
-| **A. Survey vermilion** | `#B23A2B` | 5.94:1 | 5.94:1 | 5.55:1 | 3.33:1 | `#F08A7A` | 8.13:1 | 7.75:1 |
-| **B. Instrument blue** | `#1F5C8B` | 7.09:1 | 7.09:1 | 6.62:1 | 2.79:1 | `#7FB3D9` | 8.82:1 | 8.41:1 |
-| **C. Copper** | `#8A4B2A` | 6.73:1 | 6.73:1 | 6.28:1 | 2.94:1 | `#D99A6C` | 8.31:1 | 7.90:1 |
+| Candidate               | Light hex | White text on accent | On `--bg` #ffffff | On `--surface-1` #f7f7f7 | On dark #0a0a0a | Dark-mode variant | On dark bg | Dark text on variant |
+| ----------------------- | --------- | -------------------: | ----------------: | -----------------------: | --------------: | ----------------- | ---------: | -------------------: |
+| **A. Survey vermilion** | `#B23A2B` |               5.94:1 |            5.94:1 |                   5.55:1 |          3.33:1 | `#F08A7A`         |     8.13:1 |               7.75:1 |
+| **B. Instrument blue**  | `#1F5C8B` |               7.09:1 |            7.09:1 |                   6.62:1 |          2.79:1 | `#7FB3D9`         |     8.82:1 |               8.41:1 |
+| **C. Copper**           | `#8A4B2A` |               6.73:1 |            6.73:1 |                   6.28:1 |          2.94:1 | `#D99A6C`         |     8.31:1 |               7.90:1 |
 
 **Reading the table:**
 
 - All three pass 4.5:1 for white text on the light accent.
-- A passes 3:1 as a light-mode UI fill on dark, but not 4.5:1 as text; B and C need the dark-mode variant for any use on dark.
+- A passes 3:1 as a light-mode UI fill on dark, but not 4.5:1 as text; B and C need the dark-mode variant for any use on
+  dark.
 - The dark variants are for dark-mode text/icons/links; they are not light-mode fills.
-- A is the most distinctive but sits close to the `--danger` red. It must never be used for errors or destructive actions.
+- A is the most distinctive but sits close to the `--danger` red. It must never be used for errors or destructive
+  actions.
 - B separates brand from warning/danger and has the strongest light-mode contrast; it is the safest functional choice.
 - C is the warmest and most material, but reads brown in some displays and needs the dark override.
 
-**Selection:** **B. Instrument blue.** It was chosen for semantic separation from warning/danger and the strongest light-mode contrast. A and C remain above as selection history; they are not active alternatives.
+**Selection:** **B. Instrument blue.** It was chosen for semantic separation from warning/danger and the strongest
+light-mode contrast. A and C remain above as selection history; they are not active alternatives.
 
 ### 1.2 Selected accent values
 
-| Token | Light | Dark |
-|---|---|---|
-| `--brand` | `#1F5C8B` | `#7FB3D9` |
+| Token           | Light     | Dark      |
+| --------------- | --------- | --------- |
+| `--brand`       | `#1F5C8B` | `#7FB3D9` |
 | `--brand-hover` | `#17466B` | `#9AC4E4` |
-| `--on-brand` | `#ffffff` | `#0a0a0a` |
+| `--on-brand`    | `#ffffff` | `#0a0a0a` |
 
 Measured at selection (WCAG 2.x relative luminance):
 
@@ -63,23 +75,26 @@ Measured at selection (WCAG 2.x relative luminance):
 - White on light `--brand`: **7.09:1**; white on `--brand-hover`: **9.88:1**.
 - Dark `--brand` on surfaces `#0a0a0a` / `#141414` / `#1e1e1e` / `#282828`: **8.82 / 8.20 / 7.42 / 6.57:1**.
 - `#0a0a0a` on dark `--brand`: **8.82:1**; on `--brand-hover`: **10.74:1**.
-- Neutral minimums across the full surface ramps: `--text-1` 14.85:1 light / 13.52:1 dark; `--text-2` 6.15 / 7.03; `--text-3` 4.52 / 4.86; `--border-control` 3.57 / 3.11; `--danger` 4.51 / 5.33; `--warning` 4.93 / 8.83.
+- Neutral minimums across the full surface ramps: `--text-1` 14.85:1 light / 13.52:1 dark; `--text-2` 6.15 / 7.03;
+  `--text-3` 4.52 / 4.86; `--border-control` 3.57 / 3.11; `--danger` 4.51 / 5.33; `--warning` 4.93 / 8.83.
 
-The narrow margins (`--text-3` and `--danger` on `#e4e4e4`, `--border-control` on `#282828`) pass the gate but leave little headroom; do not lighten them further or place them on darker surfaces.
+The narrow margins (`--text-3` and `--danger` on `#e4e4e4`, `--border-control` on `#282828`) pass the gate but leave
+little headroom; do not lighten them further or place them on darker surfaces.
 
 ---
 
 ## 2. Token contract
 
-The token contract follows the mandatory pure-neutral system. All surfaces are `R=G=B`; no brand tint. All text tokens pass ≥ 4.5:1 on all four surfaces; `--text-1` passes ≥ 13:1; `--border-control` passes ≥ 3:1.
+The token contract follows the mandatory pure-neutral system. All surfaces are `R=G=B`; no brand tint. All text tokens
+pass ≥ 4.5:1 on all four surfaces; `--text-1` passes ≥ 13:1; `--border-control` passes ≥ 3:1.
 
 ### 2.1 Neutral light
 
 ```css
 :root {
   /* Brand: B. Instrument blue, selected 2026-12-07 (D-016). */
-  --brand: #1F5C8B;
-  --brand-hover: #17466B;
+  --brand: #1f5c8b;
+  --brand-hover: #17466b;
   --on-brand: #ffffff;
   --ring: var(--brand);
 
@@ -122,11 +137,11 @@ The token contract follows the mandatory pure-neutral system. All surfaces are `
 ### 2.2 Neutral dark
 
 ```css
-[data-theme="dark"] {
+[data-theme='dark'] {
   /* Brand dark variant: selected 2026-12-07; verified >= 3:1 on all
      dark surfaces and >= 4.5:1 for --on-brand on --brand. */
-  --brand: #7FB3D9;
-  --brand-hover: #9AC4E4;
+  --brand: #7fb3d9;
+  --brand-hover: #9ac4e4;
   --on-brand: #0a0a0a;
 
   --bg: #0a0a0a;
@@ -152,7 +167,7 @@ The mobile app uses a typed token object, not raw hex:
 ```ts
 // packages/design-tokens/src/mobile.ts (to be created at scaffold)
 export const color = {
-  bg: 'var(--bg)',        // or the resolved token value from the shared source
+  bg: 'var(--bg)', // or the resolved token value from the shared source
   surface1: 'var(--surface-1)',
   text1: 'var(--text-1)',
   // ...
@@ -165,11 +180,13 @@ The exact RN implementation is decided at scaffold. Rules:
 - Components use semantic tokens (`text-2`, `surface-1`), not palette names.
 - No opacity/alpha on brand.
 - No default Tailwind palette. Map tokens inside `theme.colors`, not `theme.extend.colors`.
-- The admin/PWA CSS token file is the source for the web builds; the mobile token module is generated or validated against it.
+- The admin/PWA CSS token file is the source for the web builds; the mobile token module is generated or validated
+  against it.
 
 ### 2.4 Contrast gate
 
-The selected accent values were verified on 2026-12-07 (see §1.2). Before any UI code, create the token file with those values and run the project's `scripts/contrast-check.mjs`. Required:
+The selected accent values were verified on 2026-12-07 (see §1.2). Before any UI code, create the token file with those
+values and run the project's `scripts/contrast-check.mjs`. Required:
 
 - `--text-1` ≥ 13:1 on all surfaces; `--text-2`, `--text-3`, `--danger`, `--warning` ≥ 4.5:1.
 - `--border-control` ≥ 3:1 on all surfaces.
@@ -183,13 +200,14 @@ No UI build proceeds if a token fails.
 
 ## 3. Typography
 
-| Role | Family | Size / line height / weight |
-|---|---|---|
-| Latin UI | Inter | 12–36 px per scale; 400–600 |
-| Amharic | Noto Sans Ethiopic | Match Latin size; line height +2–4 px; 400–600 |
+| Role                  | Family                                          | Size / line height / weight                             |
+| --------------------- | ----------------------------------------------- | ------------------------------------------------------- |
+| Latin UI              | Inter                                           | 12–36 px per scale; 400–600                             |
+| Amharic               | Noto Sans Ethiopic                              | Match Latin size; line height +2–4 px; 400–600          |
 | Technical identifiers | Inter with `font-variant-numeric: tabular-nums` | Same size as body/meta; no translation, no smart quotes |
 
-- **Max two families:** Inter + Noto Sans Ethiopic. No third display or mono family in product UI. Command/code blocks in reports may use the platform monospace, but that is not a UI brand font.
+- **Max two families:** Inter + Noto Sans Ethiopic. No third display or mono family in product UI. Command/code blocks
+  in reports may use the platform monospace, but that is not a UI brand font.
 - Weights 400–600 only; no 700–900 headings. Hierarchy comes from size and `--text-1/2/3`.
 - Sentence case everywhere. No uppercase tracked labels.
 - No negative tracking below 16 px. Display sizes may use −0.02em from 40 px, −0.03em from 56 px.
@@ -204,9 +222,11 @@ No UI build proceeds if a token fails.
 - Spacing: 4/8 px scale (4, 8, 12, 16, 20, 24, 32, 40, 48, 64). No one-off values.
 - Screen gutter: 16 px phone, 24 px tablet/desktop; cards 20–24 px padding.
 - Touch targets: 48 dp mobile minimum; 44 px web minimum; 8 px between adjacent targets.
-- Radii: `--radius-sm` 6, `--radius-md` 10, `--radius-lg` 16. No 20+ or full-round boxes except avatars/status dots/switches.
+- Radii: `--radius-sm` 6, `--radius-md` 10, `--radius-lg` 16. No 20+ or full-round boxes except avatars/status
+  dots/switches.
 - Shadows: two levels only. Prefer a 1 px border and surface step.
-- Motion: `--ease` only; 150 ms hover/press, 220 ms menus, 400 ms one entrance; transform/opacity only; honor reduced motion.
+- Motion: `--ease` only; 150 ms hover/press, 220 ms menus, 400 ms one entrance; transform/opacity only; honor reduced
+  motion.
 - No gradients, glows, glass cards, parallax, confetti, or looping decoration.
 
 ---
@@ -220,41 +240,44 @@ No UI build proceeds if a token fails.
 - Stats: label + big figure + change/reference, open on the surface; no sparkline or icon box.
 - Mobile: content stacks in reading order; primary actions in the thumb zone; no horizontal overflow at 360 px.
 - Web/admin: shell fills `100dvh`; sidebar 240–280 px; content capped around 1440–1600 px; tables may expand.
-- Empty states are honest and specific: what is missing, why it matters, one action. No fake sample data unless clearly labelled as a sample.
+- Empty states are honest and specific: what is missing, why it matters, one action. No fake sample data unless clearly
+  labelled as a sample.
 
 ---
 
 ## 6. Status and evidence language
 
-No pills, badges, chips, tags, or colored boxes. Use plain text in `--text-1`/`--text-2` with an optional 6–8 px solid dot.
+No pills, badges, chips, tags, or colored boxes. Use plain text in `--text-1`/`--text-2` with an optional 6–8 px solid
+dot.
 
 ### 6.1 Sync
 
-| State | Copy (EN) | Copy (AM, draft) | Signal |
-|---|---|---|---|
-| Local only | On this device | በዚህ መሣሪያ ላይ | `--text-3` dot |
-| Pending | Waiting to sync | ለማመሳሰል በመጠበቅ | `--warning` dot |
-| Syncing | Syncing | በማመሳሰል ላይ | `--brand` dot |
-| Synced | Synced | ተመሳስሏል | `--text-3` dot |
-| Failed | Needs attention | ትኩረት ይፈልጋል | `--danger` dot |
-| Conflict | Review conflict | ግጭት ይገምግሙ | `--danger` dot |
+| State      | Copy (EN)       | Copy (AM, draft) | Signal          |
+| ---------- | --------------- | ---------------- | --------------- |
+| Local only | On this device  | በዚህ መሣሪያ ላይ      | `--text-3` dot  |
+| Pending    | Waiting to sync | ለማመሳሰል በመጠበቅ     | `--warning` dot |
+| Syncing    | Syncing         | በማመሳሰል ላይ        | `--brand` dot   |
+| Synced     | Synced          | ተመሳስሏል           | `--text-3` dot  |
+| Failed     | Needs attention | ትኩረት ይፈልጋል       | `--danger` dot  |
+| Conflict   | Review conflict | ግጭት ይገምግሙ        | `--danger` dot  |
 
 ### 6.2 Evidence
 
-| State | Copy (EN) | Meaning |
-|---|---|---|
-| Measured | Measured | Value captured by the technician/tool with unit and method |
-| Declared | Declared | Customer/technician statement, not independently measured |
-| Imported | Imported | From the equipment source; show source and date |
-| Not supplied | Not supplied | Source did not provide the field |
-| Unknown | Unknown | No value; do not guess |
-| Conflict | Sources disagree | Two sources conflict; show both |
+| State        | Copy (EN)        | Meaning                                                    |
+| ------------ | ---------------- | ---------------------------------------------------------- |
+| Measured     | Measured         | Value captured by the technician/tool with unit and method |
+| Declared     | Declared         | Customer/technician statement, not independently measured  |
+| Imported     | Imported         | From the equipment source; show source and date            |
+| Not supplied | Not supplied     | Source did not provide the field                           |
+| Unknown      | Unknown          | No value; do not guess                                     |
+| Conflict     | Sources disagree | Two sources conflict; show both                            |
 
 Never label an imported or inferred value as "verified" unless a reviewer recorded verification.
 
 ### 6.3 Stages
 
-`Complete`, `Current`, `Locked`, `Exception`. Use plain text; a lock icon only when it explains why. No colored stage badges.
+`Complete`, `Current`, `Locked`, `Exception`. Use plain text; a lock icon only when it explains why. No colored stage
+badges.
 
 ### 6.4 Equipment verification
 
@@ -286,7 +309,9 @@ These are permanently banned from this project. Never reintroduce them.
 
 ## 8. The Signature
 
-A **hairline survey tick rule**: a 1 px `--border-subtle` horizontal rule with a 6 px vertical tick in `--brand` at the start, used beside stage labels and reference numbers. It is a quiet orientation mark, not a side stripe, not a progress bar, and never wraps a card. It appears:
+A **hairline survey tick rule**: a 1 px `--border-subtle` horizontal rule with a 6 px vertical tick in `--brand` at the
+start, used beside stage labels and reference numbers. It is a quiet orientation mark, not a side stripe, not a progress
+bar, and never wraps a card. It appears:
 
 - at the top of a job stage section,
 - beside the job reference in the header,
@@ -314,13 +339,23 @@ It does not appear on every row or every card. One per section.
 Before the first UI screen:
 
 1. Accent selected: B. Instrument blue (`#1F5C8B` / `#7FB3D9`), 2026-12-07. **Done.**
-2. Token file is created with the selected values and passes the contrast check. **Pending scaffold.**
-3. `DESIGN.md` Direction is approved by the owner. **Pending.**
-4. `docs/02-design/ui-execution-spec.md` is reviewed.
-5. The design scanner and screenshot scripts are added to the repo.
-6. A real device/browser target is chosen for the first screen.
+2. Token file is created with the selected values and passes the contrast check. **Done:**
+   `packages/ui-tokens/tokens.json`; `pnpm check:contrast` reports `checks=30 failures=0`.
+3. `DESIGN.md` Direction is approved by the owner. **Done:** owner approved in conversation, 2026-12-09 (conversation
+   record; no signature).
+4. `docs/02-design/ui-execution-spec.md` is reviewed. **Partially done:** used for Piece 0; full review remains open.
+5. The design scanner and screenshot scripts are added to the repo. **Done:** `scripts/design-scan.mjs`; six screenshots
+   under `docs/evidence/piece-0/`.
+6. A real device/browser target is chosen for the first screen. **Partially done:** Chromium 155 at 360 px and 720 px
+   with the Expo web export; real Android hardware is still unavailable.
 
-No screen is "done" without loading, empty, error, offline, permission, pending, and success states where relevant; Amharic and English strings; accessibility checks; and the scan/PROOF.
+No screen is "done" without loading, empty, error, offline, permission, pending, and success states where relevant;
+Amharic and English strings; accessibility checks; and the scan/PROOF.
+
+Piece 0 meets the composition, bilingual, Amharic 200%, light/dark, sample/empty, overflow, and scan requirements. It
+does **not** meet the full state requirement: loading, error, offline, permission, pending, and success paths are not
+implemented, and no real-device or Amharic-reviewer sign-off exists. Do not describe Piece 0 as a finished product
+screen.
 
 ---
 
@@ -333,8 +368,19 @@ PROOF 1: scan on <N> files (<scope>): colors=0 palette=0 brand-alpha=0 gradients
 PROOF 2: brand=#xxxxxx | ramp=neutral | zero badges, zero pale boxes, zero gradients, zero slop | sections=<name:composition, ... | quick> | waivers=<none | exact user words>
 ```
 
-No UI code exists yet, so no proof is claimed. This file is the contract the first screen will be measured against.
+**Piece 0 proof (2026-12-09):**
+
+```
+PROOF 1: scan on 15 files (git changed): colors=0 palette=0 brand-alpha=0 gradients=0 pills=0 badge-copy=0 uppercase=0 side-stripe=0 glass=0 motion=0 native=0 fake-copy=0 vh=0 emoji=0 | shapes=0 card-grids=0 heavy-type=0 off-grid=0 copy-tells=0
+```
+
+Screenshots: `en-100-light`, `am-100-light`, `am-200-light`, `en-100-dark`, `empty-en-100-light`, `en-100-wide` in
+[`docs/evidence/piece-0/`](docs/evidence/piece-0/). All six render at `scrollWidth === innerWidth` (360 px or 720 px)
+with zero console errors. No `PROOF 2` line is claimed because the scanner does not emit one.
+
+This file remains the contract every later screen is measured against.
 
 ---
 
-**Recorded decision:** accent B. Instrument blue, selected 2026-12-07 (D-016). The design is documented but not buildable until the Direction is approved, the token file passes contrast, and the design scanner exists.
+**Recorded decision:** accent B. Instrument blue, selected 2026-12-07 (D-016). Direction approved in conversation on
+2026-12-09. A signed approval is still required before contractually treating the Direction as frozen.

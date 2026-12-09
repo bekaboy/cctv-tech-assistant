@@ -35,15 +35,15 @@
 
 ## 3. Package boundaries
 
-| Package | May import | Must not import |
-|---|---|---|
-| `packages/domain` | TypeScript only | NestJS, React, Prisma, network |
-| `packages/contracts` | Zod | DB/React/NestJS runtime |
-| `packages/db` | Prisma, domain types | React/NestJS controllers |
-| `apps/api` | contracts, domain, db, config | mobile/admin UI |
-| `apps/mobile` | contracts, domain, design-tokens, i18n | server/db |
-| `apps/admin` | contracts, design-tokens, i18n | server/db |
-| `apps/companion` | contracts, design-tokens, i18n | server/db |
+| Package              | May import                             | Must not import                |
+| -------------------- | -------------------------------------- | ------------------------------ |
+| `packages/domain`    | TypeScript only                        | NestJS, React, Prisma, network |
+| `packages/contracts` | Zod                                    | DB/React/NestJS runtime        |
+| `packages/db`        | Prisma, domain types                   | React/NestJS controllers       |
+| `apps/api`           | contracts, domain, db, config          | mobile/admin UI                |
+| `apps/mobile`        | contracts, domain, design-tokens, i18n | server/db                      |
+| `apps/admin`         | contracts, design-tokens, i18n         | server/db                      |
+| `apps/companion`     | contracts, design-tokens, i18n         | server/db                      |
 
 CI checks the graph; no cycles; no deep relative imports across packages (use package exports).
 
@@ -144,7 +144,8 @@ Every PR updates:
 - Screenshots for UI.
 - Known limitations/blockers.
 
-No document may claim implemented/mocked/verified without evidence. Status labels: DECIDED, PROPOSED, PLANNED, DEFERRED, BLOCKED, OPEN, IMPLEMENTED, VERIFIED.
+No document may claim implemented/mocked/verified without evidence. Status labels: DECIDED, PROPOSED, PLANNED, DEFERRED,
+BLOCKED, OPEN, IMPLEMENTED, VERIFIED.
 
 ---
 

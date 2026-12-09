@@ -24,11 +24,20 @@ interface SyncState {
 
   initialize: (deviceId: DeviceId, organizationId: OrganizationId) => void;
   setOnline: (online: boolean) => void;
-  enqueue: (entityType: string, entityId: string, operation: string, payload: unknown) => Promise<string>;
+  enqueue: (
+    entityType: string,
+    entityId: string,
+    operation: string,
+    payload: unknown
+  ) => Promise<string>;
   sync: () => Promise<void>;
   pull: (entityTypes?: string[]) => Promise<void>;
   getConflicts: () => Promise<unknown[]>;
-  resolveConflict: (conflictId: string, resolution: 'local' | 'server' | 'merged', mergedPayload?: unknown) => Promise<boolean>;
+  resolveConflict: (
+    conflictId: string,
+    resolution: 'local' | 'server' | 'merged',
+    mergedPayload?: unknown
+  ) => Promise<boolean>;
   updatePendingCount: () => Promise<void>;
   cleanup: () => Promise<void>;
 }
@@ -92,7 +101,7 @@ export const useSyncStore = create<SyncState>()(
         }
       },
 
-      pull: async (entityTypes) => {
+      pull: async entityTypes => {
         const { syncEngine } = get();
         if (!syncEngine) return;
         await syncEngine.pull(entityTypes as any);
@@ -137,14 +146,14 @@ export const useSyncStore = create<SyncState>()(
     {
       name: 'sync-store',
       storage: createJSONStorage(() => ({
-        getItem: async (name) => {
+        getItem: async name => {
           // This would use MMKV or AsyncStorage in real app
           return null;
         },
         setItem: async (name, value) => {},
-        removeItem: async (name) => {},
+        removeItem: async name => {},
       })),
-      partialize: (state) => ({
+      partialize: state => ({
         isOnline: state.isOnline,
         lastSyncAt: state.lastSyncAt,
       }),

@@ -21,15 +21,20 @@
     "changeset": "changeset",
     "version": "changeset version && pnpm install --frozen-lockfile",
     "release": "changeset publish",
-    "check:contrast": "pnpm --filter ui-tokens run check:contrast",
-    "check:design": "pnpm --filter ui-tokens run check:design",
-    "docs:links": "node scripts/check-links.mjs"
+    "check:contrast": "node packages/ui-tokens/scripts/check-contrast.mjs",
+    "check:design": "node scripts/design-scan.mjs",
+    "check:design:all": "SCAN_ALL=1 node scripts/design-scan.mjs",
+    "db:migrate:deploy": "pnpm --filter @cctv/db-schema db:migrate:deploy",
+    "docs:links": "node scripts/check-links.cjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",
     "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
     "eslint": "^8.56.0",
     "eslint-config-prettier": "^9.1.0",
+    "eslint-import-resolver-typescript": "^3.6.0",
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jsx-a11y": "^6.8.0",
     "eslint-plugin-react": "^7.33.2",

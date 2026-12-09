@@ -4,7 +4,8 @@
 **Document:** System architecture and engineering blueprint  
 **Version:** 0.1 - blueprint for review  
 **Date:** 2026-12-07  
-**Status:** Pre-code. All components, schemas, endpoints, and infrastructure are proposed or planned unless marked DECIDED. Nothing is implemented.
+**Status:** Pre-code. All components, schemas, endpoints, and infrastructure are proposed or planned unless marked
+DECIDED. Nothing is implemented.
 
 ---
 
@@ -79,41 +80,41 @@ flowchart LR
 
 ### 2.1 Trust boundaries
 
-| Boundary | Trusted | Controls |
-|---|---|---|
-| Mobile/PWA client | Untrusted | TLS, short-lived tokens, server authorization, local sandbox, no secrets |
-| Admin browser | Untrusted | TLS, MFA, RBAC, CSRF protection, CSP, no provider secrets |
-| API edge | Trusted with validation | Rate limiting, request size limits, auth, schema validation, structured errors |
-| API to database | Trusted network segment | Least-privilege DB role, encrypted connection, tenant-scoped queries |
-| API/worker to object storage | Trusted with scoped credentials | Private bucket, short-lived signed URLs, content validation |
-| Equipment import source | Untrusted data | Pinned version, checksum, staging, validation, provenance, no code execution |
-| Site Agent (future) | Conditional | Outbound-only, scoped credentials, signed jobs/results, revocation |
-| Payment/AI providers (future) | External | Adapters, redaction, signed webhooks, consent, no core coupling |
+| Boundary                      | Trusted                         | Controls                                                                       |
+| ----------------------------- | ------------------------------- | ------------------------------------------------------------------------------ |
+| Mobile/PWA client             | Untrusted                       | TLS, short-lived tokens, server authorization, local sandbox, no secrets       |
+| Admin browser                 | Untrusted                       | TLS, MFA, RBAC, CSRF protection, CSP, no provider secrets                      |
+| API edge                      | Trusted with validation         | Rate limiting, request size limits, auth, schema validation, structured errors |
+| API to database               | Trusted network segment         | Least-privilege DB role, encrypted connection, tenant-scoped queries           |
+| API/worker to object storage  | Trusted with scoped credentials | Private bucket, short-lived signed URLs, content validation                    |
+| Equipment import source       | Untrusted data                  | Pinned version, checksum, staging, validation, provenance, no code execution   |
+| Site Agent (future)           | Conditional                     | Outbound-only, scoped credentials, signed jobs/results, revocation             |
+| Payment/AI providers (future) | External                        | Adapters, redaction, signed webhooks, consent, no core coupling                |
 
 ---
 
 ## 3. Key decisions
 
-| ID | Decision | Status | Notes |
-|---|---|---|---|
-| ARC-001 | Modular monolith first; no microservices | PROPOSED | Boundaries inside one NestJS deployable |
-| ARC-002 | pnpm workspace + Turborepo | PROPOSED | One package manager; cacheable tasks |
+| ID      | Decision                                                                        | Status                    | Notes                                                        |
+| ------- | ------------------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------ |
+| ARC-001 | Modular monolith first; no microservices                                        | PROPOSED                  | Boundaries inside one NestJS deployable                      |
+| ARC-002 | pnpm workspace + Turborepo                                                      | PROPOSED                  | One package manager; cacheable tasks                         |
 | ARC-003 | Expo SDK 58.1.1 / RN 0.88.1 / React 19.3.1 / Expo Router 58.0.34 / TypeScript 6 | PROPOSED, version-checked | Pin in lockfile; verify native compatibility before upgrades |
-| ARC-004 | Android native app first; signed direct APK | DECIDED | Play optional later |
-| ARC-005 | Separate React/Vite PWA companion for iPhone | PROPOSED | Limited scope; avoid claiming native parity |
-| ARC-006 | NestJS 12.6.x REST API with OpenAPI | PROPOSED | Current official compatibility to be pinned |
-| ARC-007 | PostgreSQL 18 and Prisma 7.10.1, one ORM | PROPOSED | Migration-first; no second query layer |
-| ARC-008 | Expo SQLite + typed repositories + Zod + outbox | PROPOSED | No second local ORM |
-| ARC-009 | Job file is the central aggregate | DECIDED | Stages, artifacts, evidence, history |
-| ARC-010 | Server-authoritative authorization and entitlements | DECIDED | Offline cache bounded |
-| ARC-011 | Private object storage behind an S3-compatible adapter | PROPOSED | MinIO locally; OCI Object Storage pilot, subject to limits |
-| ARC-012 | Redis + BullMQ only for asynchronous work | PROPOSED | PDFs, imports, scans, notifications |
-| ARC-013 | Oracle Cloud Always Free for pilot only | DECIDED | Production-compliance gate required |
-| ARC-014 | Payments deferred; entitlement seam only | DECIDED | No checkout or payment tables in current phase |
-| ARC-015 | No camera credentials stored in MVP | PROPOSED | Future vault-backed design required |
-| ARC-016 | English/Amharic in one data model; no RTL | DECIDED | Typed translation resources |
-| ARC-017 | UTC timestamps; ETB money in integer minor units | PROPOSED | Exact decimal/integer arithmetic |
-| ARC-018 | PDF generation engine requires a spike | OPEN | Ethiopic shaping/embedding is a release gate |
+| ARC-004 | Android native app first; signed direct APK                                     | DECIDED                   | Play optional later                                          |
+| ARC-005 | Separate React/Vite PWA companion for iPhone                                    | PROPOSED                  | Limited scope; avoid claiming native parity                  |
+| ARC-006 | NestJS 12.6.x REST API with OpenAPI                                             | PROPOSED                  | Current official compatibility to be pinned                  |
+| ARC-007 | PostgreSQL 18 and Prisma 7.10.1, one ORM                                        | PROPOSED                  | Migration-first; no second query layer                       |
+| ARC-008 | Expo SQLite + typed repositories + Zod + outbox                                 | PROPOSED                  | No second local ORM                                          |
+| ARC-009 | Job file is the central aggregate                                               | DECIDED                   | Stages, artifacts, evidence, history                         |
+| ARC-010 | Server-authoritative authorization and entitlements                             | DECIDED                   | Offline cache bounded                                        |
+| ARC-011 | Private object storage behind an S3-compatible adapter                          | PROPOSED                  | MinIO locally; OCI Object Storage pilot, subject to limits   |
+| ARC-012 | Redis + BullMQ only for asynchronous work                                       | PROPOSED                  | PDFs, imports, scans, notifications                          |
+| ARC-013 | Oracle Cloud Always Free for pilot only                                         | DECIDED                   | Production-compliance gate required                          |
+| ARC-014 | Payments deferred; entitlement seam only                                        | DECIDED                   | No checkout or payment tables in current phase               |
+| ARC-015 | No camera credentials stored in MVP                                             | PROPOSED                  | Future vault-backed design required                          |
+| ARC-016 | English/Amharic in one data model; no RTL                                       | DECIDED                   | Typed translation resources                                  |
+| ARC-017 | UTC timestamps; ETB money in integer minor units                                | PROPOSED                  | Exact decimal/integer arithmetic                             |
+| ARC-018 | PDF generation engine requires a spike                                          | OPEN                      | Ethiopic shaping/embedding is a release gate                 |
 
 ---
 
@@ -121,19 +122,19 @@ flowchart LR
 
 ### 4.1 Deployable applications
 
-| Container | Technology | Responsibility |
-|---|---|---|
-| `apps/mobile` | Expo/React Native/TypeScript | Android field client, local SQLite, outbox, camera/QR, offline PDF preview |
-| `apps/companion` | React/Vite/TypeScript PWA | iPhone companion: job read/update, handover, asset lookup, maintenance updates |
-| `apps/admin` | React/Vite/TanStack/Tailwind | Platform operations, catalogue QA, releases, audit |
-| `apps/api` | NestJS/TypeScript | REST API, auth, domain commands, sync, OpenAPI |
-| `apps/worker` | NestJS worker process or shared code entry | PDF generation, imports, file scanning, notifications, scheduled maintenance |
-| `packages/domain` | TypeScript | Pure stage rules, calculators, state transitions, validation |
-| `packages/contracts` | TypeScript + Zod/OpenAPI | Request/response schemas, generated clients, shared enums |
-| `packages/localization` | TypeScript/JSON | `am` and `en` resources, typed keys |
-| `packages/design-tokens` | TypeScript/JSON | Color/type/spacing tokens shared where practical |
-| `infra/` | Docker, Caddy, scripts | Local and Oracle deployment, backups, runbooks |
-| `apps/site-agent` | Future | Optional LAN agent; not implemented |
+| Container                | Technology                                 | Responsibility                                                                 |
+| ------------------------ | ------------------------------------------ | ------------------------------------------------------------------------------ |
+| `apps/mobile`            | Expo/React Native/TypeScript               | Android field client, local SQLite, outbox, camera/QR, offline PDF preview     |
+| `apps/companion`         | React/Vite/TypeScript PWA                  | iPhone companion: job read/update, handover, asset lookup, maintenance updates |
+| `apps/admin`             | React/Vite/TanStack/Tailwind               | Platform operations, catalogue QA, releases, audit                             |
+| `apps/api`               | NestJS/TypeScript                          | REST API, auth, domain commands, sync, OpenAPI                                 |
+| `apps/worker`            | NestJS worker process or shared code entry | PDF generation, imports, file scanning, notifications, scheduled maintenance   |
+| `packages/domain`        | TypeScript                                 | Pure stage rules, calculators, state transitions, validation                   |
+| `packages/contracts`     | TypeScript + Zod/OpenAPI                   | Request/response schemas, generated clients, shared enums                      |
+| `packages/localization`  | TypeScript/JSON                            | `am` and `en` resources, typed keys                                            |
+| `packages/design-tokens` | TypeScript/JSON                            | Color/type/spacing tokens shared where practical                               |
+| `infra/`                 | Docker, Caddy, scripts                     | Local and Oracle deployment, backups, runbooks                                 |
+| `apps/site-agent`        | Future                                     | Optional LAN agent; not implemented                                            |
 
 ### 4.2 API modules
 
@@ -252,9 +253,11 @@ A **Job** is the central field-work aggregate. It has:
 - Current stage and append-only stage events.
 - Version for optimistic concurrency and sync conflict detection.
 - Assignments and audit events.
-- Linked survey, design, quote versions, installation tasks, commissioning runs, assets, maintenance records, attachments, and reports.
+- Linked survey, design, quote versions, installation tasks, commissioning runs, assets, maintenance records,
+  attachments, and reports.
 
-A job may be a survey-only, installation, service, or maintenance job. Future grouping across phases uses `project_group_id`; it must not create a second source of truth.
+A job may be a survey-only, installation, service, or maintenance job. Future grouping across phases uses
+`project_group_id`; it must not create a second source of truth.
 
 ### 6.2 Stage state machine
 
@@ -268,28 +271,29 @@ lead -> survey -> design -> quote -> install -> commission -> handover -> mainta
 - A transition validates role, current version, gate requirements, and job type.
 - Exceptions create `stage_exceptions` records; they do not fake missing evidence.
 - A job can branch to a service/maintenance path only through an explicit transition.
-- Reopening a completed stage requires an authorized reason and creates a new event; it does not erase the prior completion.
+- Reopening a completed stage requires an authorized reason and creates a new event; it does not erase the prior
+  completion.
 - The server is authoritative; an offline transition is provisional until acknowledged.
 
 ### 6.3 Core entities
 
-| Domain | Entities |
-|---|---|
-| Identity | `users`, `auth_identities`, `refresh_tokens`, `device_installations`, `device_challenges`, `mfa_credentials`, `password_reset_tokens` |
-| Organization | `organizations`, `organization_memberships`, `invitations`, `entitlement_snapshots` |
-| Customer/site/job | `customers`, `customer_contacts`, `sites`, `jobs`, `job_assignments`, `job_stage_events`, `stage_exceptions`, `job_comments` |
-| Survey | `surveys`, `survey_camera_positions`, `survey_photos` |
-| Design | `design_versions`, `design_cameras`, `coverage_results`, `assumption_sets` |
-| Sizing | `sizing_snapshots` |
-| Bill of materials | `bom_lines` |
-| Quote | `quotes`, `quote_versions`, `quote_lines`, `quote_decisions` |
-| Install | `install_tasks`, `install_deviations`, `ip_allocations` |
-| Commission | `commissioning_runs`, `commissioning_tests`, `test_results`, `test_exceptions` |
-| Assets/handover | `assets`, `asset_events`, `handover_acceptances`, `report_exports` |
-| Maintenance | `maintenance_plans`, `maintenance_visits`, `maintenance_findings` |
-| Equipment | `brands`, `equipment_models`, `model_aliases`, `model_sources`, `verification_records`, `import_runs`, `correction_requests` |
-| Files/audit | `files`, `file_links`, `audit_events`, `change_log`, `idempotency_keys` |
-| Operations | `feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata` |
+| Domain            | Entities                                                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Identity          | `users`, `auth_identities`, `refresh_tokens`, `device_installations`, `device_challenges`, `mfa_credentials`, `password_reset_tokens` |
+| Organization      | `organizations`, `organization_memberships`, `invitations`, `entitlement_snapshots`                                                   |
+| Customer/site/job | `customers`, `customer_contacts`, `sites`, `jobs`, `job_assignments`, `job_stage_events`, `stage_exceptions`, `job_comments`          |
+| Survey            | `surveys`, `survey_camera_positions`, `survey_photos`                                                                                 |
+| Design            | `design_versions`, `design_cameras`, `coverage_results`, `assumption_sets`                                                            |
+| Sizing            | `sizing_snapshots`                                                                                                                    |
+| Bill of materials | `bom_lines`                                                                                                                           |
+| Quote             | `quotes`, `quote_versions`, `quote_lines`, `quote_decisions`                                                                          |
+| Install           | `install_tasks`, `install_deviations`, `ip_allocations`                                                                               |
+| Commission        | `commissioning_runs`, `commissioning_tests`, `test_results`, `test_exceptions`                                                        |
+| Assets/handover   | `assets`, `asset_events`, `handover_acceptances`, `report_exports`                                                                    |
+| Maintenance       | `maintenance_plans`, `maintenance_visits`, `maintenance_findings`                                                                     |
+| Equipment         | `brands`, `equipment_models`, `model_aliases`, `model_sources`, `verification_records`, `import_runs`, `correction_requests`          |
+| Files/audit       | `files`, `file_links`, `audit_events`, `change_log`, `idempotency_keys`                                                               |
+| Operations        | `feature_flags`, `announcements`, `release_metadata`, `job_queue_metadata`                                                            |
 
 ### 6.4 Subset ERD
 
@@ -322,19 +326,19 @@ erDiagram
 
 ### 6.5 Data conventions
 
-| Concern | Decision |
-|---|---|
+| Concern      | Decision                                                                                                                                                               |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Primary keys | UUID. Prefer UUIDv7 for index locality if supported end-to-end; validate Prisma/PostgreSQL generation in Phase 0. Never expose sequential IDs as authorization tokens. |
-| Tenant key | `organization_id` on every organization-owned table, indexed and enforced by application repository scope. |
-| Timestamps | `timestamptz`, stored UTC; server-set `created_at`/`updated_at`; client time kept only as metadata where needed. |
-| Money | `amount_minor BIGINT` + `currency CHAR(3)`; ETB has two decimal minor units in display; no binary floats. |
-| Measurements | `numeric` value + unit enum; calculations use a shared decimal-safe library or documented precision. |
-| Versions | Integer `version` per mutable aggregate/entity, used for optimistic concurrency and sync. |
-| JSONB | Only for flexible survey answers, assumptions, provider payload snapshots, and non-primary spec data. Core query/filter fields are typed columns. |
-| Deletes | Evidence, audit, issued quotes, approvals, and test results are not hard-deleted. Use archive/soft-delete with retention policy for operational records. |
-| Files | Object key is server-generated; metadata stored in PostgreSQL; access is always authorized. |
-| Audit | Append-only, immutable to application users; retention and export policy approved. |
-| Search | PostgreSQL full-text/trigram for equipment MVP; revisit only with measured need. |
+| Tenant key   | `organization_id` on every organization-owned table, indexed and enforced by application repository scope.                                                             |
+| Timestamps   | `timestamptz`, stored UTC; server-set `created_at`/`updated_at`; client time kept only as metadata where needed.                                                       |
+| Money        | `amount_minor BIGINT` + `currency CHAR(3)`; ETB has two decimal minor units in display; no binary floats.                                                              |
+| Measurements | `numeric` value + unit enum; calculations use a shared decimal-safe library or documented precision.                                                                   |
+| Versions     | Integer `version` per mutable aggregate/entity, used for optimistic concurrency and sync.                                                                              |
+| JSONB        | Only for flexible survey answers, assumptions, provider payload snapshots, and non-primary spec data. Core query/filter fields are typed columns.                      |
+| Deletes      | Evidence, audit, issued quotes, approvals, and test results are not hard-deleted. Use archive/soft-delete with retention policy for operational records.               |
+| Files        | Object key is server-generated; metadata stored in PostgreSQL; access is always authorized.                                                                            |
+| Audit        | Append-only, immutable to application users; retention and export policy approved.                                                                                     |
+| Search       | PostgreSQL full-text/trigram for equipment MVP; revisit only with measured need.                                                                                       |
 
 ### 6.6 Integrity rules
 
@@ -350,7 +354,8 @@ erDiagram
 
 ### 6.7 Indexing baseline
 
-- `jobs (organization_id, updated_at desc)`, `jobs (organization_id, current_stage)`, `jobs (organization_id, assignee_id)`.
+- `jobs (organization_id, updated_at desc)`, `jobs (organization_id, current_stage)`,
+  `jobs (organization_id, assignee_id)`.
 - `job_stage_events (job_id, occurred_at)`.
 - `quote_versions (quote_id, version)`.
 - `test_results (commissioning_run_id, created_at)`.
@@ -386,16 +391,15 @@ Use `application/problem+json` with a stable application code:
   "status": 409,
   "code": "JOB_STAGE_GATE_INCOMPLETE",
   "detail": "Three required survey fields are missing.",
-  "errors": [
-    {"field": "survey.cameraPositions[2].purpose", "code": "REQUIRED", "message": "Select a purpose."}
-  ],
+  "errors": [{ "field": "survey.cameraPositions[2].purpose", "code": "REQUIRED", "message": "Select a purpose." }],
   "traceId": "..."
 }
 ```
 
 - Do not expose stack traces, SQL, secrets, or other tenants' existence.
 - Validation errors identify field paths usable by the mobile form.
-- Localized user copy is generated from stable codes on the client where practical; the API does not become the translation system.
+- Localized user copy is generated from stable codes on the client where practical; the API does not become the
+  translation system.
 - Log correlation uses `traceId`, not PII.
 
 ### 7.3 Pagination, filtering, and concurrency
@@ -406,34 +410,35 @@ Use `application/problem+json` with a stable application code:
 - Mutable resource responses include `version`.
 - Updates require `baseVersion`; mismatches return `409` with current server version and a conflict code.
 - `Idempotency-Key` is required for offline command replay and all future payment mutations.
-- Idempotency records store actor, route, request hash, response status/body hash, and expiry. Reuse with a different payload returns `409`.
+- Idempotency records store actor, route, request hash, response status/body hash, and expiry. Reuse with a different
+  payload returns `409`.
 
 ### 7.4 Endpoint map
 
-| Area | Representative endpoints |
-|---|---|
-| Auth | `POST /v1/auth/register`, `/login`, `/refresh`, `/logout`, `/password/forgot`, `/password/reset`; `POST /v1/auth/mfa/enroll`, `/verify` |
-| Me | `GET/PATCH /v1/me`; `GET/PATCH /v1/me/preferences` |
-| Organizations | `POST/GET/PATCH /v1/organizations`; members, invitations, seats |
-| Devices | `POST /v1/devices/register`, `/challenge`; `GET /v1/devices`; `DELETE /v1/devices/:id` |
-| Entitlements | `GET /v1/entitlements/current`; admin pilot provisioning endpoint |
-| Customers | `GET/POST /v1/customers`; `GET/PATCH /v1/customers/:id` |
-| Sites | `GET/POST /v1/sites`; `GET/PATCH /v1/sites/:id` |
-| Jobs | `GET/POST /v1/jobs`; `GET/PATCH /v1/jobs/:id`; `POST /v1/jobs/:id/stage-transitions`; comments, assignments, activity |
-| Survey | `GET/PUT /v1/jobs/:id/survey`; camera positions; survey photos are file links |
-| Design | `GET/POST /v1/jobs/:id/design-versions`; cameras; coverage results; assumptions |
-| Calculators | `POST /v1/jobs/:id/sizing-snapshots`; standards metadata endpoint |
-| Quotes | `POST /v1/jobs/:id/quotes`; versions; lines; issue; decisions; PDF request |
-| Install | tasks, status transitions, deviations, IP allocations |
-| Commission | commissioning runs, test results, exceptions, sign-off |
-| Handover | `POST /v1/jobs/:id/handover`; assets, QR token resolution, acceptance |
-| Maintenance | plans, visits, findings |
-| Equipment | `GET /v1/equipment/search`, `/models/:id`, `/models/:id/sources`; `POST /v1/equipment/corrections`; admin imports |
-| Files | `POST /v1/files/presign`, `/finalize`; `GET /v1/files/:id/access`; `DELETE` only where policy allows |
-| Sync | `POST /v1/sync/push`; `GET /v1/sync/pull`; `GET /v1/sync/status` |
-| Reports | `POST /v1/jobs/:id/reports`; `GET /v1/reports/:id`; signed download |
-| Admin | organizations, users, devices, equipment imports/corrections, releases, announcements, audit, flags |
-| Health | `/health/live`, `/health/ready` (outside `/v1`) |
+| Area          | Representative endpoints                                                                                                                |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Auth          | `POST /v1/auth/register`, `/login`, `/refresh`, `/logout`, `/password/forgot`, `/password/reset`; `POST /v1/auth/mfa/enroll`, `/verify` |
+| Me            | `GET/PATCH /v1/me`; `GET/PATCH /v1/me/preferences`                                                                                      |
+| Organizations | `POST/GET/PATCH /v1/organizations`; members, invitations, seats                                                                         |
+| Devices       | `POST /v1/devices/register`, `/challenge`; `GET /v1/devices`; `DELETE /v1/devices/:id`                                                  |
+| Entitlements  | `GET /v1/entitlements/current`; admin pilot provisioning endpoint                                                                       |
+| Customers     | `GET/POST /v1/customers`; `GET/PATCH /v1/customers/:id`                                                                                 |
+| Sites         | `GET/POST /v1/sites`; `GET/PATCH /v1/sites/:id`                                                                                         |
+| Jobs          | `GET/POST /v1/jobs`; `GET/PATCH /v1/jobs/:id`; `POST /v1/jobs/:id/stage-transitions`; comments, assignments, activity                   |
+| Survey        | `GET/PUT /v1/jobs/:id/survey`; camera positions; survey photos are file links                                                           |
+| Design        | `GET/POST /v1/jobs/:id/design-versions`; cameras; coverage results; assumptions                                                         |
+| Calculators   | `POST /v1/jobs/:id/sizing-snapshots`; standards metadata endpoint                                                                       |
+| Quotes        | `POST /v1/jobs/:id/quotes`; versions; lines; issue; decisions; PDF request                                                              |
+| Install       | tasks, status transitions, deviations, IP allocations                                                                                   |
+| Commission    | commissioning runs, test results, exceptions, sign-off                                                                                  |
+| Handover      | `POST /v1/jobs/:id/handover`; assets, QR token resolution, acceptance                                                                   |
+| Maintenance   | plans, visits, findings                                                                                                                 |
+| Equipment     | `GET /v1/equipment/search`, `/models/:id`, `/models/:id/sources`; `POST /v1/equipment/corrections`; admin imports                       |
+| Files         | `POST /v1/files/presign`, `/finalize`; `GET /v1/files/:id/access`; `DELETE` only where policy allows                                    |
+| Sync          | `POST /v1/sync/push`; `GET /v1/sync/pull`; `GET /v1/sync/status`                                                                        |
+| Reports       | `POST /v1/jobs/:id/reports`; `GET /v1/reports/:id`; signed download                                                                     |
+| Admin         | organizations, users, devices, equipment imports/corrections, releases, announcements, audit, flags                                     |
+| Health        | `/health/live`, `/health/ready` (outside `/v1`)                                                                                         |
 
 Admin payment endpoints are intentionally absent.
 
@@ -441,8 +446,10 @@ Admin payment endpoints are intentionally absent.
 
 - `packages/contracts` defines request/response schemas and shared enums.
 - Zod is the proposed runtime schema system because the mobile client already needs it.
-- OpenAPI is generated from the same definitions; the exact NestJS/OpenAPI bridge is selected and verified in a Phase 0 spike.
-- If a mature shared-Zod bridge is not viable, use NestJS DTOs with generated OpenAPI and keep mobile Zod schemas generated from OpenAPI. Do not maintain two hand-written sources of truth.
+- OpenAPI is generated from the same definitions; the exact NestJS/OpenAPI bridge is selected and verified in a Phase 0
+  spike.
+- If a mature shared-Zod bridge is not viable, use NestJS DTOs with generated OpenAPI and keep mobile Zod schemas
+  generated from OpenAPI. Do not maintain two hand-written sources of truth.
 - Generated clients are committed or built reproducibly; CI checks for drift.
 - Breaking changes require a new version or an expand/contract migration path.
 
@@ -451,7 +458,8 @@ Admin payment endpoints are intentionally absent.
 1. Client requests presigned upload with file name, MIME, size, SHA-256, and intended link.
 2. Server authorizes, validates type/size, creates a pending file record, returns a short-lived upload URL.
 3. Client uploads directly to private storage.
-4. Client calls finalize; server verifies object metadata/hash where possible, runs/queues malware scanning if enabled, and marks available.
+4. Client calls finalize; server verifies object metadata/hash where possible, runs/queues malware scanning if enabled,
+   and marks available.
 5. Business mutation links the file by ID.
 6. Download uses a short-lived signed URL after an authorization check; no public buckets.
 
@@ -465,18 +473,21 @@ Proposed baseline:
 
 - Email + password for MVP. Phone number is contact data, not a login factor until an SMS provider is approved.
 - Argon2id password hashing with maintained parameters.
-- Access JWT, short-lived (proposed 15 minutes), with `sub`, `session_id`, `device_id`, `org_id` context, issued-at, expiry, and key ID.
+- Access JWT, short-lived (proposed 15 minutes), with `sub`, `session_id`, `device_id`, `org_id` context, issued-at,
+  expiry, and key ID.
 - Opaque refresh token, rotating on every use, stored hashed in PostgreSQL; token family revocation on reuse detection.
 - Mobile refresh token in SecureStore/Keychain-backed storage.
 - Admin refresh token in a Secure, HttpOnly, SameSite cookie; access token in memory; CSRF/Origin checks on refresh.
 - Device registration challenge binds a session/device installation to the account.
 - Logout revokes the session; device revoke invalidates all associated refresh tokens.
 - Admin MFA (TOTP proposed) before production; step-up authentication for high-risk actions.
-- Password reset and invitation delivery require an email/SMS provider that is not yet selected. Pilot onboarding may be admin-assisted; no fake "email sent" state.
+- Password reset and invitation delivery require an email/SMS provider that is not yet selected. Pilot onboarding may be
+  admin-assisted; no fake "email sent" state.
 
 ### 8.2 Device identity
 
-The specification requires a generated key pair and backend challenge/response. The exact React Native crypto capability must be proven in Phase 0.
+The specification requires a generated key pair and backend challenge/response. The exact React Native crypto capability
+must be proven in Phase 0.
 
 Proposed flow:
 
@@ -492,7 +503,8 @@ Rules:
 
 - Do not use MAC address or IP as device identity.
 - Do not claim hardware-backed attestation unless the exact device/API supports it.
-- If asymmetric key generation is not reliably available in the chosen Expo stack, use an opaque high-entropy device secret with challenge-response and record the limitation in an ADR. Do not fake a key pair.
+- If asymmetric key generation is not reliably available in the chosen Expo stack, use an opaque high-entropy device
+  secret with challenge-response and record the limitation in an ADR. Do not fake a key pair.
 - Play Integrity / App Attest are optional later, not MVP promises.
 
 ### 8.3 Authorization
@@ -500,8 +512,10 @@ Rules:
 - Deny by default.
 - Every request resolves actor, active organization, membership, role, and entitlement.
 - Resource load checks `organization_id` before returning data.
-- Policy functions cover actions such as `job.update`, `quote.issue`, `quote.approve`, `commission.signoff`, `asset.export`, `admin.audit.read`.
-- Router-level and service-level checks both exist for high-risk actions; tests cover direct API calls, not just hidden buttons.
+- Policy functions cover actions such as `job.update`, `quote.issue`, `quote.approve`, `commission.signoff`,
+  `asset.export`, `admin.audit.read`.
+- Router-level and service-level checks both exist for high-risk actions; tests cover direct API calls, not just hidden
+  buttons.
 - Role changes and device revocations invalidate or shorten sessions as appropriate.
 - Platform admin access is separate from organization membership and requires MFA.
 - Cross-tenant access returns a not-found response to avoid enumeration.
@@ -511,7 +525,8 @@ Rules:
 - Per-IP and per-account login throttling with exponential backoff.
 - Per-device and per-user API rate limits.
 - Stricter limits on auth, search, file access, exports, and QR resolution.
-- Redis-backed limits when multiple instances exist; a single-instance in-memory limiter is not sufficient for production scale.
+- Redis-backed limits when multiple instances exist; a single-instance in-memory limiter is not sufficient for
+  production scale.
 - Suspicious login/device events recorded and surfaced.
 
 ---
@@ -531,18 +546,18 @@ Rules:
 
 ### 9.2 Local schema
 
-| Table | Purpose |
-|---|---|
-| `local_jobs`, `local_customers`, `local_sites` | Cached working set and job summaries |
-| `local_surveys`, `local_designs`, `local_quotes` | Editable local documents |
-| `local_assets`, `local_tests`, `local_tasks` | Field records |
-| `local_equipment` | Downloaded catalogue subset |
-| `outbox_operations` | Durable command queue |
-| `outbox_attachments` | Local files waiting for upload |
-| `sync_cursors` | Per-scope opaque server cursor |
-| `sync_conflicts` | Unresolved conflicts and both versions |
-| `local_settings` | Language, units, device identity references, last server time |
-| `entitlement_cache` | Signed/cached entitlement snapshot and grace window |
+| Table                                            | Purpose                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------- |
+| `local_jobs`, `local_customers`, `local_sites`   | Cached working set and job summaries                          |
+| `local_surveys`, `local_designs`, `local_quotes` | Editable local documents                                      |
+| `local_assets`, `local_tests`, `local_tasks`     | Field records                                                 |
+| `local_equipment`                                | Downloaded catalogue subset                                   |
+| `outbox_operations`                              | Durable command queue                                         |
+| `outbox_attachments`                             | Local files waiting for upload                                |
+| `sync_cursors`                                   | Per-scope opaque server cursor                                |
+| `sync_conflicts`                                 | Unresolved conflicts and both versions                        |
+| `local_settings`                                 | Language, units, device identity references, last server time |
+| `entitlement_cache`                              | Signed/cached entitlement snapshot and grace window           |
 
 Each synced entity has:
 
@@ -649,18 +664,18 @@ Response per operation:
 
 ### 9.6 Conflict policy
 
-| Entity/operation | Policy |
-|---|---|
-| Stage transition | Server-version conflict; manual resolution/review. No blind overwrite. |
-| Issued quote/version | Immutable; conflict creates a new draft revision, never edits issued data. |
-| Quote draft lines | Field-level base-version conflict; manual merge for amount, quantity, or tax. |
-| Survey answers | Section-level conflict; independent sections may merge; same-field changes require review. |
-| Customer/site metadata | Field-level merge where independent; same-field conflict manual. |
-| Install task status | Manual conflict with both status histories preserved; blockers never silently closed. |
-| Test result | Append-only; both results retained. |
-| Evidence/photo/signature | Append-only; deduplicate by hash; never dropped. |
-| Asset creation | Idempotent by client UUID and job/item key; duplicate prevented. |
-| Entitlement | Server wins; stale local cache triggers reverification before protected action. |
+| Entity/operation         | Policy                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| Stage transition         | Server-version conflict; manual resolution/review. No blind overwrite.                     |
+| Issued quote/version     | Immutable; conflict creates a new draft revision, never edits issued data.                 |
+| Quote draft lines        | Field-level base-version conflict; manual merge for amount, quantity, or tax.              |
+| Survey answers           | Section-level conflict; independent sections may merge; same-field changes require review. |
+| Customer/site metadata   | Field-level merge where independent; same-field conflict manual.                           |
+| Install task status      | Manual conflict with both status histories preserved; blockers never silently closed.      |
+| Test result              | Append-only; both results retained.                                                        |
+| Evidence/photo/signature | Append-only; deduplicate by hash; never dropped.                                           |
+| Asset creation           | Idempotent by client UUID and job/item key; duplicate prevented.                           |
+| Entitlement              | Server wins; stale local cache triggers reverification before protected action.            |
 
 No generic last-write-wins for money, gates, approvals, signatures, or evidence.
 
@@ -679,7 +694,8 @@ No generic last-write-wins for money, gates, approvals, signatures, or evidence.
 ### 9.8 Entitlement cache
 
 - Backend issues the authoritative entitlement state.
-- For offline use, the client caches a signed snapshot with `features`, `seats`, `issued_at`, `expires_at`, and `grace_until`.
+- For offline use, the client caches a signed snapshot with `features`, `seats`, `issued_at`, `expires_at`, and
+  `grace_until`.
 - The app verifies the signature/public key and displays stale status.
 - On reconnect, the client refreshes entitlement before protected sync or exports.
 - A revoked/suspended organization loses protected access after policy limits, but local evidence is not destroyed.
@@ -721,7 +737,8 @@ The client exposes:
 
 ### 10.1 Source policy
 
-- Upstream: `https://github.com/ch-bas/cctv-camera-database` (CC0 per prior research; verify licence and current schema at import).
+- Upstream: `https://github.com/ch-bas/cctv-camera-database` (CC0 per prior research; verify licence and current schema
+  at import).
 - Pin a commit/tag and checksum every import. Never import from a moving branch without recording it.
 - Do not hardcode historical record counts or claim complete market coverage.
 - Do not redistribute manuals, images, or other assets without verified rights.
@@ -758,7 +775,8 @@ Fetch pinned source -> checksum -> raw staging -> schema validation
 ### 10.4 Identification
 
 - QR/barcode and asset labels are the reliable path.
-- OCR is constrained by platform support; ML Kit text recognition does not support Ethiopic. Do not claim Amharic label OCR.
+- OCR is constrained by platform support; ML Kit text recognition does not support Ethiopic. Do not claim Amharic label
+  OCR.
 - OCR extracts Latin model/serial/MAC text where legible; all results require confidence and human confirmation.
 - Manual entry fallback is always available.
 - Candidate resolution uses aliases and model normalization, not guesses.
@@ -793,13 +811,15 @@ The same code/version is used to prevent client/server drift.
 - Outputs: HFOV, VFOV, coverage width, px/m, result state, formula version, assumptions, source references.
 - Standards configuration is versioned and returned by the API; the UI does not hardcode thresholds.
 - DORI 2014 and IEC 62676-4:2025 are separate labelled configurations.
-- Exact IEC definitions and licensing must be verified before displaying production thresholds. Do not reproduce a paid standard.
+- Exact IEC definitions and licensing must be verified before displaying production thresholds. Do not reproduce a paid
+  standard.
 - A result is an estimate; lighting, angle, compression, motion, and obstructions are visible caveats.
 - Store the input snapshot, formula version, standard version, output, and timestamp with the design.
 
 ### 11.3 Sizing
 
-- Storage, bandwidth, PoE, UPS, cable/material, and lens/FOV calculations use the formulas in [requirements](../01-product/app-requirements.md).
+- Storage, bandwidth, PoE, UPS, cable/material, and lens/FOV calculations use the formulas in
+  [requirements](../01-product/app-requirements.md).
 - Defaults for overhead/headroom are visible assumptions, not hidden constants.
 - Server recomputes submitted snapshots and rejects tampered results.
 - Snapshots are immutable; edits create revisions.
@@ -837,7 +857,8 @@ The same code/version is used to prevent client/server drift.
 - Reasonable performance on ARM64 Oracle.
 - Deterministic output for a given input/version.
 
-Candidate approaches (not selected): headless Chromium/Playwright HTML-to-PDF, WeasyPrint, or a Node PDF library with a verified Ethiopic font pipeline. Do not choose based on a blog claim; test real reports on real devices and printers.
+Candidate approaches (not selected): headless Chromium/Playwright HTML-to-PDF, WeasyPrint, or a Node PDF library with a
+verified Ethiopic font pipeline. Do not choose based on a blog claim; test real reports on real devices and printers.
 
 ### 12.3 Templates
 
@@ -870,7 +891,8 @@ Candidate approaches (not selected): headless Chromium/Playwright HTML-to-PDF, W
 - Destructive actions require confirmation, reason, and audit.
 - CSP, no inline script where practical, secure headers, dependency scanning.
 
-Admin and customer job workflows are separate. If platform support needs to view a job, it must be a narrowly scoped, audited support capability, not a default superuser browse.
+Admin and customer job workflows are separate. If platform support needs to view a job, it must be a narrowly scoped,
+audited support capability, not a default superuser browse.
 
 ---
 
@@ -893,6 +915,7 @@ Admin and customer job workflows are separate. If platform support needs to view
 **Decision context:** Native iOS is deferred. The PWA is a companion, not equal native parity.
 
 **Proposed implementation:** separate `apps/companion` React/Vite PWA with:
+
 - Sign-in and organization access.
 - Job list/detail and handover viewing.
 - Maintenance visit updates.
@@ -910,9 +933,11 @@ Explicit limitations:
 - No native iOS App Store distribution claim.
 - No purchase UI.
 
-The PWA must state unsupported actions rather than failing silently. Test on current iOS Safari, home-screen install, storage pressure, and sign-out.
+The PWA must state unsupported actions rather than failing silently. Test on current iOS Safari, home-screen install,
+storage pressure, and sign-out.
 
-Alternative considered: Expo web export of the mobile app. A spike may compare it with the separate companion. The decision must be recorded in an ADR before implementation.
+Alternative considered: Expo web export of the mobile app. A spike may compare it with the separate companion. The
+decision must be recorded in an ADR before implementation.
 
 ### 14.3 Versioning
 
@@ -929,7 +954,8 @@ Alternative considered: Expo web export of the mobile app. A spike may compare i
 
 ## 15. Commercial seam: payments deferred
 
-**No payment feature is in the current release.** This section preserves the architecture required by the specification without pretending it exists.
+**No payment feature is in the current release.** This section preserves the architecture required by the specification
+without pretending it exists.
 
 ### 15.1 Current entitlement seam
 
@@ -1047,23 +1073,25 @@ Researched at blueprint time; re-verify current terms before provisioning.
 
 - No Ethiopia region; Johannesburg is the nearest researched region.
 - Always Free ARM allocation is limited (research indicated 2 OCPU / 12 GB memory); verify tenancy.
-- Block volume and object storage are limited (research indicated 200 GB block and 20 GB object storage); media growth will exceed this.
+- Block volume and object storage are limited (research indicated 200 GB block and 20 GB object storage); media growth
+  will exceed this.
 - Home-region restriction and idle reclamation apply.
 - No SLA.
 - ARM64 images and Prisma engine support must be verified.
 - Single VM means no high availability; maintenance causes downtime.
 - Data residency/cross-border obligations require legal review; Johannesburg is not a claim of Ethiopian compliance.
 
-**Production gate:** do not call this production-ready. Move to an approved paid/contracted environment with backups, monitoring, availability, and data-residency review before handling paying customers or regulated data at scale.
+**Production gate:** do not call this production-ready. Move to an approved paid/contracted environment with backups,
+monitoring, availability, and data-residency review before handling paying customers or regulated data at scale.
 
 ### 18.3 Environments
 
-| Environment | Purpose | Data |
-|---|---|---|
-| Local | Development and tests | Synthetic/disposable |
-| CI | Automated tests | Ephemeral fixtures |
-| Pilot | Approved real pilot organizations | Real data under pilot notice and legal review |
-| Production | Paying customers | Blocked until readiness gate |
+| Environment | Purpose                           | Data                                          |
+| ----------- | --------------------------------- | --------------------------------------------- |
+| Local       | Development and tests             | Synthetic/disposable                          |
+| CI          | Automated tests                   | Ephemeral fixtures                            |
+| Pilot       | Approved real pilot organizations | Real data under pilot notice and legal review |
+| Production  | Paying customers                  | Blocked until readiness gate                  |
 
 - Separate databases, storage buckets, secrets, and domains.
 - No production data in local/CI.
@@ -1104,14 +1132,17 @@ Researched at blueprint time; re-verify current terms before provisioning.
 
 ### 18.7 Observability
 
-- Structured JSON logs with request ID, route, status, latency, actor ID (not email/token), organization ID, and error code.
+- Structured JSON logs with request ID, route, status, latency, actor ID (not email/token), organization ID, and error
+  code.
 - Redact passwords, tokens, authorization headers, cookies, receipt data, camera credentials, and sensitive PII.
 - Health endpoints: liveness, readiness, DB, storage, queue.
-- Metrics: request latency/error rate, sync failures/conflicts, job queue depth, PDF failures, upload failures, DB connections, disk, backup success.
+- Metrics: request latency/error rate, sync failures/conflicts, job queue depth, PDF failures, upload failures, DB
+  connections, disk, backup success.
 - External uptime check.
 - Error tracking with PII redaction, introduced only after policy approval.
 - Audit events are separate from operational logs and protected from mutation.
-- Alerts for auth anomalies, repeated 5xx, backup failure, disk pressure, certificate expiry, queue backlog, and failed imports.
+- Alerts for auth anomalies, repeated 5xx, backup failure, disk pressure, certificate expiry, queue backlog, and failed
+  imports.
 
 ### 18.8 CI/CD
 
@@ -1127,7 +1158,8 @@ release -> signed APK / PWA deploy / API image -> release metadata -> audit
 
 - Migrations are expand/contract, backward-compatible with the running API.
 - Take a backup before destructive migration; never drop columns in the same release that stops reading them.
-- Rollback uses previous image/artifact plus compatible migrations; database rollback is a last resort with a tested plan.
+- Rollback uses previous image/artifact plus compatible migrations; database rollback is a last resort with a tested
+  plan.
 - Release records include commit, artifact hash, migration set, and approver.
 - Mobile releases: EAS Build or verified equivalent; signing credentials protected.
 - PWA: cache busting and service-worker versioning; test update and rollback.
@@ -1148,7 +1180,8 @@ release -> signed APK / PWA deploy / API image -> release metadata -> audit
 - CSRF protection for cookie-based admin refresh; SameSite and Origin checks.
 - Rate limits and lockouts.
 - Private files, content validation, size limits, malware scanning where available.
-- SSRF protection: no arbitrary URL fetching; allowlist import sources and block private/link-local ranges for any URL fetch.
+- SSRF protection: no arbitrary URL fetching; allowlist import sources and block private/link-local ranges for any URL
+  fetch.
 - Secure headers/CSP.
 - Secret scanning, dependency scanning, SBOM/licence review.
 - Encrypted transport and encrypted backups.
@@ -1157,23 +1190,23 @@ release -> signed APK / PWA deploy / API image -> release metadata -> audit
 
 ### 19.2 Threat summary
 
-| Threat | Impact | Primary controls |
-|---|---|---|
-| Cross-tenant IDOR/BOLA | Data breach | Organization-scoped repositories, policy checks, 404 on foreign IDs, tests |
-| Account takeover | Data loss/abuse | Argon2id, throttling, refresh rotation/reuse detection, MFA for admin, device list |
-| Stolen phone with offline data | PII/evidence exposure | OS sandbox, secure tokens, no camera passwords, app lock later, remote revoke, cache policy |
-| Forged/stolen refresh token | Session hijack | Hashed opaque tokens, rotation, family revocation, device binding |
-| Malicious file upload | Malware/XSS/storage abuse | Type/content checks, size limits, private storage, safe download headers, scanning |
-| QR/deep-link abuse | Unauthorized access | Opaque tokens, auth check, no secrets in QR, rate limits |
-| Sync replay/duplicate | Duplicate assets/quotes | Idempotency, unique ops, version checks, tests |
-| Admin CSRF/XSS | Full compromise | SameSite, CSRF token, CSP, output encoding, MFA, dependency review |
-| Equipment import poisoning | Misleading specs | Staging, validation, curator review, provenance, no auto-publish |
-| PDF/report injection | Data exposure/execution | Server templates, escaping, allowlisted fields, no arbitrary HTML |
-| Backup theft | Full data exposure | Encryption, restricted access, separate account, key management |
-| Oracle/VM compromise | Broad impact | Minimal services, patching, least privilege, no public DB, monitoring, rebuild runbook |
-| Payment fraud (future) | Financial loss | Provider verification, signatures, idempotency, amount/currency checks, reconciliation |
-| AI data leakage (future) | PII/secret exposure | Redaction, consent, provider terms, no credentials, evaluation |
-| Site Agent lateral movement (future) | Customer LAN compromise | Outbound-only, scoped read-only jobs, signed results, revocation |
+| Threat                               | Impact                    | Primary controls                                                                            |
+| ------------------------------------ | ------------------------- | ------------------------------------------------------------------------------------------- |
+| Cross-tenant IDOR/BOLA               | Data breach               | Organization-scoped repositories, policy checks, 404 on foreign IDs, tests                  |
+| Account takeover                     | Data loss/abuse           | Argon2id, throttling, refresh rotation/reuse detection, MFA for admin, device list          |
+| Stolen phone with offline data       | PII/evidence exposure     | OS sandbox, secure tokens, no camera passwords, app lock later, remote revoke, cache policy |
+| Forged/stolen refresh token          | Session hijack            | Hashed opaque tokens, rotation, family revocation, device binding                           |
+| Malicious file upload                | Malware/XSS/storage abuse | Type/content checks, size limits, private storage, safe download headers, scanning          |
+| QR/deep-link abuse                   | Unauthorized access       | Opaque tokens, auth check, no secrets in QR, rate limits                                    |
+| Sync replay/duplicate                | Duplicate assets/quotes   | Idempotency, unique ops, version checks, tests                                              |
+| Admin CSRF/XSS                       | Full compromise           | SameSite, CSRF token, CSP, output encoding, MFA, dependency review                          |
+| Equipment import poisoning           | Misleading specs          | Staging, validation, curator review, provenance, no auto-publish                            |
+| PDF/report injection                 | Data exposure/execution   | Server templates, escaping, allowlisted fields, no arbitrary HTML                           |
+| Backup theft                         | Full data exposure        | Encryption, restricted access, separate account, key management                             |
+| Oracle/VM compromise                 | Broad impact              | Minimal services, patching, least privilege, no public DB, monitoring, rebuild runbook      |
+| Payment fraud (future)               | Financial loss            | Provider verification, signatures, idempotency, amount/currency checks, reconciliation      |
+| AI data leakage (future)             | PII/secret exposure       | Redaction, consent, provider terms, no credentials, evaluation                              |
+| Site Agent lateral movement (future) | Customer LAN compromise   | Outbound-only, scoped read-only jobs, signed results, revocation                            |
 
 ### 19.3 Privacy
 
@@ -1196,7 +1229,8 @@ Controls:
 - Retention schedule by data class; legal hold for disputes.
 - Access/export/deletion request path, subject to legal retention.
 - Processor agreements and cross-border assessment before production.
-- Ethiopian Personal Data Protection Proclamation No. 1321/2024 and related requirements require qualified local legal review. This document is not a compliance conclusion.
+- Ethiopian Personal Data Protection Proclamation No. 1321/2024 and related requirements require qualified local legal
+  review. This document is not a compliance conclusion.
 - Oracle Johannesburg hosting may involve cross-border transfer; assess and document before pilot/production.
 
 ### 19.4 Audit
@@ -1222,18 +1256,18 @@ Audit records are append-only to application users, access-controlled, and retai
 
 ### 20.1 Layers
 
-| Layer | Scope | Tooling |
-|---|---|---|
-| Unit | Domain rules, calculators, money, stage gates, sync conflict policy, localization keys | Vitest |
-| Integration | API + PostgreSQL, authz, transactions, file metadata, queue jobs, migrations | Vitest/Nest testing + disposable Postgres |
-| Contract | OpenAPI/Zod drift, generated client compatibility | CI schema checks |
-| Mobile component | Local repositories, forms, offline states, rendering | React Native testing library |
-| Mobile E2E | Hero flow, offline, camera/QR, deep links, update | Maestro + physical device |
-| Web E2E | Admin RBAC, catalogue QA, audit, responsive/a11y | Playwright |
-| PWA | Install, auth, offline cache, update, unsupported capability messaging | Playwright + real iPhone |
-| Security | Tenant isolation, authz matrix, replay, upload abuse, rate limit, secret scan | Automated + manual review |
-| Performance | API latency, PDF time, sync throughput, app start | Instrumented benchmarks |
-| Recovery | Backup restore, rollback, migration | Scheduled drills |
+| Layer            | Scope                                                                                  | Tooling                                   |
+| ---------------- | -------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Unit             | Domain rules, calculators, money, stage gates, sync conflict policy, localization keys | Vitest                                    |
+| Integration      | API + PostgreSQL, authz, transactions, file metadata, queue jobs, migrations           | Vitest/Nest testing + disposable Postgres |
+| Contract         | OpenAPI/Zod drift, generated client compatibility                                      | CI schema checks                          |
+| Mobile component | Local repositories, forms, offline states, rendering                                   | React Native testing library              |
+| Mobile E2E       | Hero flow, offline, camera/QR, deep links, update                                      | Maestro + physical device                 |
+| Web E2E          | Admin RBAC, catalogue QA, audit, responsive/a11y                                       | Playwright                                |
+| PWA              | Install, auth, offline cache, update, unsupported capability messaging                 | Playwright + real iPhone                  |
+| Security         | Tenant isolation, authz matrix, replay, upload abuse, rate limit, secret scan          | Automated + manual review                 |
+| Performance      | API latency, PDF time, sync throughput, app start                                      | Instrumented benchmarks                   |
+| Recovery         | Backup restore, rollback, migration                                                    | Scheduled drills                          |
 
 ### 20.2 Test data
 
@@ -1273,23 +1307,24 @@ Audit records are append-only to application users, access-controlled, and retai
 
 ### 21.1 Initial budgets
 
-| Area | Budget |
-|---|---|
-| API read p95 | <= 300 ms server time, excluding files |
-| API write p95 | <= 500 ms server time, excluding async jobs |
-| Sync push batch | 50 operations, target <= 5 s p95 |
-| Equipment search | <= 300 ms p95 on seeded catalogue |
-| PDF generation | <= 10 s typical 32-camera job |
-| Mobile cold start | <= 3 s to usable cached shell on reference Android device |
-| Photo upload | Resumable; user-visible progress; no blocking UI |
-| DB connections | Bounded pool; monitor saturation |
-| Disk | Alert at 70%/85%; block risky writes at critical threshold |
+| Area              | Budget                                                     |
+| ----------------- | ---------------------------------------------------------- |
+| API read p95      | <= 300 ms server time, excluding files                     |
+| API write p95     | <= 500 ms server time, excluding async jobs                |
+| Sync push batch   | 50 operations, target <= 5 s p95                           |
+| Equipment search  | <= 300 ms p95 on seeded catalogue                          |
+| PDF generation    | <= 10 s typical 32-camera job                              |
+| Mobile cold start | <= 3 s to usable cached shell on reference Android device  |
+| Photo upload      | Resumable; user-visible progress; no blocking UI           |
+| DB connections    | Bounded pool; monitor saturation                           |
+| Disk              | Alert at 70%/85%; block risky writes at critical threshold |
 
 These are engineering targets to validate, not customer SLAs.
 
 ### 21.2 Capacity assumption
 
-- Up to 100 organizations and 1,000 monthly active technicians for initial architecture. Validate with pilot data; do not use as a market forecast.
+- Up to 100 organizations and 1,000 monthly active technicians for initial architecture. Validate with pilot data; do
+  not use as a market forecast.
 - File storage is the dominant growth; measure bytes per job and set retention/compression policy.
 - A single API/worker/DB host is acceptable for pilot only.
 - The 20 GB object-storage allowance and 200 GB block volume are likely constraints before user scale; monitor and plan.
@@ -1315,7 +1350,8 @@ Before pilot:
 - Admin MFA and support accounts ready.
 - Pilot onboarding script and support contact.
 - Privacy notice, consent, and data-processing review completed for pilot scope.
-- Incident response and breach-notification procedure documented; 72-hour capability is a legal/operational requirement to verify, not a claim.
+- Incident response and breach-notification procedure documented; 72-hour capability is a legal/operational requirement
+  to verify, not a claim.
 - Monitoring/alerts and on-call expectations defined.
 - Release signing and checksum verified.
 - Rollback and minimum-version policy tested.
@@ -1335,24 +1371,24 @@ Before production:
 
 ## 23. Risks and open architecture decisions
 
-| Risk/decision | Impact | Handling |
-|---|---|---|
-| Oracle free tier reclamation/no SLA | Pilot outage/data risk | Backups, monitoring, paid production gate |
-| Object storage quota | Evidence upload failure | Compression, quotas, lifecycle, paid storage plan |
-| SQLite unencrypted at rest | Device-loss exposure | OS sandbox, no credentials, app lock option, SQLCipher spike |
-| Sync conflict complexity | Data loss/trust | Explicit policies, append-only evidence, chaos tests |
-| PDF/Ethiopic font pipeline | Broken reports | Early spike, font embedding tests, fallback engine |
-| Expo native crypto for device keys | Weak device binding | Spike; documented opaque-secret fallback; no fake attestation |
-| PWA limitations | Poor iPhone experience | Narrow companion scope, explicit messaging, real-device tests |
-| Prisma/PostgreSQL 18 compatibility | Build/runtime risk | Pin versions, CI integration tests, migration review |
-| NestJS/OpenAPI/Zod bridge | Contract drift | Spike one source of truth; CI drift check |
-| Equipment data quality/licence | Wrong results/legal risk | Pinned source, staging, provenance, review, rights check |
-| Amharic font/licence coverage | Unreadable UI/PDF | Licence review, real-device rendering, human review |
-| Single-VM deployment | Downtime | Pilot acceptance; production gate |
-| Ethiopian data residency | Legal exposure | Counsel, data map, hosting review before production |
-| Admin account takeover | Platform compromise | MFA, least privilege, step-up, monitoring |
-| API contract changes break offline clients | Field failure | Versioning, minimum version, compatibility tests |
-| Future payment scope creep | Delay/risk | Entitlement seam only; separate ADR and phase |
+| Risk/decision                              | Impact                   | Handling                                                      |
+| ------------------------------------------ | ------------------------ | ------------------------------------------------------------- |
+| Oracle free tier reclamation/no SLA        | Pilot outage/data risk   | Backups, monitoring, paid production gate                     |
+| Object storage quota                       | Evidence upload failure  | Compression, quotas, lifecycle, paid storage plan             |
+| SQLite unencrypted at rest                 | Device-loss exposure     | OS sandbox, no credentials, app lock option, SQLCipher spike  |
+| Sync conflict complexity                   | Data loss/trust          | Explicit policies, append-only evidence, chaos tests          |
+| PDF/Ethiopic font pipeline                 | Broken reports           | Early spike, font embedding tests, fallback engine            |
+| Expo native crypto for device keys         | Weak device binding      | Spike; documented opaque-secret fallback; no fake attestation |
+| PWA limitations                            | Poor iPhone experience   | Narrow companion scope, explicit messaging, real-device tests |
+| Prisma/PostgreSQL 18 compatibility         | Build/runtime risk       | Pin versions, CI integration tests, migration review          |
+| NestJS/OpenAPI/Zod bridge                  | Contract drift           | Spike one source of truth; CI drift check                     |
+| Equipment data quality/licence             | Wrong results/legal risk | Pinned source, staging, provenance, review, rights check      |
+| Amharic font/licence coverage              | Unreadable UI/PDF        | Licence review, real-device rendering, human review           |
+| Single-VM deployment                       | Downtime                 | Pilot acceptance; production gate                             |
+| Ethiopian data residency                   | Legal exposure           | Counsel, data map, hosting review before production           |
+| Admin account takeover                     | Platform compromise      | MFA, least privilege, step-up, monitoring                     |
+| API contract changes break offline clients | Field failure            | Versioning, minimum version, compatibility tests              |
+| Future payment scope creep                 | Delay/risk               | Entitlement seam only; separate ADR and phase                 |
 
 ### 23.1 ADR index
 
@@ -1381,7 +1417,8 @@ Decision records 0001-0022 are written. See the [ADR index](../adr/README.md) fo
 - ADR-0021 Access-control deferral.
 - ADR-0022 Open-source repository adoption policy.
 
-An ADR is not accepted until the owner/architecture reviewer records the decision and consequences. The index itself is not approval.
+An ADR is not accepted until the owner/architecture reviewer records the decision and consequences. The index itself is
+not approval.
 
 ---
 
@@ -1397,36 +1434,41 @@ An ADR is not accepted until the owner/architecture reviewer records the decisio
 
 ### 24.2 Primary references
 
-These must be re-checked at implementation time. Record title, URL, access date, and version in `docs/research/` before relying on any external capability.
+These must be re-checked at implementation time. Record title, URL, access date, and version in `docs/research/` before
+relying on any external capability.
 
-| Area | Source |
-|---|---|
-| Expo overview and agents | https://docs.expo.dev/ |
-| Expo Router | https://docs.expo.dev/router/introduction/ |
-| Expo SQLite | https://docs.expo.dev/versions/latest/sdk/sqlite/ |
-| Expo SecureStore | https://docs.expo.dev/versions/latest/sdk/securestore/ |
-| Expo EAS Build / internal distribution / TestFlight | https://docs.expo.dev/build/introduction/ |
-| React Native | https://reactnative.dev/docs/getting-started |
-| NestJS | https://docs.nestjs.com/ |
-| Prisma | https://www.prisma.io/docs |
-| PostgreSQL 18 | https://www.postgresql.org/docs/18/ |
-| Oracle Always Free | https://www.oracle.com/cloud/free/ |
-| OWASP ASVS | https://owasp.org/www-project-application-security-verification-standard/ |
-| OWASP API Security | https://owasp.org/API-Security/ |
-| WCAG 2.2 | https://www.w3.org/TR/WCAG22/ |
-| Apple App Store Review Guidelines | https://developer.apple.com/app-store/review/guidelines/ |
-| Google Play policy | https://play.google.com/about/developer-content-policy/ |
-| Telebirr developer portal | https://developer.ethiotelecom.et/ |
-| Chapa API v2 | https://docs.chapa.global/ |
-| CCTV camera database | https://github.com/ch-bas/cctv-camera-database |
-| ML Kit text recognition languages | https://developers.google.com/ml-kit/vision/text-recognition/v2 |
-| Model Context Protocol security | https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices |
+| Area                                                | Source                                                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Expo overview and agents                            | https://docs.expo.dev/                                                          |
+| Expo Router                                         | https://docs.expo.dev/router/introduction/                                      |
+| Expo SQLite                                         | https://docs.expo.dev/versions/latest/sdk/sqlite/                               |
+| Expo SecureStore                                    | https://docs.expo.dev/versions/latest/sdk/securestore/                          |
+| Expo EAS Build / internal distribution / TestFlight | https://docs.expo.dev/build/introduction/                                       |
+| React Native                                        | https://reactnative.dev/docs/getting-started                                    |
+| NestJS                                              | https://docs.nestjs.com/                                                        |
+| Prisma                                              | https://www.prisma.io/docs                                                      |
+| PostgreSQL 18                                       | https://www.postgresql.org/docs/18/                                             |
+| Oracle Always Free                                  | https://www.oracle.com/cloud/free/                                              |
+| OWASP ASVS                                          | https://owasp.org/www-project-application-security-verification-standard/       |
+| OWASP API Security                                  | https://owasp.org/API-Security/                                                 |
+| WCAG 2.2                                            | https://www.w3.org/TR/WCAG22/                                                   |
+| Apple App Store Review Guidelines                   | https://developer.apple.com/app-store/review/guidelines/                        |
+| Google Play policy                                  | https://play.google.com/about/developer-content-policy/                         |
+| Telebirr developer portal                           | https://developer.ethiotelecom.et/                                              |
+| Chapa API v2                                        | https://docs.chapa.global/                                                      |
+| CCTV camera database                                | https://github.com/ch-bas/cctv-camera-database                                  |
+| ML Kit text recognition languages                   | https://developers.google.com/ml-kit/vision/text-recognition/v2                 |
+| Model Context Protocol security                     | https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices |
 
 ### 24.3 Standards and legal notes
 
-- DORI 2014 and IEC 62676-4:2025 thresholds require licensed source verification before production display. Do not reproduce a paid standard.
-- Ethiopian Personal Data Protection Proclamation No. 1321/2024 requires qualified legal review. This document does not establish compliance.
-- App-store rules, payment-provider capabilities, and merchant eligibility are not confirmed; they are deferred with payments/native iOS.
+- DORI 2014 and IEC 62676-4:2025 thresholds require licensed source verification before production display. Do not
+  reproduce a paid standard.
+- Ethiopian Personal Data Protection Proclamation No. 1321/2024 requires qualified legal review. This document does not
+  establish compliance.
+- App-store rules, payment-provider capabilities, and merchant eligibility are not confirmed; they are deferred with
+  payments/native iOS.
 - No availability, security certification, or regulatory approval is claimed.
 
-**Architecture status:** Blueprint for review. No component is implemented. The next bounded deliverables are the ERD, API contract, sync protocol, threat model, and ADRs.
+**Architecture status:** Blueprint for review. No component is implemented. The next bounded deliverables are the ERD,
+API contract, sync protocol, threat model, and ADRs.

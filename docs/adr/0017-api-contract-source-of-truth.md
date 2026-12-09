@@ -8,7 +8,8 @@
 
 ## Context
 
-The mobile app, admin, PWA, and API must agree on request/response shapes. Hand-maintaining DTOs, Zod schemas, and OpenAPI invites drift. The team wants one source of truth and generated clients.
+The mobile app, admin, PWA, and API must agree on request/response shapes. Hand-maintaining DTOs, Zod schemas, and
+OpenAPI invites drift. The team wants one source of truth and generated clients.
 
 ## Decision (proposed)
 
@@ -17,7 +18,8 @@ The mobile app, admin, PWA, and API must agree on request/response shapes. Hand-
 - Mobile/admin/PWA clients use generated types or validated schemas from the same source.
 - CI checks contract drift and rejects breaking changes without a version/migration path.
 - Use `application/problem+json` errors with stable codes; no stack traces.
-- Cursor pagination, explicit filter/sort allowlists, `baseVersion` concurrency, and `Idempotency-Key` are part of the contract.
+- Cursor pagination, explicit filter/sort allowlists, `baseVersion` concurrency, and `Idempotency-Key` are part of the
+  contract.
 - If a shared-Zod bridge is not viable, generate Zod from OpenAPI and keep one hand-written source; do not maintain two.
 
 ## Alternatives considered

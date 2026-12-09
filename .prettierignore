@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Source-of-truth inputs; do not reformat user-provided specifications
+CCTV_Technician_Assistant_Master_AI_Coding_Agent_Prompt.md
+design-taste-SKILL.md
+
+# Build outputs
+dist
+dist-web
+build
+coverage
+.expo
+
+# Native generated projects
+android
+ios
+
+# Package manager lockfile (owned by pnpm)
+pnpm-lock.yaml
+
+# Generated spike artifacts
+spikes/**/out

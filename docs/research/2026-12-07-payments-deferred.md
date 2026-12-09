@@ -3,7 +3,8 @@
 **Question:** What must be true before any payment, subscription purchase, or billing UI is built?
 
 **Date accessed:** 2026-12-07  
-**Status:** **Deferred by D-011.** No payment implementation, price, trial, receipt upload, checkout, or purchase CTA is in current scope.  
+**Status:** **Deferred by D-011.** No payment implementation, price, trial, receipt upload, checkout, or purchase CTA is
+in current scope.  
 **Related:** D-010, D-011, ADR-0008, OD-002, OD-006, B-006.
 
 ---
@@ -20,12 +21,14 @@
 
 ## 2. Future direction (not approved for build)
 
-| Stage | Approach | Why |
-|---|---|---|
-| First | Manual CBE/Telebirr verification | Avoids dependence on unconfirmed merchant APIs |
-| Later | Chapa or another gateway | Automates collection/reconciliation when merchant access and fees are confirmed |
+| Stage | Approach                         | Why                                                                             |
+| ----- | -------------------------------- | ------------------------------------------------------------------------------- |
+| First | Manual CBE/Telebirr verification | Avoids dependence on unconfirmed merchant APIs                                  |
+| Later | Chapa or another gateway         | Automates collection/reconciliation when merchant access and fees are confirmed |
 
-**Manual verification rule:** a screenshot or client-side "I paid" claim is not proof. Verification must use trusted bank/provider records, a unique reference, amount/currency checks, and an audited reviewer action. Never grant access from a return URL.
+**Manual verification rule:** a screenshot or client-side "I paid" claim is not proof. Verification must use trusted
+bank/provider records, a unique reference, amount/currency checks, and an audited reviewer action. Never grant access
+from a return URL.
 
 ---
 
@@ -39,7 +42,8 @@
 - `refunds` / `credits` (future).
 - Audit events for every state change.
 
-All money is integer minor units + currency; ETB has two decimal minor units for display. One ETB price everywhere; no channel markup.
+All money is integer minor units + currency; ETB has two decimal minor units for display. One ETB price everywhere; no
+channel markup.
 
 ---
 
@@ -68,4 +72,5 @@ All money is integer minor units + currency; ETB has two decimal minor units for
 - Whether Chapa supports the required settlement/refund flow for this business.
 - Whether CBE means bank transfer, CBEBirr, or a merchant API; do not conflate them.
 
-**Research status:** Deferred. Provider capabilities and merchant eligibility are unconfirmed. No payment success claim exists.
+**Research status:** Deferred. Provider capabilities and merchant eligibility are unconfirmed. No payment success claim
+exists.

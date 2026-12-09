@@ -1,6 +1,7 @@
 # Mobile Platforms and Distribution
 
-**Question:** What can Android, the iPhone PWA companion, and a future native iOS app actually do, and where must the product state a limitation instead of promising parity?
+**Question:** What can Android, the iPhone PWA companion, and a future native iOS app actually do, and where must the
+product state a limitation instead of promising parity?
 
 **Date accessed:** 2026-12-07  
 **Status:** Reported; requires real-device spikes.  
@@ -10,14 +11,15 @@
 
 ## 1. Current direction
 
-| Platform | Current decision | Consequence |
-|---|---|---|
-| Android | Primary native client: Expo/React Native, signed direct APK | Full field workflow, camera, SQLite, secure storage, QR |
-| iPhone | PWA companion for pilot | Job viewing, handover, asset lookup, maintenance updates; no native parity claim |
-| Native iOS | Deferred | Requires macOS/Xcode or EAS, Apple Developer account, store review, payment-policy analysis |
-| Google Play | Optional later | Direct APK is the pilot channel; Play policy/merchant status not assumed |
+| Platform    | Current decision                                            | Consequence                                                                                 |
+| ----------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Android     | Primary native client: Expo/React Native, signed direct APK | Full field workflow, camera, SQLite, secure storage, QR                                     |
+| iPhone      | PWA companion for pilot                                     | Job viewing, handover, asset lookup, maintenance updates; no native parity claim            |
+| Native iOS  | Deferred                                                    | Requires macOS/Xcode or EAS, Apple Developer account, store review, payment-policy analysis |
+| Google Play | Optional later                                              | Direct APK is the pilot channel; Play policy/merchant status not assumed                    |
 
-This differs from the master specification's equal-native-platform stance. The conflict is recorded as C-001; it is a scope decision, not a silent claim that the PWA equals native iOS.
+This differs from the master specification's equal-native-platform stance. The conflict is recorded as C-001; it is a
+scope decision, not a silent claim that the PWA equals native iOS.
 
 ---
 
@@ -36,7 +38,8 @@ This differs from the master specification's equal-native-platform stance. The c
 
 - Build profiles: development, preview, production.
 - Signed APK with a protected keystore; record certificate fingerprint.
-- Release metadata: version code/name, runtime version, SHA-256, release notes, minimum supported version, rollback version.
+- Release metadata: version code/name, runtime version, SHA-256, release notes, minimum supported version, rollback
+  version.
 - HTTPS download from controlled storage; in-app update prompt verifies a signed manifest; no silent auto-install.
 - Expo Updates may deliver JS-only fixes within a compatible runtime; native changes need a new APK.
 - Server enforces a minimum supported version.
@@ -97,16 +100,16 @@ No TestFlight, App Store, or native iOS capability is claimed in the current pha
 
 ## 5. Cross-platform technical constraints
 
-| Area | Constraint | Design response |
-|---|---|---|
+| Area           | Constraint                                                            | Design response                                                                      |
+| -------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Local database | Expo SQLite is not a full sync engine and is not encrypted by default | Explicit outbox, conflict policy, no camera credentials; evaluate SQLCipher/app lock |
-| Secure storage | SecureStore is appropriate for small secrets, not a database | Store tokens/device secrets only; never store bulk evidence there |
-| Fonts | Ethiopic shaping varies by platform/engine | Bundle Noto Sans Ethiopic; test real devices; no system-font assumption |
-| Camera | Permissions and image compression differ | Request in context; offer gallery/file fallback; compress for upload |
-| Notifications | Provider not selected; iOS PWA push is limited | In-app status first; email/SMS only after provider approval |
-| Deep links | Auth and organization authorization required | Opaque tokens; no secrets in URLs; rate-limit QR resolution |
-| Offline | Clock skew, termination, storage pressure | Durable outbox, server time, resumable uploads, storage warnings |
-| Updates | APK vs PWA service worker differ | Release metadata, minimum version, cache busting, rollback |
+| Secure storage | SecureStore is appropriate for small secrets, not a database          | Store tokens/device secrets only; never store bulk evidence there                    |
+| Fonts          | Ethiopic shaping varies by platform/engine                            | Bundle Noto Sans Ethiopic; test real devices; no system-font assumption              |
+| Camera         | Permissions and image compression differ                              | Request in context; offer gallery/file fallback; compress for upload                 |
+| Notifications  | Provider not selected; iOS PWA push is limited                        | In-app status first; email/SMS only after provider approval                          |
+| Deep links     | Auth and organization authorization required                          | Opaque tokens; no secrets in URLs; rate-limit QR resolution                          |
+| Offline        | Clock skew, termination, storage pressure                             | Durable outbox, server time, resumable uploads, storage warnings                     |
+| Updates        | APK vs PWA service worker differ                                      | Release metadata, minimum version, cache busting, rollback                           |
 
 ---
 
@@ -156,4 +159,5 @@ No capability is marked implemented until the relevant checklist has evidence.
 - B-004: Android signing/EAS pipeline.
 - Future: native iOS/Apple account/payment policy.
 
-**Research status:** Platform capabilities are reported from official documentation and prior research; real-device behavior is unverified.
+**Research status:** Platform capabilities are reported from official documentation and prior research; real-device
+behavior is unverified.

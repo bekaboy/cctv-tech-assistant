@@ -8,11 +8,14 @@
 
 ## Context
 
-CCTV technicians increasingly encounter access control (doors, readers, controllers, credentials). The product could document access-control scope in the job file, but hardware integration is materially different from CCTV: door safety, credential privacy, tamper/alarm semantics, and regulatory expectations.
+CCTV technicians increasingly encounter access control (doors, readers, controllers, credentials). The product could
+document access-control scope in the job file, but hardware integration is materially different from CCTV: door safety,
+credential privacy, tamper/alarm semantics, and regulatory expectations.
 
 ## Decision
 
-- MVP documents access-control **scope only** if a job needs it: doors, readers, controllers, lock types, credential policy, commissioning checks.
+- MVP documents access-control **scope only** if a job needs it: doors, readers, controllers, lock types, credential
+  policy, commissioning checks.
 - No hardware integration, credential enrollment, door control, or OSDP runtime in MVP.
 - OSDP/Leosac/Aporta remain references, not dependencies.
 - A future integration requires a separate ADR, partner hardware, security/safety review, and customer contracts.

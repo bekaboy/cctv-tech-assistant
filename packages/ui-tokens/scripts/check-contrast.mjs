@@ -1,241 +1,147 @@
 #!/usr/bin/env node
+/**
+ * Token contrast gate — Accent B, pure-neutral contract.
+ *
+ * Authority: DESIGN.md §1.2, §2.4 and design-taste-SKILL.md §6.
+ * The check runs every text, control, brand, and state token against every
+ * surface step in both themes. A failing ratio exits 1. No waivers.
+ */
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import tinycolor from 'tinycolor2';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const tokensPath = join(__dirname, '..', 'tokens.json');
-
 const tokens = JSON.parse(readFileSync(tokensPath, 'utf-8'));
 
-function luminance(hex: string): number {
-  const c = tinycolor(hex).toRgb();
-  if (!c) return 0;
-  const rgb = [c.r, c.g, c.b].map((v) => {
-    const s = v / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  });
-  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-}
+const hex = (value) => {
+  const match = /^#([0-9a-f]{6})$/i.exec((value || '').trim());
+  return match ? [0, 2, 4].map((i) => parseInt(match[1].slice(i, i + 2), 16)) : null;
+};
 
-function contrastRatio(hex1: string, hex2: string): number {
-  const L1 = luminance(hex1);
-  const L2 = luminance(hex2);
-  const lighter = Math.max(L1, L2);
-  const darker = Math.min(L1, L2);
-  return (lighter + 0.05) / (darker + 0.05);
-}
+const luminance = ([r, g, b]) => {
+  const channel = (c) => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
 
-function checkPair(name: string, fg: string, bg: string, minRatio: number, context: string): boolean {
-  const ratio = contrastRatio(fg, bg);
-  const pass = ratio >= minRatio;
-  const status = pass ? '✅ PASS' : '❌ FAIL';
-  console.log(`${status} ${name}: ${ratio.toFixed(2)}:1 (min ${minRatio}:1) — ${context}`);
-  return pass;
-}
+const ratio = (a, b) => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+};
 
-function extractColor(obj: unknown, path: string): string | null {
-  if (!obj || typeof obj !== 'object') return null;
-  const keys = path.split('.');
-  let current: unknown = obj;
-  for (const key of keys) {
-    if (current && typeof current === 'object' && key in current) {
-      current = (current as Record<string, unknown>)[key];
-    } else {
-      return null;
-    }
+const color = (path) => {
+  const value = path.split('.').reduce((current, key) => current?.[key], tokens.color);
+  return value?.hex ?? null;
+};
+
+const lightSurfaces = ['surface.base', 'surface.elevated', 'surface.raised', 'surface.sunken'];
+const darkSurfaces = ['surfaceDark.base', 'surfaceDark.elevated', 'surfaceDark.raised', 'surfaceDark.sunken'];
+
+let failures = 0;
+const rows = [];
+
+function check(token, min, surfaces) {
+  const fgHex = color(token);
+  if (!fgHex || !hex(fgHex)) {
+    failures++;
+    rows.push({ ok: false, label: token, detail: 'missing or not #rrggbb' });
+    return;
   }
-  return current && typeof current === 'object' && 'hex' in current ? (current as { hex: string }).hex : null;
+  let worst = null;
+  for (const surface of surfaces) {
+    const bgHex = color(surface);
+    if (!bgHex || !hex(bgHex)) {
+      failures++;
+      rows.push({ ok: false, label: token, detail: `target ${surface} missing or not #rrggbb` });
+      return;
+    }
+    const value = ratio(hex(fgHex), hex(bgHex));
+    if (!worst || value < worst.value) worst = { value, surface, bgHex };
+  }
+  const ok = worst.value >= min;
+  if (!ok) failures++;
+  rows.push({
+    ok,
+    label: token,
+    detail: `${worst.value.toFixed(2)}:1 on ${worst.surface} ${worst.bgHex} (min ${min.toFixed(1)}:1)`,
+  });
+}
+
+function lock(token, expected) {
+  const actual = color(token);
+  const ok = actual?.toUpperCase() === expected.toUpperCase();
+  if (!ok) failures++;
+  rows.push({ ok, label: token, detail: ok ? `locked ${actual}` : `expected ${expected}, found ${actual}` });
 }
 
 console.log('═══════════════════════════════════════════════════════════════');
 console.log(`UI Tokens Contrast Check — Accent ${tokens.accent} (${tokens.accentName})`);
 console.log(`Decision: ${tokens.decision} | Version: ${tokens.version} | Updated: ${tokens.updated}`);
-console.log('═══════════════════════════════════════════════════════════════\n');
+console.log('═══════════════════════════════════════════════════════════════');
+console.log('\n[light]');
+check('text.primary', 13, lightSurfaces);
+check('text.secondary', 4.5, lightSurfaces);
+check('text.tertiary', 4.5, lightSurfaces);
+check('text.disabled', 3, lightSurfaces);
+check('border.control', 3, lightSurfaces);
+check('border.focus', 3, lightSurfaces);
+check('brand.light', 3, lightSurfaces);
+check('danger.light', 4.5, lightSurfaces);
+check('warning.light', 4.5, lightSurfaces);
 
-let allPass = true;
+console.log('\n[dark]');
+check('textDark.primary', 13, darkSurfaces);
+check('textDark.secondary', 4.5, darkSurfaces);
+check('textDark.tertiary', 4.5, darkSurfaces);
+check('textDark.disabled', 3, darkSurfaces);
+check('border.controlDark', 3, darkSurfaces);
+check('border.focusDark', 3, darkSurfaces);
+check('brandDark.light', 3, darkSurfaces);
+check('danger.dark', 4.5, darkSurfaces);
+check('warning.dark', 4.5, darkSurfaces);
 
-const lightSurface = extractColor(tokens.color, 'surface.base');
-const lightSurfaceElevated = extractColor(tokens.color, 'surface.elevated');
-const darkSurface = extractColor(tokens.color, 'surfaceDark.base');
-const darkSurfaceElevated = extractColor(tokens.color, 'surfaceDark.elevated');
+console.log('\n[brand lock and on-brand]');
+lock('brand.light', '#1F5C8B');
+lock('brandDark.light', '#7FB3D9');
+check('brand.onBrand', 4.5, ['brand.light']);
+check('brandDark.onBrand', 4.5, ['brandDark.light']);
 
-if (!lightSurface || !darkSurface) {
-  console.error('❌ Missing surface base colors');
-  process.exit(1);
+console.log('\n[neutral ramp]');
+for (const surface of [...lightSurfaces, ...darkSurfaces]) {
+  const value = color(surface);
+  const rgb = hex(value);
+  if (!rgb) {
+    failures++;
+    rows.push({ ok: false, label: surface, detail: 'missing or not #rrggbb' });
+    continue;
+  }
+  const spread = Math.max(...rgb) - Math.min(...rgb);
+  const ok = spread === 0;
+  if (!ok) failures++;
+  rows.push({ ok, label: surface, detail: `${value} spread ${spread} (must be 0)` });
 }
 
-// Text on light surfaces
-allPass &= checkPair(
-  'text.primary on surface.base (light)',
-  extractColor(tokens.color, 'text.primary')!,
-  lightSurface,
-  4.5,
-  'WCAG AA body text'
-);
-allPass &= checkPair(
-  'text.secondary on surface.base (light)',
-  extractColor(tokens.color, 'text.secondary')!,
-  lightSurface,
-  4.5,
-  'WCAG AA body text'
-);
-allPass &= checkPair(
-  'text.tertiary on surface.base (light)',
-  extractColor(tokens.color, 'text.tertiary')!,
-  lightSurface,
-  3.0,
-  'WCAG AA large text / UI elements'
-);
-allPass &= checkPair(
-  'text.disabled on surface.base (light)',
-  extractColor(tokens.color, 'text.disabled')!,
-  lightSurface,
-  3.0,
-  'Disabled state (lower threshold accepted)'
-);
-
-// Text on dark surfaces
-allPass &= checkPair(
-  'textDark.primary on surfaceDark.base (dark)',
-  extractColor(tokens.color, 'textDark.primary')!,
-  darkSurface,
-  4.5,
-  'WCAG AA body text'
-);
-allPass &= checkPair(
-  'textDark.secondary on surfaceDark.base (dark)',
-  extractColor(tokens.color, 'textDark.secondary')!,
-  darkSurface,
-  4.5,
-  'WCAG AA body text'
-);
-allPass &= checkPair(
-  'textDark.tertiary on surfaceDark.base (dark)',
-  extractColor(tokens.color, 'textDark.tertiary')!,
-  darkSurface,
-  3.0,
-  'WCAG AA large text / UI elements'
-);
-allPass &= checkPair(
-  'textDark.disabled on surfaceDark.base (dark)',
-  extractColor(tokens.color, 'textDark.disabled')!,
-  darkSurface,
-  3.0,
-  'Disabled state (lower threshold accepted)'
-);
-
-// Brand accent on white (light mode)
-const brandLight = extractColor(tokens.color, 'brand.light');
-const brandHoverLight = extractColor(tokens.color, 'brand.hover');
-const brandOnLight = extractColor(tokens.color, 'brand.onBrand');
-if (brandLight && brandOnLight) {
-  allPass &= checkPair(
-    'brand.light on brand.onBrand (light)',
-    brandOnLight,
-    brandLight,
-    4.5,
-    'Button text on brand background'
-  );
-  allPass &= checkPair(
-    'brand.hover on brand.onBrand (light)',
-    brandOnLight,
-    brandHoverLight!,
-    4.5,
-    'Hover button text on brand background'
-  );
+if (tokens.color.success) {
+  failures++;
+  rows.push({ ok: false, label: 'color.success', detail: 'unapproved token (DESIGN.md defines no success color)' });
 }
 
-// Brand accent on dark surface (dark mode)
-const brandDarkLight = extractColor(tokens.color, 'brandDark.light');
-const brandDarkHover = extractColor(tokens.color, 'brandDark.hover');
-const brandDarkOn = extractColor(tokens.color, 'brandDark.onBrand');
-if (brandDarkLight && brandDarkOn) {
-  allPass &= checkPair(
-    'brandDark.light on brandDark.onBrand (dark)',
-    brandDarkOn,
-    brandDarkLight,
-    4.5,
-    'Button text on brand background (dark)'
-  );
-  allPass &= checkPair(
-    'brandDark.hover on brandDark.onBrand (dark)',
-    brandDarkOn,
-    brandDarkHover!,
-    4.5,
-    'Hover button text on brand background (dark)'
-  );
+for (const row of rows) {
+  console.log(`${row.ok ? 'PASS' : 'FAIL'} ${row.label}: ${row.detail}`);
 }
-
-// Focus ring on surfaces
-const focusLight = extractColor(tokens.color, 'border.focus');
-const focusDark = extractColor(tokens.color, 'border.focusDark');
-if (focusLight) {
-  allPass &= checkPair(
-    'border.focus on surface.base (light)',
-    focusLight,
-    lightSurface,
-    3.0,
-    'Focus indicator (WCAG 2.4.7)'
-  );
-}
-if (focusDark) {
-  allPass &= checkPair(
-    'border.focusDark on surfaceDark.base (dark)',
-    focusDark,
-    darkSurface,
-    3.0,
-    'Focus indicator (WCAG 2.4.7)'
-  );
-}
-
-// Border on surfaces
-const borderControlLight = extractColor(tokens.color, 'border.control');
-const borderControlDark = extractColor(tokens.color, 'border.controlDark');
-if (borderControlLight) {
-  allPass &= checkPair(
-    'border.control on surface.base (light)',
-    borderControlLight,
-    lightSurface,
-    3.0,
-    'Input border (WCAG 1.4.11)'
-  );
-}
-if (borderControlDark) {
-  allPass &= checkPair(
-    'border.controlDark on surfaceDark.base (dark)',
-    borderControlDark,
-    darkSurface,
-    3.0,
-    'Input border (WCAG 1.4.11)'
-  );
-}
-
-// Semantic colors on white
-const dangerLight = extractColor(tokens.color, 'danger.light');
-const successLight = extractColor(tokens.color, 'success.light');
-const warningLight = extractColor(tokens.color, 'warning.light');
-if (dangerLight) allPass &= checkPair('danger.light on white', dangerLight, '#FFFFFF', 4.5, 'Error text');
-if (successLight) allPass &= checkPair('success.light on white', successLight, '#FFFFFF', 4.5, 'Success text');
-if (warningLight) allPass &= checkPair('warning.light on white', warningLight, '#FFFFFF', 4.5, 'Warning text');
-
-// Semantic colors on black
-const dangerDark = extractColor(tokens.color, 'danger.dark');
-const successDark = extractColor(tokens.color, 'success.dark');
-const warningDark = extractColor(tokens.color, 'warning.dark');
-if (dangerDark) allPass &= checkPair('danger.dark on black', dangerDark, '#0A0A0A', 4.5, 'Error text (dark)');
-if (successDark) allPass &= checkPair('success.dark on black', successDark, '#0A0A0A', 4.5, 'Success text (dark)');
-if (warningDark) allPass &= checkPair('warning.dark on black', warningDark, '#0A0A0A', 4.5, 'Warning text (dark)');
 
 console.log('\n═══════════════════════════════════════════════════════════════');
-if (allPass) {
+if (failures === 0) {
+  console.log(`CONTRAST: checks=${rows.length} failures=0`);
   console.log('✅ ALL CONTRAST CHECKS PASSED');
   console.log('═══════════════════════════════════════════════════════════════');
   process.exit(0);
-} else {
-  console.log('❌ SOME CONTRAST CHECKS FAILED');
-  console.log('═══════════════════════════════════════════════════════════════');
-  process.exit(1);
 }
+console.log(`CONTRAST: checks=${rows.length} failures=${failures}`);
+console.log('❌ SOME CONTRAST CHECKS FAILED');
+console.log('═══════════════════════════════════════════════════════════════');
+process.exit(1);

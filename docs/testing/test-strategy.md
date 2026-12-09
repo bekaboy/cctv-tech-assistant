@@ -20,19 +20,19 @@
 
 ## 2. Test layers
 
-| Layer | Scope | Tooling | Runs |
-|---|---|---|---|
-| Static | Type-check, lint, format, dependency/licence/secret scan | TypeScript, ESLint, Prettier, scanners | Every PR |
-| Unit | Domain rules, money, coverage, sizing, stage gates, conflicts, i18n keys | Vitest | Every PR |
-| Contract | Zod/OpenAPI drift, generated client, error shapes | CI schema checks | Every PR |
-| Integration | API + PostgreSQL, authz, transactions, files, queue, migrations | Vitest/Nest testing + disposable Postgres | Every PR |
-| Mobile component | Forms, local repos, offline states, rendering | React Native Testing Library | Every PR |
-| Mobile E2E | Hero flow, offline, camera/QR, deep links, update | Maestro + physical Android | Nightly/release |
-| Web E2E | Admin RBAC, catalogue QA, audit, responsive/a11y | Playwright | Every PR/nightly |
-| PWA | Install, auth, offline cache, update, capability messaging | Playwright + real iPhone | Release |
-| Security | Tenant isolation, authz matrix, replay, upload abuse, rate limits | Automated + manual | Every PR/release |
-| Performance | API latency, PDF time, sync throughput, cold start | Instrumented benchmarks | Nightly/release |
-| Recovery | Backup restore, rollback, migration | Scheduled drills | Release |
+| Layer            | Scope                                                                    | Tooling                                   | Runs             |
+| ---------------- | ------------------------------------------------------------------------ | ----------------------------------------- | ---------------- |
+| Static           | Type-check, lint, format, dependency/licence/secret scan                 | TypeScript, ESLint, Prettier, scanners    | Every PR         |
+| Unit             | Domain rules, money, coverage, sizing, stage gates, conflicts, i18n keys | Vitest                                    | Every PR         |
+| Contract         | Zod/OpenAPI drift, generated client, error shapes                        | CI schema checks                          | Every PR         |
+| Integration      | API + PostgreSQL, authz, transactions, files, queue, migrations          | Vitest/Nest testing + disposable Postgres | Every PR         |
+| Mobile component | Forms, local repos, offline states, rendering                            | React Native Testing Library              | Every PR         |
+| Mobile E2E       | Hero flow, offline, camera/QR, deep links, update                        | Maestro + physical Android                | Nightly/release  |
+| Web E2E          | Admin RBAC, catalogue QA, audit, responsive/a11y                         | Playwright                                | Every PR/nightly |
+| PWA              | Install, auth, offline cache, update, capability messaging               | Playwright + real iPhone                  | Release          |
+| Security         | Tenant isolation, authz matrix, replay, upload abuse, rate limits        | Automated + manual                        | Every PR/release |
+| Performance      | API latency, PDF time, sync throughput, cold start                       | Instrumented benchmarks                   | Nightly/release  |
+| Recovery         | Backup restore, rollback, migration                                      | Scheduled drills                          | Release          |
 
 ---
 
@@ -116,37 +116,43 @@ A requirement without at least one test ID is not release-ready.
 - Alias/search ranking.
 - No compatibility overclaim.
 - Import idempotency/publish/rollback.
-- Release-specific schema contract (the published v2.38.0 schema rejects its own release records because of three generated fields).
+- Release-specific schema contract (the published v2.38.0 schema rejects its own release records because of three
+  generated fields).
 - Namespaced camera/recorder IDs; source-empty quarantine; duplicate/conflict queue.
-- Calculation allow-list: only strict explicit FOV/temperature/dimension/lens/IP values; raw ambiguity stays display-only.
+- Calculation allow-list: only strict explicit FOV/temperature/dimension/lens/IP values; raw ambiguity stays
+  display-only.
 - NVR `added` provenance is absent from the release; do not claim it.
 
-Phase 0 evidence: [equipment data spike](phase-0-equipment-data-spike.md) and [v2.38.0 import contract](../04-engineering/equipment-import-contract-v2.38.0.md) with synthetic fixtures. The spike verifies release digests/counts, measures the schema and data-quality defects, and records the strict subset. The contract defines the future importer acceptance tests. Neither approves an import or replaces the importer publish/rollback tests above.
+Phase 0 evidence: [equipment data spike](phase-0-equipment-data-spike.md) and
+[v2.38.0 import contract](../04-engineering/equipment-import-contract-v2.38.0.md) with synthetic fixtures. The spike
+verifies release digests/counts, measures the schema and data-quality defects, and records the strict subset. The
+contract defines the future importer acceptance tests. Neither approves an import or replaces the importer
+publish/rollback tests above.
 
 ---
 
 ## 5. Security tests
 
-| ID | Test |
-|---|---|
-| T-SEC-001 | Unauthenticated request → 401 |
-| T-SEC-002 | Wrong role → 403 |
+| ID        | Test                                                   |
+| --------- | ------------------------------------------------------ |
+| T-SEC-001 | Unauthenticated request → 401                          |
+| T-SEC-002 | Wrong role → 403                                       |
 | T-SEC-003 | Cross-tenant job/site/customer/file/asset/report → 404 |
-| T-SEC-004 | Foreign organization ID in body ignored/rejected |
-| T-SEC-005 | Refresh reuse revokes family |
-| T-SEC-006 | Revoked device cannot sync |
-| T-SEC-007 | File oversize/wrong type/malicious name rejected |
-| T-SEC-008 | Unauthorized file download denied |
-| T-SEC-009 | SSRF private/link-local URL rejected |
-| T-SEC-010 | Idempotency key reuse with different payload → 409 |
-| T-SEC-011 | Replayed sync op no duplicate effect |
-| T-SEC-012 | Rate limit returns 429/Retry-After |
-| T-SEC-013 | Admin CSRF/Origin rejected |
-| T-SEC-014 | CSP/headers present |
-| T-SEC-015 | Support grant expired/revoked denied |
-| T-SEC-016 | Audit event written for privileged actions |
-| T-SEC-017 | PDF injection escaped; cost/credentials absent |
-| T-SEC-018 | Equipment import malicious strings escaped |
+| T-SEC-004 | Foreign organization ID in body ignored/rejected       |
+| T-SEC-005 | Refresh reuse revokes family                           |
+| T-SEC-006 | Revoked device cannot sync                             |
+| T-SEC-007 | File oversize/wrong type/malicious name rejected       |
+| T-SEC-008 | Unauthorized file download denied                      |
+| T-SEC-009 | SSRF private/link-local URL rejected                   |
+| T-SEC-010 | Idempotency key reuse with different payload → 409     |
+| T-SEC-011 | Replayed sync op no duplicate effect                   |
+| T-SEC-012 | Rate limit returns 429/Retry-After                     |
+| T-SEC-013 | Admin CSRF/Origin rejected                             |
+| T-SEC-014 | CSP/headers present                                    |
+| T-SEC-015 | Support grant expired/revoked denied                   |
+| T-SEC-016 | Audit event written for privileged actions             |
+| T-SEC-017 | PDF injection escaped; cost/credentials absent         |
+| T-SEC-018 | Equipment import malicious strings escaped             |
 
 ---
 
@@ -187,7 +193,9 @@ Run on a real device, not only an emulator.
 - Amharic reviewer sign-off on rendered PDF, not just keys.
 - No RTL setting for Amharic.
 
-Phase 0 evidence: [PDF/Ethiopic spike](phase-0-pdf-ethiopic-spike.md). It covers shaping, embedding, selectable text, tagged/outline output, and x86_64 timing. ARM64, photos/signatures, and reviewer sign-off remain open. This evidence supports the engine decision; it does not replace the release checks above.
+Phase 0 evidence: [PDF/Ethiopic spike](phase-0-pdf-ethiopic-spike.md). It covers shaping, embedding, selectable text,
+tagged/outline output, and x86_64 timing. ARM64, photos/signatures, and reviewer sign-off remain open. This evidence
+supports the engine decision; it does not replace the release checks above.
 
 ---
 
@@ -207,15 +215,15 @@ Phase 0 evidence: [PDF/Ethiopic spike](phase-0-pdf-ethiopic-spike.md). It covers
 
 ## 9. Device matrix
 
-| Device | Purpose |
-|---|---|
-| Low-end Android (2–3 GB RAM) | Performance/storage/camera |
-| Mid-range Android | Primary field reference |
-| High-end Android | Parity check |
-| Android tablet | Layout/stage rail |
-| iPhone (current Safari) | PWA install/offline/limits |
-| Desktop Chrome/Firefox/Safari | Admin/PWA |
-| Printer/PDF viewer | Report output |
+| Device                        | Purpose                    |
+| ----------------------------- | -------------------------- |
+| Low-end Android (2–3 GB RAM)  | Performance/storage/camera |
+| Mid-range Android             | Primary field reference    |
+| High-end Android              | Parity check               |
+| Android tablet                | Layout/stage rail          |
+| iPhone (current Safari)       | PWA install/offline/limits |
+| Desktop Chrome/Firefox/Safari | Admin/PWA                  |
+| Printer/PDF viewer            | Report output              |
 
 Exact models are OPEN until devices are procured (B-003).
 
@@ -252,19 +260,19 @@ install -> lint -> typecheck -> unit -> contract
 
 ## 12. Release evidence
 
-| Gate | Evidence |
-|---|---|
-| Hero flow | Real Android video/screenshots, offline, sync |
-| Money | Automated totals/immutability tests |
-| Coverage | Known-value + boundary tests; standards review |
-| Bilingual | Reviewer sign-off; device/PDF screenshots |
+| Gate             | Evidence                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| Hero flow        | Real Android video/screenshots, offline, sync                                                  |
+| Money            | Automated totals/immutability tests                                                            |
+| Coverage         | Known-value + boundary tests; standards review                                                 |
+| Bilingual        | Reviewer sign-off; device/PDF screenshots                                                      |
 | Equipment import | Release digests/counts, schema contract, quarantine/publish/rollback, legal/trademark sign-off |
-| Security | Authz matrix/cross-tenant tests; scan results |
-| Sync | Vector suite + device chaos test |
-| PWA | Real iPhone test + capability copy |
-| Android release | Signed APK install/update/checksum |
-| Backup | Restore drill record |
-| Design | Scan/PROOF + screenshots at breakpoints |
+| Security         | Authz matrix/cross-tenant tests; scan results                                                  |
+| Sync             | Vector suite + device chaos test                                                               |
+| PWA              | Real iPhone test + capability copy                                                             |
+| Android release  | Signed APK install/update/checksum                                                             |
+| Backup           | Restore drill record                                                                           |
+| Design           | Scan/PROOF + screenshots at breakpoints                                                        |
 
 ---
 

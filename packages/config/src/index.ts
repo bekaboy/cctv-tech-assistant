@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'path';
+import { config as loadDotenv } from 'dotenv';
+import { z } from 'zod';
 
 loadDotenv({ path: resolve(process.cwd(), '.env') });
 
@@ -44,10 +44,16 @@ const EnvSchema = z.object({
   EQUIPMENT_IMPORT_DRY_RUN: z.coerce.boolean().default(true),
 
   PDF_WORKER_CONCURRENCY: z.coerce.number().int().positive().default(2),
-  PDF_CHROMIUM_ARGS: z.string().default('--no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage'),
+  PDF_CHROMIUM_ARGS: z
+    .string()
+    .default('--no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage'),
   PDF_METADATA_SCRUB: z.coerce.boolean().default(true),
 
-  FEATURE_FLAGS: z.string().default('equipment-import,offline-sync,quote-pdf,coverage-design,commissioning,identification-qr'),
+  FEATURE_FLAGS: z
+    .string()
+    .default(
+      'equipment-import,offline-sync,quote-pdf,coverage-design,commissioning,identification-qr'
+    ),
 
   DEFAULT_LOCALE: z.enum(['en', 'am']).default('en'),
   SUPPORTED_LOCALES: z.string().default('en,am'),
@@ -88,7 +94,9 @@ export function getEnv(): Env {
 export const env = getEnv();
 
 export function getFeatureFlags(): string[] {
-  return env.FEATURE_FLAGS.split(',').map((f) => f.trim()).filter(Boolean);
+  return env.FEATURE_FLAGS.split(',')
+    .map(f => f.trim())
+    .filter(Boolean);
 }
 
 export function isFeatureEnabled(flag: string): boolean {
@@ -152,7 +160,7 @@ export const config = {
   features: getFeatureFlags(),
   i18n: {
     defaultLocale: env.DEFAULT_LOCALE,
-    supportedLocales: env.SUPPORTED_LOCALES.split(',').map((l) => l.trim()),
+    supportedLocales: env.SUPPORTED_LOCALES.split(',').map(l => l.trim()),
     timezone: env.TIMEZONE,
     currency: env.CURRENCY,
     units: env.UNITS,

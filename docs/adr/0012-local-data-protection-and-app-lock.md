@@ -8,13 +8,16 @@
 
 ## Context
 
-The Android app stores job data, photos, signatures, and possibly customer PII locally. A lost/stolen device could expose that data. Expo SQLite is not encrypted by default. The product does not store camera/NVR credentials in MVP, which reduces but does not remove risk.
+The Android app stores job data, photos, signatures, and possibly customer PII locally. A lost/stolen device could
+expose that data. Expo SQLite is not encrypted by default. The product does not store camera/NVR credentials in MVP,
+which reduces but does not remove risk.
 
 ## Decision (proposed)
 
 - Keep tokens/device secrets in SecureStore/Keychain, not SQLite.
 - Do not store camera/NVR credentials.
-- Evaluate **SQLCipher** or an equivalent encrypted SQLite approach on a real Android device; if viable, adopt for sensitive job data.
+- Evaluate **SQLCipher** or an equivalent encrypted SQLite approach on a real Android device; if viable, adopt for
+  sensitive job data.
 - Add an app lock (biometric/device credential) as a user-selectable protection, with a recovery path.
 - Minimize local retention: purge synced photos/originals per policy; keep unsynced evidence until acknowledged.
 - Redact sensitive metadata in logs/crash reports.
@@ -33,7 +36,8 @@ Positive: reduced device-loss exposure; clearer security posture.
 
 Negative: SQLCipher adds build/key-management complexity; app lock adds UX friction and support cases.
 
-Security: key storage, migration, and backup/exclusion must be designed; encryption does not replace OS sandbox/remote revoke.
+Security: key storage, migration, and backup/exclusion must be designed; encryption does not replace OS sandbox/remote
+revoke.
 
 ## Validation
 

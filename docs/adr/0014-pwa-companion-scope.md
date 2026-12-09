@@ -8,7 +8,8 @@
 
 ## Context
 
-iPhone support is required for the pilot, but native iOS is deferred. A PWA can cover viewing, handover, asset lookup, and maintenance updates, but not native camera/QR/background sync with parity.
+iPhone support is required for the pilot, but native iOS is deferred. A PWA can cover viewing, handover, asset lookup,
+and maintenance updates, but not native camera/QR/background sync with parity.
 
 ## Decision
 
@@ -22,7 +23,8 @@ iPhone support is required for the pilot, but native iOS is deferred. A PWA can 
 
 ## Alternatives considered
 
-- **Expo web export:** one codebase but less control over service worker/offline behavior; remains an option if the spike shows parity.
+- **Expo web export:** one codebase but less control over service worker/offline behavior; remains an option if the
+  spike shows parity.
 - **Native iOS now:** blocked; rejected for current phase.
 - **No iPhone support:** rejects a customer segment; rejected.
 

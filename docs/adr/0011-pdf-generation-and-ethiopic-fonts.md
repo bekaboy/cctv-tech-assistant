@@ -8,7 +8,9 @@
 
 ## Context
 
-Reports, quotes, commissioning records, and handover packs must render Amharic and English with correct Ethiopic shaping, embedded fonts, photos, tables, and signatures. The engine choice affects runtime, accessibility, and operations.
+Reports, quotes, commissioning records, and handover packs must render Amharic and English with correct Ethiopic
+shaping, embedded fonts, photos, tables, and signatures. The engine choice affects runtime, accessibility, and
+operations.
 
 ## Decision (proposed)
 
@@ -37,8 +39,10 @@ Security: no arbitrary customer HTML; escape content; isolate the renderer; no c
 
 ## Validation
 
-- **Done on x86_64 (2026-12-07):** 32-camera bilingual sample rendered with Chromium; correct Ethiopic shaping, embedded fonts, selectable text, repeating table headers, tagged output, outline, and no overflow at 100% or 200%.
-- **Done on x86_64:** median 248 ms for the 32-camera sample (5 runs, 240-254 ms); content deterministic across runs; PDF bytes differ only by metadata/timestamp.
+- **Done on x86_64 (2026-12-07):** 32-camera bilingual sample rendered with Chromium; correct Ethiopic shaping, embedded
+  fonts, selectable text, repeating table headers, tagged output, outline, and no overflow at 100% or 200%.
+- **Done on x86_64:** median 248 ms for the 32-camera sample (5 runs, 240-254 ms); content deterministic across runs;
+  PDF bytes differ only by metadata/timestamp.
 - **Pending:** same test on the Oracle ARM64 pilot host with peak memory measurement.
 - **Pending:** photos, real signatures, long customer names, production template, metadata-scrubbing policy.
 - **Pending:** Amharic reviewer signs off the rendered PDF.
@@ -46,4 +50,6 @@ Security: no arbitrary customer HTML; escape content; isolate the renderer; no c
 
 ## Approval
 
-No engine selected. The spike evidence supports Chromium as the leading candidate; final approval is blocked by ARM64 performance/memory, real report content, and Amharic review. See [spike evidence](../testing/phase-0-pdf-ethiopic-spike.md).
+No engine selected. The spike evidence supports Chromium as the leading candidate; final approval is blocked by ARM64
+performance/memory, real report content, and Amharic review. See
+[spike evidence](../testing/phase-0-pdf-ethiopic-spike.md).

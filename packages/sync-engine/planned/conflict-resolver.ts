@@ -19,9 +19,15 @@ export interface ConflictResolutionResult {
 }
 
 export class ConflictResolver {
-  private resolvers: Map<EntityType, (local: unknown, server: unknown) => ConflictResolutionResult> = new Map();
+  private resolvers: Map<
+    EntityType,
+    (local: unknown, server: unknown) => ConflictResolutionResult
+  > = new Map();
 
-  registerResolver(entityType: EntityType, resolver: (local: unknown, server: unknown) => ConflictResolutionResult): void {
+  registerResolver(
+    entityType: EntityType,
+    resolver: (local: unknown, server: unknown) => ConflictResolutionResult
+  ): void {
     this.resolvers.set(entityType, resolver);
   }
 
@@ -37,8 +43,8 @@ export class ConflictResolver {
     const local = conflict.localPayload as Record<string, unknown>;
     const server = conflict.serverPayload as Record<string, unknown>;
 
-    const localUpdated = local.updatedAt as number | undefined ?? 0;
-    const serverUpdated = server.updatedAt as number | undefined ?? 0;
+    const localUpdated = (local.updatedAt as number | undefined) ?? 0;
+    const serverUpdated = (server.updatedAt as number | undefined) ?? 0;
 
     if (localUpdated > serverUpdated) {
       return { resolved: true, payload: local, resolution: 'client_wins' };

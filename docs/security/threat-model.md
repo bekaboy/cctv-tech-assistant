@@ -35,36 +35,36 @@ Assumptions:
 
 ## 2. Assets
 
-| Asset | Why it matters | Sensitivity |
-|---|---|---|
-| Customer/site PII | Contact, address, access notes | High |
-| Job evidence | Photos, signatures, voice, test results | High |
-| Quotes/money | Commercial terms, ETB totals | High |
-| Designs/coverage | Safety/quality decisions | Medium-high |
-| Asset register/QR | Site security inventory | High |
-| Account/session/device keys | Access to tenant data | Critical |
-| Audit logs | Accountability/dispute | High |
-| Equipment catalogue | Product data/provenance | Medium |
-| Backups | Full data copy | Critical |
-| Secrets (DB/storage/signing) | Full compromise | Critical |
-| Admin/support access | Cross-tenant capability | Critical |
+| Asset                        | Why it matters                          | Sensitivity |
+| ---------------------------- | --------------------------------------- | ----------- |
+| Customer/site PII            | Contact, address, access notes          | High        |
+| Job evidence                 | Photos, signatures, voice, test results | High        |
+| Quotes/money                 | Commercial terms, ETB totals            | High        |
+| Designs/coverage             | Safety/quality decisions                | Medium-high |
+| Asset register/QR            | Site security inventory                 | High        |
+| Account/session/device keys  | Access to tenant data                   | Critical    |
+| Audit logs                   | Accountability/dispute                  | High        |
+| Equipment catalogue          | Product data/provenance                 | Medium      |
+| Backups                      | Full data copy                          | Critical    |
+| Secrets (DB/storage/signing) | Full compromise                         | Critical    |
+| Admin/support access         | Cross-tenant capability                 | Critical    |
 
 ---
 
 ## 3. Actors
 
-| Actor | Goal | Trust |
-|---|---|---|
-| Technician | Do field work quickly/offline | Authenticated, organization-scoped |
-| Supervisor/owner | Review/approve | Elevated within organization |
-| Viewer | Read-only access | Limited |
-| Platform admin | Operate/support | Highly privileged, MFA, audited |
-| Customer | Receive report/accept handover | May have limited portal later |
-| Attacker (external) | Data/access/fraud | Untrusted |
-| Malicious insider | Data exfiltration/abuse | Authenticated, high risk |
-| Compromised device | Access tenant data | Partially trusted |
-| Supply-chain attacker | Code/data poisoning | Untrusted input |
-| Network attacker | Intercept/tamper | Untrusted |
+| Actor                 | Goal                           | Trust                              |
+| --------------------- | ------------------------------ | ---------------------------------- |
+| Technician            | Do field work quickly/offline  | Authenticated, organization-scoped |
+| Supervisor/owner      | Review/approve                 | Elevated within organization       |
+| Viewer                | Read-only access               | Limited                            |
+| Platform admin        | Operate/support                | Highly privileged, MFA, audited    |
+| Customer              | Receive report/accept handover | May have limited portal later      |
+| Attacker (external)   | Data/access/fraud              | Untrusted                          |
+| Malicious insider     | Data exfiltration/abuse        | Authenticated, high risk           |
+| Compromised device    | Access tenant data             | Partially trusted                  |
+| Supply-chain attacker | Code/data poisoning            | Untrusted input                    |
+| Network attacker      | Intercept/tamper               | Untrusted                          |
 
 ---
 
@@ -93,18 +93,18 @@ Boundaries:
 
 ## 5. STRIDE summary
 
-| Threat | Example | Impact | Controls |
-|---|---|---|---|
-| **Spoofing** | Stolen refresh token; fake device; phishing admin | Account/tenant takeover | Argon2id, rotating refresh, reuse detection, device challenge, MFA, origin checks |
-| **Tampering** | Modify quote total, test result, coverage snapshot, sync payload | Fraud/wrong handover | Server recompute, immutable issued versions, append-only evidence, version checks, signatures/hashes |
-| **Repudiation** | Technician denies approval/sign-off | Disputes | Audit events, actor/time, signatures/acceptance records |
-| **Information disclosure** | IDOR/BOLA, public bucket, backup theft, logs/PII | Data breach | Tenant-scoped repos, 404 foreign IDs, private storage, signed URLs, encryption, redaction |
-| **Denial of service** | Auth brute force, sync flood, PDF/import abuse | Outage/cost | Rate limits, queues, payload caps, timeouts, monitoring |
-| **Elevation of privilege** | Technician approves own quote; admin support browse | Fraud/privacy breach | Role/policy checks, separation of duties, support grants, MFA/step-up |
-| **SSRF** | Import URL fetches internal metadata | Cloud compromise | Allowlist sources, block private/link-local, no arbitrary fetch |
-| **Supply chain** | Malicious dependency/data | Code execution/data poisoning | Pin, scan, SBOM, staging/QA, no upstream script execution |
-| **Client-side** | Rooted device, tampered app, XSS in admin | Data exposure | OS sandbox, no credentials, CSP/output encoding, app lock evaluation |
-| **Insider** | Support browses jobs, exports data | Privacy breach | Least privilege, scoped grants, audit, customer-visible access |
+| Threat                     | Example                                                          | Impact                        | Controls                                                                                             |
+| -------------------------- | ---------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Spoofing**               | Stolen refresh token; fake device; phishing admin                | Account/tenant takeover       | Argon2id, rotating refresh, reuse detection, device challenge, MFA, origin checks                    |
+| **Tampering**              | Modify quote total, test result, coverage snapshot, sync payload | Fraud/wrong handover          | Server recompute, immutable issued versions, append-only evidence, version checks, signatures/hashes |
+| **Repudiation**            | Technician denies approval/sign-off                              | Disputes                      | Audit events, actor/time, signatures/acceptance records                                              |
+| **Information disclosure** | IDOR/BOLA, public bucket, backup theft, logs/PII                 | Data breach                   | Tenant-scoped repos, 404 foreign IDs, private storage, signed URLs, encryption, redaction            |
+| **Denial of service**      | Auth brute force, sync flood, PDF/import abuse                   | Outage/cost                   | Rate limits, queues, payload caps, timeouts, monitoring                                              |
+| **Elevation of privilege** | Technician approves own quote; admin support browse              | Fraud/privacy breach          | Role/policy checks, separation of duties, support grants, MFA/step-up                                |
+| **SSRF**                   | Import URL fetches internal metadata                             | Cloud compromise              | Allowlist sources, block private/link-local, no arbitrary fetch                                      |
+| **Supply chain**           | Malicious dependency/data                                        | Code execution/data poisoning | Pin, scan, SBOM, staging/QA, no upstream script execution                                            |
+| **Client-side**            | Rooted device, tampered app, XSS in admin                        | Data exposure                 | OS sandbox, no credentials, CSP/output encoding, app lock evaluation                                 |
+| **Insider**                | Support browses jobs, exports data                               | Privacy breach                | Least privilege, scoped grants, audit, customer-visible access                                       |
 
 ---
 
@@ -279,40 +279,40 @@ Boundaries:
 
 ## 7. Control-to-test map
 
-| Control | Test |
-|---|---|
-| Tenant isolation | Cross-tenant requests for every resource → 404 |
-| Role policy | Matrix tests for each protected action |
-| Refresh rotation | Reuse detection/revocation |
-| Device binding | Challenge/response; revoked device denied |
-| Quote totals | Server recompute/rounding/immutability |
-| Stage gates | Legal/illegal transitions; exceptions |
-| Evidence append-only | Delete/update attempts rejected |
-| File upload | Oversize/wrong type/malicious name/unauthorized download |
-| Sync replay | Duplicate op returns original; no duplicate effect |
-| Sync conflict | 409 both versions; manual resolution |
-| Rate limits | 429/Retry-After under load |
-| SSRF | Private/link-local URLs rejected |
-| PDF injection | HTML/JS/field injection escaped; cost absent |
-| Admin CSRF/XSS | Origin/CSRF/CSP tests |
-| Backup | Restore drill; encryption/access review |
-| Support access | Grant/expiry/audit/customer visibility |
-| Equipment import | Malformed/poisoned record quarantined |
-| Design scan | UI scan/PROOF on changed screens |
+| Control              | Test                                                     |
+| -------------------- | -------------------------------------------------------- |
+| Tenant isolation     | Cross-tenant requests for every resource → 404           |
+| Role policy          | Matrix tests for each protected action                   |
+| Refresh rotation     | Reuse detection/revocation                               |
+| Device binding       | Challenge/response; revoked device denied                |
+| Quote totals         | Server recompute/rounding/immutability                   |
+| Stage gates          | Legal/illegal transitions; exceptions                    |
+| Evidence append-only | Delete/update attempts rejected                          |
+| File upload          | Oversize/wrong type/malicious name/unauthorized download |
+| Sync replay          | Duplicate op returns original; no duplicate effect       |
+| Sync conflict        | 409 both versions; manual resolution                     |
+| Rate limits          | 429/Retry-After under load                               |
+| SSRF                 | Private/link-local URLs rejected                         |
+| PDF injection        | HTML/JS/field injection escaped; cost absent             |
+| Admin CSRF/XSS       | Origin/CSRF/CSP tests                                    |
+| Backup               | Restore drill; encryption/access review                  |
+| Support access       | Grant/expiry/audit/customer visibility                   |
+| Equipment import     | Malformed/poisoned record quarantined                    |
+| Design scan          | UI scan/PROOF on changed screens                         |
 
 ---
 
 ## 8. Accepted risks (current phase)
 
-| Risk | Acceptance | Mitigation |
-|---|---|---|
-| No native iOS | Owner decision | PWA companion; explicit limits |
-| No payments | Owner decision | Entitlement seam only |
-| Single pilot VM | Pilot only | Backups, monitoring, production gate |
-| SQLite not encrypted by default | Pending spike | No credentials; app lock/SQLCipher evaluation |
-| No camera credential vault | Proposed scope | Manual handover outside app |
-| No malware scanner selected | Pending | Type/size/private storage; quarantine |
-| No pen test yet | Pre-production gate | Schedule before paid launch |
+| Risk                            | Acceptance          | Mitigation                                    |
+| ------------------------------- | ------------------- | --------------------------------------------- |
+| No native iOS                   | Owner decision      | PWA companion; explicit limits                |
+| No payments                     | Owner decision      | Entitlement seam only                         |
+| Single pilot VM                 | Pilot only          | Backups, monitoring, production gate          |
+| SQLite not encrypted by default | Pending spike       | No credentials; app lock/SQLCipher evaluation |
+| No camera credential vault      | Proposed scope      | Manual handover outside app                   |
+| No malware scanner selected     | Pending             | Type/size/private storage; quarantine         |
+| No pen test yet                 | Pre-production gate | Schedule before paid launch                   |
 
 Accepted risks must be reviewed at each phase gate; they are not permanent waivers.
 

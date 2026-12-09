@@ -8,7 +8,9 @@
 
 ## Context
 
-The product has a mobile app, an admin web app, a PWA companion, an API, a worker, shared domain calculators, shared API contracts, design tokens, and localization resources. These must share types and rules without becoming a tangle of copy-paste.
+The product has a mobile app, an admin web app, a PWA companion, an API, a worker, shared domain calculators, shared API
+contracts, design tokens, and localization resources. These must share types and rules without becoming a tangle of
+copy-paste.
 
 The team is small. A microservice split would add deployment and observability cost before there is scale to justify it.
 
@@ -42,7 +44,8 @@ Rules:
 
 ## Alternatives considered
 
-- **Polyrepo:** simpler ownership boundaries but type/contract drift and slow cross-cutting changes for a small team; rejected for MVP.
+- **Polyrepo:** simpler ownership boundaries but type/contract drift and slow cross-cutting changes for a small team;
+  rejected for MVP.
 - **Single app folder:** fastest start but mixes mobile, web, and server concerns; rejected.
 - **Microservices:** independent scaling but premature operational complexity; rejected.
 
@@ -50,7 +53,8 @@ Rules:
 
 Positive: one install, shared types, atomic changes, consistent tooling, easier CI.
 
-Negative: CI must be scoped/filtered to avoid rebuilding everything; package boundaries need discipline; Turborepo cache configuration must be correct.
+Negative: CI must be scoped/filtered to avoid rebuilding everything; package boundaries need discipline; Turborepo cache
+configuration must be correct.
 
 Security: one repository does not mean one runtime; secrets and deployment credentials stay per app/environment.
 

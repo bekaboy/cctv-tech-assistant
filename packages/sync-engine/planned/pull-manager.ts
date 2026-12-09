@@ -19,7 +19,10 @@ export class PullManager {
   private lastPull: Map<EntityType, number> = new Map();
   private readonly MIN_PULL_INTERVAL = 5 * 60 * 1000;
 
-  async pullEntity<T>(entityType: EntityType, params?: Record<string, unknown>): Promise<PullResponse<T>> {
+  async pullEntity<T>(
+    entityType: EntityType,
+    params?: Record<string, unknown>
+  ): Promise<PullResponse<T>> {
     const cursor = this.cursors.get(entityType);
     const now = Date.now();
     const lastPull = this.lastPull.get(entityType) ?? 0;

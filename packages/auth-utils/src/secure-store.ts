@@ -1,5 +1,4 @@
-import { config } from '@cctv/config';
-import * as SecureStore from 'expo-secure-store';
+import * as SecureStoreNative from 'expo-secure-store';
 
 export interface TokenPair {
   accessToken: string;
@@ -11,15 +10,15 @@ export class SecureStore {
   private static prefix = 'cctv_';
 
   static async set(key: string, value: string): Promise<void> {
-    await SecureStore.setItemAsync(this.prefix + key, value);
+    await SecureStoreNative.setItemAsync(this.prefix + key, value);
   }
 
   static async get(key: string): Promise<string | null> {
-    return SecureStore.getItemAsync(this.prefix + key);
+    return SecureStoreNative.getItemAsync(this.prefix + key);
   }
 
   static async delete(key: string): Promise<void> {
-    await SecureStore.deleteItemAsync(this.prefix + key);
+    await SecureStoreNative.deleteItemAsync(this.prefix + key);
   }
 
   static async setTokenPair(pair: TokenPair): Promise<void> {

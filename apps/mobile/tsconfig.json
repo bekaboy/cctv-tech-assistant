@@ -4,9 +4,12 @@
     "jsx": "react-jsx",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@cctv/ui-tokens": ["../../packages/ui-tokens/src/index.ts"],
+      "@cctv/ui-tokens/tokens.json": ["../../packages/ui-tokens/tokens.json"],
+      "@cctv/shared-types": ["../../packages/shared-types/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "app.json", "app.config.ts"],
+  "include": ["src/**/*", "App.tsx", "app.json", "app.config.ts"],
   "exclude": ["node_modules", "dist", ".expo"]
 }

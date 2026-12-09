@@ -1,6 +1,7 @@
 # Hosting: Oracle Cloud Always Free as Pilot Only
 
-**Question:** Is Oracle Cloud Always Free adequate for the pilot, and what prevents it from being treated as production hosting?
+**Question:** Is Oracle Cloud Always Free adequate for the pilot, and what prevents it from being treated as production
+hosting?
 
 **Date accessed:** 2026-12-07  
 **Status:** Reported; re-verify quotas/terms before provisioning.  
@@ -10,17 +11,17 @@
 
 ## 1. Verified/reported constraints
 
-| Constraint | Reported detail | Consequence |
-|---|---|---|
-| Region | No Ethiopia region; Johannesburg was the nearest researched region | Cross-border data transfer and latency must be assessed |
-| SLA | Always Free resources have no SLA | Pilot only; no availability promise |
-| Compute | Always Free ARM allocation is limited (prior research indicated 2 OCPU / 12 GB; verify tenancy) | Single VM; API, worker, DB, and storage compete for memory |
-| Block storage | Prior research indicated ~200 GB | Photos/PDF growth will exhaust it |
-| Object storage | Prior research indicated ~20 GB | Evidence storage is the first limit; compression/lifecycle needed |
-| Home region | Resources are home-region-bound | Moving regions is not trivial |
-| Idle reclamation | Free resources may be reclaimed if idle | Backups and monitoring are mandatory; no production dependency |
-| Network/egress | Free-tier limits apply | Large PDFs/photos and backups can hit limits |
-| ARM64 | Images and Prisma engines must support ARM64 | Verify before deployment |
+| Constraint       | Reported detail                                                                                 | Consequence                                                       |
+| ---------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Region           | No Ethiopia region; Johannesburg was the nearest researched region                              | Cross-border data transfer and latency must be assessed           |
+| SLA              | Always Free resources have no SLA                                                               | Pilot only; no availability promise                               |
+| Compute          | Always Free ARM allocation is limited (prior research indicated 2 OCPU / 12 GB; verify tenancy) | Single VM; API, worker, DB, and storage compete for memory        |
+| Block storage    | Prior research indicated ~200 GB                                                                | Photos/PDF growth will exhaust it                                 |
+| Object storage   | Prior research indicated ~20 GB                                                                 | Evidence storage is the first limit; compression/lifecycle needed |
+| Home region      | Resources are home-region-bound                                                                 | Moving regions is not trivial                                     |
+| Idle reclamation | Free resources may be reclaimed if idle                                                         | Backups and monitoring are mandatory; no production dependency    |
+| Network/egress   | Free-tier limits apply                                                                          | Large PDFs/photos and backups can hit limits                      |
+| ARM64            | Images and Prisma engines must support ARM64                                                    | Verify before deployment                                          |
 
 These are planning constraints, not contractual facts. Oracle can change free-tier terms.
 
@@ -74,4 +75,5 @@ Do not call the pilot "production-ready." Before paying customers or regulated d
 - Whether OCI Object Storage or a separate provider is used for pilot evidence.
 - Backup encryption/key custody and restore ownership.
 
-**Research status:** Free-tier details are time-sensitive and must be re-verified in the actual tenancy before provisioning. This note is not a compliance or availability conclusion.
+**Research status:** Free-tier details are time-sensitive and must be re-verified in the actual tenancy before
+provisioning. This note is not a compliance or availability conclusion.

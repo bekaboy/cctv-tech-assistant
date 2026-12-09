@@ -1,6 +1,8 @@
-export { IdentificationEngine } from './identification-engine';
-export { QrScanner } from './qr-scanner';
-export { BarcodeScanner } from './barcode-scanner';
-export { OcrPipeline } from './ocr-pipeline';
-export { Resolver } from './resolver';
-export { ConfidenceScorer } from './confidence-scorer';
+/**
+ * QR/barcode scanning, OCR, and device resolution.
+ *
+ * Status: planned. This package is a typed placeholder; no implementation is
+ * shipped in Piece 0. Do not import it from a screen until the domain piece
+ * that owns it is implemented and tested.
+ */
+export {};

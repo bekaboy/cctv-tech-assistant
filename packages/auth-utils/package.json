@@ -24,6 +24,7 @@
   "dependencies": {
     "@cctv/shared-types": "workspace:*",
     "@cctv/config": "workspace:*",
+    "expo-secure-store": "~12.8.1",
     "jose": "^5.2.0"
   },
   "devDependencies": {

@@ -8,7 +8,9 @@
 
 ## Context
 
-Technicians often hold camera/NVR admin credentials. Storing them would create a high-value secret store requiring vaulting, rotation, access audit, break-glass, and incident response. The MVP does not need to configure devices; it needs to document, design, quote, commission, and hand over. Credential handover can happen outside the app.
+Technicians often hold camera/NVR admin credentials. Storing them would create a high-value secret store requiring
+vaulting, rotation, access audit, break-glass, and incident response. The MVP does not need to configure devices; it
+needs to document, design, quote, commission, and hand over. Credential handover can happen outside the app.
 
 ## Decision
 
@@ -30,7 +32,8 @@ Positive: smaller attack surface; simpler compliance; no credential breach blast
 
 Negative: some configuration workflows remain manual/outside the app; future diagnostics need a credential plan.
 
-Security: this is a deliberate limitation, not a claim that the product is credential-free everywhere; support staff must not request credentials in tickets.
+Security: this is a deliberate limitation, not a claim that the product is credential-free everywhere; support staff
+must not request credentials in tickets.
 
 ## Validation
 

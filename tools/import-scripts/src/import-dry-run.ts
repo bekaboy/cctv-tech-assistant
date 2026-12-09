@@ -1,13 +1,35 @@
-import { config } from '@cctv/config';
-import { PrismaClient } from '@cctv/db-schema/client';
-import { EquipmentImportRun, EquipmentRawRecord, EquipmentCatalogueVersion } from '@cctv/shared-types';
-import axios from 'axios';
 import * as crypto from 'crypto';
+import { createWriteStream } from 'fs';
 import * as fs from 'fs/promises';
 import * as path from 'path';
-import { parse } from 'csv-parse/sync';
+import axios from 'axios';
+import { config } from '@cctv/config';
+import { PrismaClient } from '@cctv/db-schema/client';
 
 const prisma = new PrismaClient();
+
+interface SourceRef {
+  url?: string;
+}
+
+interface CameraRecord {
+  id: string;
+  brand: string;
+  model: string;
+  sources?: SourceRef[];
+}
+
+interface NvrRecord {
+  id: string;
+  brand: string;
+  model: string;
+  sources?: SourceRef[];
+}
+
+interface ReleaseAsset {
+  name: string;
+  browser_download_url: string;
+}
 
 interface ReleaseMetadata {
   schema_version: number;
@@ -48,9 +70,9 @@ const REPO_BASE_URL = 'https://raw.githubusercontent.com/ch-bas/cctv-camera-data
 async function downloadFile(url: string, destPath: string, expectedSha256?: string): Promise<void> {
   console.log(`Downloading ${url}...`);
   const response = await axios.get(url, { responseType: 'stream' });
-  const writer = require('fs').createWriteStream(destPath);
+  const writer = createWriteStream(destPath);
   response.data.pipe(writer);
-  await new Promise((resolve, reject) => {
+  await new Promise<void>((resolve, reject) => {
     writer.on('finish', resolve);
     writer.on('error', reject);
   });
@@ -61,7 +83,9 @@ async function downloadFile(url: string, destPath: string, expectedSha256?: stri
     hash.update(data);
     const actual = hash.digest('hex');
     if (actual !== expectedSha256) {
-      throw new Error(`SHA-256 mismatch for ${destPath}: expected ${expectedSha256}, got ${actual}`);
+      throw new Error(
+        `SHA-256 mismatch for ${destPath}: expected ${expectedSha256}, got ${actual}`
+      );
     }
     console.log(`✓ Verified SHA-256 for ${destPath}`);
   }
@@ -72,8 +96,8 @@ async function fetchReleaseMetadata(tag: string): Promise<ReleaseMetadata> {
   const response = await axios.get(url, {
     headers: { Accept: 'application/vnd.github+json' },
   });
-  const release = response.data;
-  const asset = release.assets.find((a: any) => a.name === 'release-metadata.json');
+  const release = response.data as { assets?: ReleaseAsset[] };
+  const asset = release.assets?.find(candidate => candidate.name === 'release-metadata.json');
   if (!asset) throw new Error('release-metadata.json not found in release');
   const metaResponse = await axios.get(asset.browser_download_url);
   return metaResponse.data;
@@ -91,7 +115,9 @@ async function runDryRun(): Promise<void> {
 
   // Fetch release metadata
   const metadata = await fetchReleaseMetadata(env.sourceTag);
-  console.log(`Release metadata: ${metadata.version} (${metadata.camera_count} cameras, ${metadata.recorder_count} recorders)`);
+  console.log(
+    `Release metadata: ${metadata.version} (${metadata.camera_count} cameras, ${metadata.recorder_count} recorders)`
+  );
 
   // Create temp directory
   const tempDir = path.join(process.cwd(), '.tmp', 'import', env.sourceTag);
@@ -118,27 +144,31 @@ async function runDryRun(): Promise<void> {
   // Parse and validate cameras.json
   const camerasPath = path.join(tempDir, 'cameras.json');
   const camerasData = await fs.readFile(camerasPath, 'utf-8');
-  const cameras = JSON.parse(camerasData);
+  const cameras = JSON.parse(camerasData) as CameraRecord[];
   console.log(`\nParsed ${cameras.length} camera records`);
 
   // Parse and validate nvrs.json
   const nvrsPath = path.join(tempDir, 'nvrs.json');
   const nvrsData = await fs.readFile(nvrsPath, 'utf-8');
-  const nvrs = JSON.parse(nvrsData);
+  const nvrs = JSON.parse(nvrsData) as NvrRecord[];
   console.log(`Parsed ${nvrs.length} recorder records`);
 
   // Validate counts match metadata
   if (cameras.length !== metadata.camera_count) {
-    throw new Error(`Camera count mismatch: JSON has ${cameras.length}, metadata says ${metadata.camera_count}`);
+    throw new Error(
+      `Camera count mismatch: JSON has ${cameras.length}, metadata says ${metadata.camera_count}`
+    );
   }
   if (nvrs.length !== metadata.recorder_count) {
-    throw new Error(`Recorder count mismatch: JSON has ${nvrs.length}, metadata says ${metadata.recorder_count}`);
+    throw new Error(
+      `Recorder count mismatch: JSON has ${nvrs.length}, metadata says ${metadata.recorder_count}`
+    );
   }
   console.log('✓ Record counts match release metadata');
 
   // Validate ID uniqueness
-  const cameraIds = new Set(cameras.map((c: any) => c.id));
-  const nvrIds = new Set(nvrs.map((n: any) => n.id));
+  const cameraIds = new Set(cameras.map(camera => camera.id));
+  const nvrIds = new Set(nvrs.map(nvr => nvr.id));
   if (cameraIds.size !== cameras.length) {
     throw new Error('Duplicate camera IDs found');
   }
@@ -155,7 +185,9 @@ async function runDryRun(): Promise<void> {
   }
 
   // Validate against schemas
-  const cameraSchema = JSON.parse(await fs.readFile(path.join(schemaDir, 'camera.schema.json'), 'utf-8'));
+  const cameraSchema = JSON.parse(
+    await fs.readFile(path.join(schemaDir, 'camera.schema.json'), 'utf-8')
+  );
   const nvrSchema = JSON.parse(await fs.readFile(path.join(schemaDir, 'nvr.schema.json'), 'utf-8'));
 
   const { validateSchema } = await import('./schema-validator');
@@ -163,8 +195,12 @@ async function runDryRun(): Promise<void> {
   const nvrValidation = validateSchema(nvrs, nvrSchema);
 
   console.log(`\nSchema validation:`);
-  console.log(`  Cameras: ${cameraValidation.valid ? 'PASS' : 'FAIL'} (${cameraValidation.errors.length} errors)`);
-  console.log(`  NVRs: ${nvrValidation.valid ? 'PASS' : 'FAIL'} (${nvrValidation.errors.length} errors)`);
+  console.log(
+    `  Cameras: ${cameraValidation.valid ? 'PASS' : 'FAIL'} (${cameraValidation.errors.length} errors)`
+  );
+  console.log(
+    `  NVRs: ${nvrValidation.valid ? 'PASS' : 'FAIL'} (${nvrValidation.errors.length} errors)`
+  );
 
   if (!cameraValidation.valid) {
     console.log('\nCamera schema errors (first 10):');
@@ -174,8 +210,10 @@ async function runDryRun(): Promise<void> {
   }
 
   // Check provenance
-  const camerasWithoutSources = cameras.filter((c: any) => !c.sources || c.sources.length === 0);
-  const nvrsWithoutSources = nvrs.filter((n: any) => !n.sources || n.sources.length === 0);
+  const camerasWithoutSources = cameras.filter(
+    camera => !camera.sources || camera.sources.length === 0
+  );
+  const nvrsWithoutSources = nvrs.filter(nvr => !nvr.sources || nvr.sources.length === 0);
   console.log(`\nProvenance:`);
   console.log(`  Cameras without sources: ${camerasWithoutSources.length}`);
   console.log(`  NVRs without sources: ${nvrsWithoutSources.length}`);
@@ -196,8 +234,8 @@ async function runDryRun(): Promise<void> {
   const recordCounts = {
     cameras: cameras.length,
     nvrs: nvrs.length,
-    brands: new Set(cameras.map((c: any) => c.brand.toLowerCase())).size,
-    nvrBrands: new Set(nvrs.map((n: any) => n.brand.toLowerCase())).size,
+    brands: new Set(cameras.map(camera => camera.brand.toLowerCase())).size,
+    nvrBrands: new Set(nvrs.map(nvr => nvr.brand.toLowerCase())).size,
   };
 
   const validationSummary = {
@@ -220,7 +258,11 @@ async function runDryRun(): Promise<void> {
     downloadedAt: new Date().toISOString(),
     recordCounts,
     validationSummary,
-    quarantineCount: camerasWithoutSources.length + nvrsWithoutSources.length + duplicates.length + collisions.length,
+    quarantineCount:
+      camerasWithoutSources.length +
+      nvrsWithoutSources.length +
+      duplicates.length +
+      collisions.length,
     actor: 'import-script',
     status: env.dryRun ? 'dry_run_completed' : 'validated',
   };
@@ -240,7 +282,7 @@ async function runDryRun(): Promise<void> {
   await prisma.$disconnect();
 }
 
-runDryRun().catch(async (error) => {
+runDryRun().catch(async error => {
   console.error('❌ Import failed:', error);
   await prisma.$disconnect();
   process.exit(1);
