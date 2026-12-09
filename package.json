@@ -24,6 +24,7 @@
     "check:contrast": "node packages/ui-tokens/scripts/check-contrast.mjs",
     "check:design": "node scripts/design-scan.mjs",
     "check:design:all": "SCAN_ALL=1 node scripts/design-scan.mjs",
+    "licence:check": "pnpm licenses list --prod --json | node scripts/check-licences.mjs",
     "db:migrate:deploy": "pnpm --filter @cctv/db-schema db:migrate:deploy",
     "docs:links": "node scripts/check-links.cjs"
   },

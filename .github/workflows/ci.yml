@@ -63,6 +63,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
       - name: Run lint
         run: pnpm lint
 
@@ -336,24 +339,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Check licences
-        run: npx license-checker --production --summary --excludePrivatePackages
-
-      - name: Verify approved licences
-        run: |
-          npx license-checker --production --json | node -e "
-          const fs = require('fs');
-          const data = JSON.parse(fs.readFileSync(0, 'utf-8'));
-          const approved = ['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'ISC', 'CC0-1.0', 'OFL-1.1', 'Unlicense', 'Zlib', 'Python-2.0'];
-          const violations = Object.entries(data).filter(([, value]) => {
-            const license = String(value.licenses || '');
-            return !approved.some((name) => license.includes(name));
-          });
-          if (violations.length > 0) {
-            console.error('Unapproved licences found:', violations.map(([key, value]) => key + ': ' + value.licenses).join(', '));
-            process.exit(1);
-          }
-          console.log('All licences approved');
-          "
+        run: pnpm licence:check
 
   docs-links:
     name: Documentation Links
