@@ -27,6 +27,7 @@ real-device validation, or signed Android APK exists.
 | Phase 0 spikes                    | PDF/Ethiopic and equipment-data spikes executed on x86_64; on-device spikes not started          | [PDF evidence](testing/phase-0-pdf-ethiopic-spike.md); [equipment evidence](testing/phase-0-equipment-data-spike.md); real hardware still unavailable |
 | Build/release evidence            | Expo web export succeeds; Android EAS build failed at dependency install; no APK or deployed PWA | Local `pnpm build` 14/14 tasks; `apps/mobile/dist-web`; six screenshots; no signed artifact                                                           |
 | Dependency audit                  | 84 advisories (4 critical) in the Expo SDK 50 tree; CI audit is advisory                         | `pnpm audit`, 2026-12-09; Expo upgrade deferred                                                                                                       |
+| Agent tooling                     | Local read-only Expo MCP server scaffolded and smoke-tested; live preview tools deferred         | `tools/mcp-expo-server/`; `pnpm --filter @cctv/mcp-expo-server verify`                                                                                |
 | Pilot readiness                   | Not started                                                                                      | Blocked by legal, devices, accounts, reviewers, hosting confirmation                                                                                  |
 
 ---
@@ -245,20 +246,19 @@ No signed Android APK, deployed PWA, real-device validation, security review, or
 **Recommended next task:** publish the current scaffold with verified evidence, then obtain a signed Android APK and
 start the hero-flow foundation.
 
-1. Commit and push to `bekaboy/cctv-tech-assistant`; verify the remote actually receives the commit with `git ls-remote`
-   or the GitHub API before claiming the push succeeded.
-2. Retry the EAS Android build under Node 20; record the exact stage and log if it fails. Do not claim an APK until a
+1. Retry the EAS Android build under Node 20; record the exact stage and log if it fails. Do not claim an APK until a
    signed artifact and checksum exist.
-3. Scaffold `tools/mcp-expo-server` for component tree, navigation, screenshots, and logs; document its scope.
-4. Rotate the exposed Turbo/Expo tokens and confirm the new values are stored only in the approved secret locations.
-5. Execute the [v2.38.0 import contract](04-engineering/equipment-import-contract-v2.38.0.md) fixtures in an importer
+2. Rotate the exposed Turbo/Expo tokens and confirm the new values are stored only in the approved secret locations.
+3. Extend `tools/mcp-expo-server` with live component-tree, navigation, screenshot, and log tools only after a running
+   app, browser/device bridge, and safety review exist. The current server is static and read-only.
+4. Execute the [v2.38.0 import contract](04-engineering/equipment-import-contract-v2.38.0.md) fixtures in an importer
    test suite and run the dry-run importer with quarantine, credential-scan, publish, and rollback evidence after
    OD-011/B-009 close. Do not publish a catalogue before then.
-6. Run the SQLite/outbox, device-key, PWA, and Amharic rendering spikes; on-device portions still need real Android and
+5. Run the SQLite/outbox, device-key, PWA, and Amharic rendering spikes; on-device portions still need real Android and
    iPhone hardware.
-7. Start the hero flow: auth/organization, job file, survey, coverage, sizing, quote, and lightweight
+6. Start the hero flow: auth/organization, job file, survey, coverage, sizing, quote, and lightweight
    commissioning/handover. Keep Piece 0 as a visual reference, not as proof that the flow works.
-8. Complete the PDF/Ethiopic follow-up: ARM64 timing/memory, photos/signatures, upstream OFL font, metadata policy, and
+7. Complete the PDF/Ethiopic follow-up: ARM64 timing/memory, photos/signatures, upstream OFL font, metadata policy, and
    Amharic review.
 
 **Do not treat Piece 0 as production UI:** loading, error, offline, permission, pending, and success states are not
@@ -303,6 +303,7 @@ implemented. **Do not collect real data until** the privacy package is reviewed.
 | 2026-12-09 | Attempted first EAS Android build                                                                        | `eas build --platform android`                                                                                     | Failed at "Install dependencies"; no APK                                                                           |
 | 2026-12-09 | Marked Expo SDK 50 audit advisory in CI                                                                  | `.github/workflows/ci.yml`                                                                                         | 84 advisories (4 critical); secret scan remains blocking                                                           |
 | 2026-12-09 | Recorded Direction approval and updated evidence docs                                                    | `DESIGN.md`, `docs/assumptions-and-open-decisions.md`, `docs/progress.md`                                          | Conversation approval recorded; signature still pending                                                            |
+| 2026-12-09 | Scaffolded and smoke-tested read-only Expo MCP server                                                    | `tools/mcp-expo-server/`; `pnpm --filter @cctv/mcp-expo-server verify`                                             | 5 static tools pass; traversal rejected; live preview tools deferred                                               |
 
 ---
 

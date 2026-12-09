@@ -68,5 +68,11 @@ module.exports = {
       "files": ["**/*.config.ts", "**/*.config.js", "turbo.json", "pnpm-workspace.yaml"],
       "rules": { "@typescript-eslint/no-var-requires": "off" },
     },
+    {
+      // The SDK exposes wildcard subpaths with .js extensions for NodeNext; the import resolver
+      // does not read package export maps, so TypeScript is the source of truth for this package.
+      "files": ["tools/mcp-expo-server/**/*.ts"],
+      "rules": { "import/no-unresolved": "off" },
+    },
   ],
 };

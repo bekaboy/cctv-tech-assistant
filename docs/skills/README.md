@@ -1,6 +1,8 @@
 # Skills, MCP, and Agent Resources
 
-**Status:** Policy and resource plan. No skill or MCP server is installed by this documentation change.  
+**Status:** Policy and resource plan. No external skill or MCP server is installed by this documentation change. The
+repository ships one local, read-only MCP server for static Expo inspection (`tools/mcp-expo-server`); it is not a live
+preview or device-control server.  
 **Date:** 2026-12-07
 
 This directory defines how AI coding agents and human contributors may use external skills, MCP servers, browser
@@ -54,14 +56,15 @@ with a skill's stylistic instruction without owner approval.
 
 ## 3. Recommended MCP servers
 
-| MCP                      | Priority                        | Allowed use                                                             | Guardrails                                                                           |
-| ------------------------ | ------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Expo MCP                 | Essential for Expo projects     | Current Expo/EAS documentation and workflows                            | Official publisher; check whether the Expo plugin already registers it; no duplicate |
-| Context7                 | Essential                       | Version-specific library documentation                                  | Confirm library identity/version; API key in secret storage; no secrets in prompts   |
-| Playwright MCP           | Recommended                     | Local/staging admin UI automation, accessibility snapshots, screenshots | Test domains/accounts only; never production customer data                           |
-| GitHub MCP               | Recommended if hosted on GitHub | Read issues/PRs/Actions/security context                                | Start read-only; approval for commits, PRs, releases, settings                       |
-| PostgreSQL MCP           | Optional                        | Local disposable database or read-only staging inspection               | Never broad production write access; no customer data                                |
-| Sentry/observability MCP | Later                           | Inspect redacted errors/performance after telemetry exists              | PII/secret redaction; approval and access control                                    |
+| MCP                      | Priority                        | Allowed use                                                              | Guardrails                                                                           |
+| ------------------------ | ------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Local CCTV Expo MCP      | Implemented scaffold            | Read-only project status, screen list/source, navigation flags, evidence | Repo-local; no shell, network, secrets, log tailing, or screenshots yet              |
+| Expo MCP                 | Essential for Expo projects     | Current Expo/EAS documentation and workflows                             | Official publisher; check whether the Expo plugin already registers it; no duplicate |
+| Context7                 | Essential                       | Version-specific library documentation                                   | Confirm library identity/version; API key in secret storage; no secrets in prompts   |
+| Playwright MCP           | Recommended                     | Local/staging admin UI automation, accessibility snapshots, screenshots  | Test domains/accounts only; never production customer data                           |
+| GitHub MCP               | Recommended if hosted on GitHub | Read issues/PRs/Actions/security context                                 | Start read-only; approval for commits, PRs, releases, settings                       |
+| PostgreSQL MCP           | Optional                        | Local disposable database or read-only staging inspection                | Never broad production write access; no customer data                                |
+| Sentry/observability MCP | Later                           | Inspect redacted errors/performance after telemetry exists               | PII/secret redaction; approval and access control                                    |
 
 ### Official references
 
@@ -121,10 +124,24 @@ Before enabling a skill or MCP server:
 ## 6. Resource gaps
 
 - No skill installation has been verified in this repository.
-- No MCP server configuration has been added.
+- `tools/mcp-expo-server` is scaffolded and smoke-tested for static inspection; live component tree, navigation graph,
+  screenshot capture, and log tailing are not implemented.
+- No external MCP server configuration has been added.
 - No agent-specific plugin configuration exists.
 - No source register for installed tools exists yet.
 - No automated secret scan for agent configuration exists yet.
 - No policy for code-generation attribution/licensing has been written.
 
 These are Phase 0/engineering-readiness tasks, not claims of current capability.
+
+---
+
+## 7. Repo-local Expo MCP server
+
+`tools/mcp-expo-server` is a read-only stdio MCP server with five static tools: project status, screen list, screen
+source read, navigation flags, and screenshot evidence with real PNG dimensions. It rejects path traversal, does not
+read `.env` or credential files, and does not execute shell commands or network requests.
+
+Run `pnpm --filter @cctv/mcp-expo-server verify` to build and smoke-test it. Live component trees, mounted navigation
+graphs, screenshot capture, and Metro/device log tailing are planned only; do not describe the server as a live preview
+server until those exist.
