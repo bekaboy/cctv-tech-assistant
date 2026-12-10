@@ -41,8 +41,8 @@ jobs:
           key: turbo-${{ github.sha }}
           restore-keys: turbo-
 
-  lint:
-    name: Lint
+  build:
+    name: Build All Packages
     needs: install
     runs-on: ubuntu-latest
     steps:
@@ -63,8 +63,54 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Prisma Client
-        run: pnpm db:generate
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
+
+      - name: Build all
+        run: pnpm build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: |
+            packages/**/dist
+            apps/**/dist
+            apps/**/build
+          retention-days: 7
+
+  lint:
+    name: Lint
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Run lint
         run: pnpm lint
@@ -74,7 +120,7 @@ jobs:
 
   typecheck:
     name: TypeCheck
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -94,15 +140,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Prisma Client
-        run: pnpm db:generate
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Run typecheck
         run: pnpm typecheck
 
   test-unit:
     name: Unit Tests
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -122,15 +172,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Prisma Client
-        run: pnpm db:generate
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Run unit tests
         run: pnpm test:unit
 
   database-migration:
     name: Database Migration
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -167,15 +221,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Generate Prisma Client
-        run: pnpm db:generate
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Apply migrations
         run: pnpm db:migrate:deploy
 
   design-check:
     name: Design Token & Pattern Check
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -195,52 +253,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build ui-tokens
-        run: pnpm --filter @cctv/ui-tokens build
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Check contrast
         run: pnpm check:contrast
 
       - name: Check design patterns
         run: SCAN_ALL=1 pnpm check:design
-
-  build:
-    name: Build All Packages
-    needs: [lint, typecheck, test-unit, design-check]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v3
-        with:
-          version: ${{ env.PNPM_VERSION }}
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: "pnpm"
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Generate Prisma Client
-        run: pnpm db:generate
-
-      - name: Build all
-        run: pnpm build
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-output
-          path: |
-            packages/**/dist
-            apps/**/dist
-            apps/**/build
-          retention-days: 7
 
   mobile-web-export:
     name: Mobile Web Export
@@ -264,6 +288,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
+
       - name: Export Expo web bundle
         run: pnpm --filter @cctv/mobile export:web
 
@@ -276,7 +307,7 @@ jobs:
 
   security-scan:
     name: Security Scan
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -295,6 +326,13 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
 
       - name: Run npm audit (advisory until Expo upgrade)
         continue-on-error: true
@@ -318,7 +356,7 @@ jobs:
 
   licence-check:
     name: Licence Check
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -338,12 +376,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Restore Turbo cache
+        uses: actions/cache@v4
+        with:
+          path: .turbo
+          key: turbo-${{ github.sha }}
+          restore-keys: turbo-
+
       - name: Check licences
         run: pnpm licence:check
 
   docs-links:
     name: Documentation Links
-    needs: install
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -353,30 +398,41 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Check markdown links
-        run: node scripts/check-links.cjs
+        run: pnpm docs:links
 
   notify:
     name: Notify
     needs:
-      [
-        lint,
-        typecheck,
-        test-unit,
-        database-migration,
-        design-check,
-        build,
-        mobile-web-export,
-        security-scan,
-        licence-check,
-        docs-links,
-      ]
+      - lint
+      - typecheck
+      - test-unit
+      - database-migration
+      - design-check
+      - mobile-web-export
+      - security-scan
+      - licence-check
+      - docs-links
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Send notification
-        if: failure()
+      - name: Check job status
         run: |
-          echo "CI failed. Check GitHub Actions for details."
-        # Add Slack/Discord/Email notification here
+          if [[ "${{ needs.lint.result }}" != "success" ]] ||
+             [[ "${{ needs.typecheck.result }}" != "success" ]] ||
+             [[ "${{ needs.test-unit.result }}" != "success" ]] ||
+             [[ "${{ needs.database-migration.result }}" != "success" ]] ||
+             [[ "${{ needs.design-check.result }}" != "success" ]] ||
+             [[ "${{ needs.mobile-web-export.result }}" != "success" ]] ||
+             [[ "${{ needs.security-scan.result }}" != "success" ]] ||
+             [[ "${{ needs.licence-check.result }}" != "success" ]] ||
+             [[ "${{ needs.docs-links.result }}" != "success" ]]; then
+            echo "CI failed. Check GitHub Actions for details."
+            exit 1
+          fi
+          echo "All CI jobs passed."

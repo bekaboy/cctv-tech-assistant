@@ -6,10 +6,11 @@
       "outputs": ["dist/**", "build/**", ".next/**", "lib/**"]
     },
     "lint": {
+      "dependsOn": ["^build"],
       "outputs": []
     },
     "typecheck": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "db:generate"],
       "outputs": []
     },
     "test": {
@@ -28,7 +29,8 @@
       "cache": false
     },
     "db:generate": {
-      "outputs": ["node_modules/.prisma/client/**"]
+      "outputs": [],
+      "cache": false
     },
     "db:migrate": {
       "dependsOn": ["db:generate"],
