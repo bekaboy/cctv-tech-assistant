@@ -5,8 +5,8 @@
 local job-file shell  
 **Last updated:** 2026-12-10  
 **Overall state:** Monorepo scaffold and documentation blueprint; Piece 0 Today reference and a local-only job-file
-shell exist in the Expo app. CI is green except a documentation-job pnpm setup that is fixed locally; EAS native APK
-generation is still unproven. No API, admin UI, real-device validation, or signed Android APK exists.
+shell exist in the Expo app. CI run `48547976361` passed all 12 jobs on `dcefb3e`; EAS native APK generation is still
+unproven. No API, admin UI, real-device validation, or signed Android APK exists.
 
 ---
 
@@ -354,7 +354,7 @@ reviewed.
 | 2026-12-10 | Built the local job-file shell and bilingual navigation UI                                               | `apps/mobile/src/AppShell.tsx`, `domain/`, `data/`, `screens/`, `state/`, `components/`                            | Lead create/validate/gate/detail/list; 22/22 mobile tests; typecheck and lint clean; design scan 0/37; 15 web checkpoints no overflow; no device or APK                       |
 | 2026-12-10 | Diagnosed second and third EAS Gradle failures                                                           | EAS build logs `6a14eeea`, `faf0d00c`                                                                              | `expo-asset` then `@react-native/assets-registry` missing from the pnpm project node_modules; both linked explicitly; APK retry pending                                       |
 | 2026-12-10 | Captured job-shell browser evidence                                                                      | `docs/evidence/job-shell/`, Playwright + Chromium                                                                  | 9 screenshots; EN/AM, light/dark, 100%/200%, zero console errors; web memory store labelled non-durable                                                                       |
-| 2026-12-10 | Fixed the documentation-link job's missing pnpm setup                                                    | `.github/workflows/ci.yml`                                                                                         | pnpm installed before setup-node cache; actionlint clean; CI run pending                                                                                                      |
+| 2026-12-10 | Fixed the documentation-link job's missing pnpm setup                                                    | `.github/workflows/ci.yml`                                                                                         | pnpm installed before setup-node cache; actionlint clean; CI run `48547976361` passed all 12 jobs on `dcefb3e`                                                                |
 
 ---
 
