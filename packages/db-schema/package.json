@@ -12,7 +12,10 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./client": "./dist/client.js"
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    }
   },
   "scripts": {
     "build": "prisma generate && tsc",
@@ -24,7 +27,7 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "ts-node --esm prisma/seed.ts",
     "db:studio": "prisma studio",
-    "clean": "rm -rf dist node_modules/.prisma"
+    "clean": "rm -rf dist generated node_modules/.prisma"
   },
   "dependencies": {
     "@prisma/client": "^5.10.0",

@@ -25,7 +25,7 @@ real-device validation, or signed Android APK exists.
 | Engineering/operations/checklists | Written; proposed                                                                               | Build plan, conventions, runbook, phase gates                                                                                                         |
 | Application code                  | Piece 0 mobile Today reference; domain packages are placeholders; admin has config only; no API | `apps/mobile/src/screens/TodayScreen.tsx`; empty `apps/admin/src`; `export {}` package placeholders                                                   |
 | Phase 0 spikes                    | PDF/Ethiopic and equipment-data spikes executed on x86_64; on-device spikes not started         | [PDF evidence](testing/phase-0-pdf-ethiopic-spike.md); [equipment evidence](testing/phase-0-equipment-data-spike.md); real hardware still unavailable |
-| Build/release evidence            | Expo web export succeeds; EAS install failure diagnosed and fixed locally; APK retry pending    | Local `pnpm build` 15/15 tasks; `apps/mobile/dist-web`; six screenshots; no signed artifact yet                                                       |
+| Build/release evidence            | Web export and Android JS bundle succeed; EAS install fixed; native APK build retry pending     | Local `pnpm build` 15/15 tasks; Android embed bundle 2.7 MB; six screenshots; no signed artifact yet                                                  |
 | Dependency audit                  | 84 advisories (4 critical) in the Expo SDK 50 tree; CI audit is advisory                        | `pnpm audit`, 2026-12-09; Expo upgrade deferred                                                                                                       |
 | Agent tooling                     | Local read-only Expo MCP server scaffolded and smoke-tested; live preview tools deferred        | `tools/mcp-expo-server/`; `pnpm --filter @cctv/mcp-expo-server verify`                                                                                |
 | Pilot readiness                   | Not started                                                                                     | Blocked by legal, devices, accounts, reviewers, hosting confirmation                                                                                  |
@@ -215,20 +215,20 @@ No signed Android APK, deployed PWA, real-device validation, security review, or
 
 ### Blocking implementation or pilot
 
-| Blocker                                    | Needed from owner/external                                                                    | Affects                                         |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Signed Direction/ADR ratification          | Owner signature; Direction is approved in conversation only                                   | Contract freeze, ADR acceptance                 |
-| Amharic technical reviewer                 | Recruit/schedule                                                                              | Production localization and PDFs                |
-| Legal/privacy review                       | Ethiopian counsel                                                                             | Consent, retention, cross-border hosting, terms |
-| Real Android/iPhone devices                | Budget/procure                                                                                | Camera, offline, fonts, PWA, install/update     |
-| Android signing/EAS toolchain              | Keystore exists in EAS cloud; install failure caused by unpinned Node/pnpm; APK retry pending | Signed APK and releases                         |
-| Equipment source licence/version/trademark | Legal/data review (`OD-011`, `B-009`); release integrity passed, import not approved          | Catalogue import                                |
-| Email/SMS provider                         | Select/approve                                                                                | Verification, reset, reminders                  |
-| Pilot customers/consent                    | Recruit                                                                                       | Field validation                                |
-| Oracle tenancy/quota confirmation          | Provision/confirm                                                                             | Pilot hosting                                   |
-| PDF/Ethiopic spike                         | Engineering: x86_64 pass; ARM64, real template, and Amharic review pending                    | Handover reports                                |
-| Device crypto/secure storage spike         | Engineering                                                                                   | Device registration                             |
-| Production hosting/SLA/RPO/RTO             | Owner/ops                                                                                     | Paid launch                                     |
+| Blocker                                    | Needed from owner/external                                                                         | Affects                                         |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Signed Direction/ADR ratification          | Owner signature; Direction is approved in conversation only                                        | Contract freeze, ADR acceptance                 |
+| Amharic technical reviewer                 | Recruit/schedule                                                                                   | Production localization and PDFs                |
+| Legal/privacy review                       | Ethiopian counsel                                                                                  | Consent, retention, cross-border hosting, terms |
+| Real Android/iPhone devices                | Budget/procure                                                                                     | Camera, offline, fonts, PWA, install/update     |
+| Android signing/EAS toolchain              | Keystore exists in EAS cloud; install and JS-bundle failures fixed; native APK build retry pending | Signed APK and releases                         |
+| Equipment source licence/version/trademark | Legal/data review (`OD-011`, `B-009`); release integrity passed, import not approved               | Catalogue import                                |
+| Email/SMS provider                         | Select/approve                                                                                     | Verification, reset, reminders                  |
+| Pilot customers/consent                    | Recruit                                                                                            | Field validation                                |
+| Oracle tenancy/quota confirmation          | Provision/confirm                                                                                  | Pilot hosting                                   |
+| PDF/Ethiopic spike                         | Engineering: x86_64 pass; ARM64, real template, and Amharic review pending                         | Handover reports                                |
+| Device crypto/secure storage spike         | Engineering                                                                                        | Device registration                             |
+| Production hosting/SLA/RPO/RTO             | Owner/ops                                                                                          | Paid launch                                     |
 
 ### Deferred, not blockers for current phase
 
@@ -307,6 +307,8 @@ implemented. **Do not collect real data until** the privacy package is reviewed.
 | 2026-12-10 | Diagnosed EAS dependency-install failure from the build log                                              | `eas build:view --json`, brotli build log                                                                          | Worker had Node 18.18.0/pnpm 8.9.2; repo requires >=20.10.0/>=9                                                                                                               |
 | 2026-12-10 | Pinned EAS toolchain and direct-APK output                                                               | `apps/mobile/eas.json`                                                                                             | node 20.18.0, pnpm 9.0.0, internal distribution, `buildType: apk`; no APK yet                                                                                                 |
 | 2026-12-10 | Fixed clean-runner Prisma race and rewrote CI ordering                                                   | `turbo.json`, `.github/workflows/ci.yml`, `package.json`, `scripts/check-licences.mjs`                             | db:generate precedes typecheck and is uncached; build-first jobs; local typecheck 30/30, lint 29/29, tests 14/14, build 15/15; licence 937 packages / 5 exceptions / 0 denied |
+| 2026-12-10 | Made Prisma output cache-safe and verified a clean build                                                 | `packages/db-schema/prisma/schema.prisma`, `src/client.ts`, `package.json`, `turbo.json`                           | Client generated to `packages/db-schema/generated/client` and cached with build; clean build 15/15, typecheck 30/30, lint 29/29                                               |
+| 2026-12-10 | Added explicitly linked mobile deps for Metro bundling                                                   | `apps/mobile/package.json`, `pnpm-lock.yaml`                                                                       | `zod` 3.22.4 and `expo-asset` ~9.0.2; Android embed bundle builds (2.7 MB), no APK yet                                                                                        |
 
 ---
 
