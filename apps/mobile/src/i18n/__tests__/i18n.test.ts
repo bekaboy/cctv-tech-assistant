@@ -1,4 +1,4 @@
-import { copy, stageKeys, stageLabel, stageProgress, t } from '../index';
+import { copy, jobsOnDevice, stageKeys, stageLabel, stageProgress, t } from '../index';
 
 describe('bilingual copy', () => {
   it('keeps English and Amharic key sets identical', () => {
@@ -28,5 +28,11 @@ describe('bilingual copy', () => {
     expect(stageProgress('en', 2, 8)).toBe('Stage 2 of 8');
     expect(stageProgress('am', 2, 8)).toBe('ደረጃ 2 ከ 8');
     expect(t('am', 'onDevice')).toBe('በዚህ መሣሪያ ላይ');
+  });
+
+  it('pluralizes the device job count in English', () => {
+    expect(jobsOnDevice('en', 1)).toBe('1 job on this device');
+    expect(jobsOnDevice('en', 2)).toBe('2 jobs on this device');
+    expect(jobsOnDevice('am', 1)).toBe('1 ሥራ በዚህ መሣሪያ ላይ');
   });
 });

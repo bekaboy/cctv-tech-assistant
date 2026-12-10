@@ -2,12 +2,13 @@
 
 **Project:** CCTV Technician Assistant (working title)  
 **Status:** Direction approved by the owner in conversation; brand accent selected (B. Instrument blue, 2026-12-07).  
-**Date:** 2026-12-07, updated 2026-12-09  
+**Date:** 2026-12-07, updated 2026-12-10  
 **Authority:** This file governs every UI decision. Where `docs/02-design/app-design.md` conflicts with this file, this
 file and `docs/02-design/ui-execution-spec.md` win.  
-**UI code status:** Piece 0 reference Today screen implemented in `apps/mobile`; no other product UI exists. The admin
-app has configuration only, and no API or domain feature UI is built. Piece 0 is a reference composition, not a claim
-that the full job-file flow is implemented.
+**UI code status:** Piece 0 reference Today screen and a local-only job-file shell are implemented in `apps/mobile`. The
+shell covers Today, Jobs, job detail, lead creation, the Lead gate, and locked Equipment/Tools/More states. Survey and
+later stages are not built. The admin app has configuration only; no API, auth, or sync exists. Neither Piece 0 nor the
+shell is a claim that the full job-file flow is implemented.
 
 ---
 
@@ -344,10 +345,10 @@ Before the first UI screen:
 3. `DESIGN.md` Direction is approved by the owner. **Done:** owner approved in conversation, 2026-12-09 (conversation
    record; no signature).
 4. `docs/02-design/ui-execution-spec.md` is reviewed. **Partially done:** used for Piece 0; full review remains open.
-5. The design scanner and screenshot scripts are added to the repo. **Done:** `scripts/design-scan.mjs`; six screenshots
-   under `docs/evidence/piece-0/`.
-6. A real device/browser target is chosen for the first screen. **Partially done:** Chromium 155 at 360 px and 720 px
-   with the Expo web export; real Android hardware is still unavailable.
+5. The design scanner and screenshot scripts are added to the repo. **Done:** `scripts/design-scan.mjs`; Piece 0
+   screenshots under `docs/evidence/piece-0/`; job-shell screenshots under `docs/evidence/job-shell/`.
+6. A real device/browser target is chosen for the first screen. **Partially done:** Chromium at 390 px with the Expo web
+   export, including 100%/200% text scale; real Android hardware is still unavailable.
 
 No screen is "done" without loading, empty, error, offline, permission, pending, and success states where relevant;
 Amharic and English strings; accessibility checks; and the scan/PROOF.
@@ -377,6 +378,18 @@ PROOF 1: scan on 15 files (git changed): colors=0 palette=0 brand-alpha=0 gradie
 Screenshots: `en-100-light`, `am-100-light`, `am-200-light`, `en-100-dark`, `empty-en-100-light`, `en-100-wide` in
 [`docs/evidence/piece-0/`](docs/evidence/piece-0/). All six render at `scrollWidth === innerWidth` (360 px or 720 px)
 with zero console errors. No `PROOF 2` line is claimed because the scanner does not emit one.
+
+**Job-shell proof (2026-12-10):**
+
+```
+PROOF 1: scan on 37 files (all of apps/mobile/src, apps/admin/src, packages/ui-tokens/src): colors=0 palette=0 brand-alpha=0 gradients=0 pills=0 badge-copy=0 uppercase=0 side-stripe=0 glass=0 motion=0 native=0 fake-copy=0 vh=0 emoji=0 | shapes=0 card-grids=0 heavy-type=0 off-grid=0 copy-tells=0
+```
+
+Screenshots: `today-empty-en`, `new-lead-en`, `job-detail-lead-en`, `job-detail-survey-locked-en`, `jobs-list-en`,
+`today-am`, `today-am-scale200`, `today-en-scale200`, `today-empty-en-dark` in
+[`docs/evidence/job-shell/`](docs/evidence/job-shell/). Fifteen checkpoints report `scrollWidth === innerWidth` at 390
+px and zero browser console errors. The shell uses the memory store on web and native SQLite on Android; only web has
+been exercised. Survey and later gates remain locked, and no sync or server confirmation is shown.
 
 This file remains the contract every later screen is measured against.
 

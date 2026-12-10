@@ -1,34 +1,35 @@
 # Progress Ledger
 
 **Project:** CCTV Technician Assistant  
-**Phase:** 0 - discovery, requirements, design, architecture, build preparation, and Piece 0 reference UI  
-**Last updated:** 2026-12-09  
-**Overall state:** Monorepo scaffold and documentation blueprint; Piece 0 Today reference screen exists in the Expo app;
-design, type, lint, unit-test, build, documentation-link, and web-export gates pass locally. No API, admin UI,
-real-device validation, or signed Android APK exists.
+**Phase:** 0 - discovery, requirements, design, architecture, build preparation, Piece 0 reference UI, and the first
+local job-file shell  
+**Last updated:** 2026-12-10  
+**Overall state:** Monorepo scaffold and documentation blueprint; Piece 0 Today reference and a local-only job-file
+shell exist in the Expo app. CI is green except a documentation-job pnpm setup that is fixed locally; EAS native APK
+generation is still unproven. No API, admin UI, real-device validation, or signed Android APK exists.
 
 ---
 
 ## 1. Status at a glance
 
-| Area                              | State                                                                                           | Evidence                                                                                                                                              |
-| --------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Master prompt and PDF read        | Complete                                                                                        | Both source files inspected in repository                                                                                                             |
-| Environment audit                 | Complete                                                                                        | Default Node.js `v26.7.0`; Expo SDK 50 commands pinned to Node `v20.20.2`; pnpm `12.21.0`                                                             |
-| Product blueprint                 | Complete for review                                                                             | 13 capabilities, job-file model, hero flow, phases                                                                                                    |
-| Core documentation                | Written                                                                                         | README + product, design, architecture, build plan                                                                                                    |
-| Design contract                   | Direction approved in conversation; Piece 0 reference UI implemented; signature pending         | `DESIGN.md`, `ui-execution-spec.md`, `packages/ui-tokens/tokens.json`, `docs/evidence/piece-0/`                                                       |
-| Governance docs                   | Written                                                                                         | Decisions, traceability, progress                                                                                                                     |
-| Research notes                    | Written; re-verify before use                                                                   | 10 dated notes under `docs/research/`                                                                                                                 |
-| ADRs                              | Written; not ratified                                                                           | 22 records; most Proposed, four Accepted as owner direction with signature pending, one Blocked                                                       |
-| ERD/API/sync/security detail      | Written; proposed; Prisma schema and initial migration exist; no API                            | Dedicated documents plus `packages/db-schema/prisma/schema.prisma`; no OpenAPI or NestJS app                                                          |
-| Engineering/operations/checklists | Written; proposed                                                                               | Build plan, conventions, runbook, phase gates                                                                                                         |
-| Application code                  | Piece 0 mobile Today reference; domain packages are placeholders; admin has config only; no API | `apps/mobile/src/screens/TodayScreen.tsx`; empty `apps/admin/src`; `export {}` package placeholders                                                   |
-| Phase 0 spikes                    | PDF/Ethiopic and equipment-data spikes executed on x86_64; on-device spikes not started         | [PDF evidence](testing/phase-0-pdf-ethiopic-spike.md); [equipment evidence](testing/phase-0-equipment-data-spike.md); real hardware still unavailable |
-| Build/release evidence            | Web export and Android JS bundle succeed; EAS install fixed; native APK build retry pending     | Local `pnpm build` 15/15 tasks; Android embed bundle 2.7 MB; six screenshots; no signed artifact yet                                                  |
-| Dependency audit                  | 84 advisories (4 critical) in the Expo SDK 50 tree; CI audit is advisory                        | `pnpm audit`, 2026-12-09; Expo upgrade deferred                                                                                                       |
-| Agent tooling                     | Local read-only Expo MCP server scaffolded and smoke-tested; live preview tools deferred        | `tools/mcp-expo-server/`; `pnpm --filter @cctv/mcp-expo-server verify`                                                                                |
-| Pilot readiness                   | Not started                                                                                     | Blocked by legal, devices, accounts, reviewers, hosting confirmation                                                                                  |
+| Area                              | State                                                                                                     | Evidence                                                                                                                                              |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Master prompt and PDF read        | Complete                                                                                                  | Both source files inspected in repository                                                                                                             |
+| Environment audit                 | Complete                                                                                                  | Default Node.js `v26.7.0`; Expo SDK 50 commands pinned to Node `v20.20.2`; pnpm `12.21.0`                                                             |
+| Product blueprint                 | Complete for review                                                                                       | 13 capabilities, job-file model, hero flow, phases                                                                                                    |
+| Core documentation                | Written                                                                                                   | README + product, design, architecture, build plan                                                                                                    |
+| Design contract                   | Direction approved in conversation; Piece 0 reference UI implemented; signature pending                   | `DESIGN.md`, `ui-execution-spec.md`, `packages/ui-tokens/tokens.json`, `docs/evidence/piece-0/`                                                       |
+| Governance docs                   | Written                                                                                                   | Decisions, traceability, progress                                                                                                                     |
+| Research notes                    | Written; re-verify before use                                                                             | 10 dated notes under `docs/research/`                                                                                                                 |
+| ADRs                              | Written; not ratified                                                                                     | 22 records; most Proposed, four Accepted as owner direction with signature pending, one Blocked                                                       |
+| ERD/API/sync/security detail      | Written; proposed; Prisma schema and initial migration exist; no API                                      | Dedicated documents plus `packages/db-schema/prisma/schema.prisma`; no OpenAPI or NestJS app                                                          |
+| Engineering/operations/checklists | Written; proposed                                                                                         | Build plan, conventions, runbook, phase gates                                                                                                         |
+| Application code                  | Piece 0 reference plus local job-file shell (web-verified, native bundled); packages/admin/API incomplete | `apps/mobile/src/AppShell.tsx`, `src/domain/job.ts`, `src/data/`, `src/screens/`; admin has config only; no API                                       |
+| Phase 0 spikes                    | PDF/Ethiopic and equipment-data spikes executed on x86_64; on-device spikes not started                   | [PDF evidence](testing/phase-0-pdf-ethiopic-spike.md); [equipment evidence](testing/phase-0-equipment-data-spike.md); real hardware still unavailable |
+| Build/release evidence            | Web export and Android JS bundle succeed; EAS install/asset failures fixed; native APK retry pending      | Local `pnpm build` 15/15; Android embed bundle 3.3 MB; 9 job-shell screenshots; no signed artifact yet                                                |
+| Dependency audit                  | 84 advisories (4 critical) in the Expo SDK 50 tree; CI audit is advisory                                  | `pnpm audit`, 2026-12-09; Expo upgrade deferred                                                                                                       |
+| Agent tooling                     | Local read-only Expo MCP server scaffolded and smoke-tested; live preview tools deferred                  | `tools/mcp-expo-server/`; `pnpm --filter @cctv/mcp-expo-server verify`                                                                                |
+| Pilot readiness                   | Not started                                                                                               | Blocked by legal, devices, accounts, reviewers, hosting confirmation                                                                                  |
 
 ---
 
@@ -154,6 +155,42 @@ implementation, import, or release. The notes record the access date and uncerta
 - Navigation, persistence, authentication, API, admin UI, real QR scan, and device-detail/install-guide flow.
 - Real Android/iPhone validation, Amharic technical review, and a signed APK.
 
+### 2.7 Local job-file shell
+
+**Implemented and web-verified (native bundle builds; no device run yet):**
+
+- Five-tab shell (`Today`, `Jobs`, `Equipment`, `Tools`, `More`) with a shared header,
+  `Local only · Sync not configured` status, custom tab bar, and Android hardware-back handling.
+- Local job store with SQLite DDL for customers, sites, jobs, stage events, audit events, outbox, and a reference
+  counter. Web and tests use an explicitly non-durable session-memory store.
+- Lead creation with Zod boundary validation, recorded consent, `expo-crypto` identifiers, a `CCT-####` reference from a
+  SQLite counter, and reusable customer/site lookup.
+- Lead → Survey is the only transition. The Lead gate checks customer, site, consent, and assignee. Survey and later
+  gates stay locked and list the missing evidence.
+- Job list with local search by reference, customer, or site; job detail with stage rail, gate checklist, activity, and
+  a local-only note.
+- Every local mutation writes an audit row and a queued outbox row. No sender exists, so nothing is described as
+  pending, synced, or server-confirmed.
+- Equipment and Tools show honest locked states. No catalogue or calculator is simulated.
+- English and draft Amharic copy, light/dark themes, 100%/200% text scale. Nine screenshots under
+  [`docs/evidence/job-shell/`](evidence/job-shell/); 15 layout checkpoints report no horizontal overflow and zero
+  browser console errors.
+- The Piece 0 reference remains reachable on web through `?state=sample` and `?state=empty`.
+
+**Mocked or limited:**
+
+- Web persistence is memory-only and is labelled as such. Android SQLite is implemented and bundled but not exercised on
+  hardware.
+- No authentication, organization, API, sync sender, camera, QR scan, or admin UI exists.
+- Amharic is draft copy pending a fluent technical reviewer.
+- No signed APK, checksum, or device installation evidence exists.
+
+**Deferred:**
+
+- Survey capture, design/coverage, sizing, quote, install, commissioning, handover, and maintenance.
+- Sync/conflict handling, offline permission states, notifications, and report generation.
+- Real-device accessibility, font, performance, and persistence validation.
+
 ---
 
 ## 3. Verification performed
@@ -246,23 +283,28 @@ No signed Android APK, deployed PWA, real-device validation, security review, or
 **Recommended next task:** publish the current scaffold with verified evidence, then obtain a signed Android APK and
 start the hero-flow foundation.
 
-1. Retry the EAS Android build against the pinned Node 20.18.0/pnpm 9.0.0 profile. Record the exact stage and log if it
-   fails. Do not claim an APK until a signed artifact and checksum exist.
-2. Rotate the exposed Turbo/Expo tokens and confirm the new values are stored only in the approved secret locations.
-3. Extend `tools/mcp-expo-server` with live component-tree, navigation, screenshot, and log tools only after a running
-   app, browser/device bridge, and safety review exist. The current server is static and read-only.
-4. Execute the [v2.38.0 import contract](04-engineering/equipment-import-contract-v2.38.0.md) fixtures in an importer
+1. Confirm the CI run for the job-shell commit, including the documentation-job pnpm setup. Record any failing job and
+   log; do not call CI green until the run completes successfully.
+2. Retry the EAS Android build with the pinned Node 20.18.0/pnpm 9.0.0 profile and the linked
+   `@react-native/assets-registry`. Record the exact stage and log if it fails. Do not claim an APK until a signed
+   artifact and checksum exist.
+3. When `adb` and an Android device or emulator exist, install the APK, exercise SQLite lead creation, the Lead → Survey
+   transition, and restart persistence, then capture device evidence. Until then, keep the native path labelled
+   unverified.
+4. Extend the job shell with survey capture: template answers, site photos, service/retention notes, and unknowns, then
+   implement the Survey gate. Keep Design and later gates locked.
+5. Rotate the exposed Turbo/Expo tokens and confirm the new values are stored only in the approved secret locations.
+6. Extend `tools/mcp-expo-server` with live component-tree, navigation, screenshot, and log tools only after a running
+   app, device bridge, and safety review exist. The current server is static and read-only.
+7. Execute the [v2.38.0 import contract](04-engineering/equipment-import-contract-v2.38.0.md) fixtures in an importer
    test suite and run the dry-run importer with quarantine, credential-scan, publish, and rollback evidence after
    OD-011/B-009 close. Do not publish a catalogue before then.
-5. Run the SQLite/outbox, device-key, PWA, and Amharic rendering spikes; on-device portions still need real Android and
-   iPhone hardware.
-6. Start the hero flow: auth/organization, job file, survey, coverage, sizing, quote, and lightweight
-   commissioning/handover. Keep Piece 0 as a visual reference, not as proof that the flow works.
-7. Complete the PDF/Ethiopic follow-up: ARM64 timing/memory, photos/signatures, upstream OFL font, metadata policy, and
+8. Complete the PDF/Ethiopic follow-up: ARM64 timing/memory, photos/signatures, upstream OFL font, metadata policy, and
    Amharic review.
 
-**Do not treat Piece 0 as production UI:** loading, error, offline, permission, pending, and success states are not
-implemented. **Do not collect real data until** the privacy package is reviewed.
+**Do not treat the job shell as production UI:** survey and later stages are locked, sync does not exist, web storage is
+memory-only, and no device has run the native SQLite path. **Do not collect real data until** the privacy package is
+reviewed.
 
 ---
 
@@ -309,6 +351,10 @@ implemented. **Do not collect real data until** the privacy package is reviewed.
 | 2026-12-10 | Fixed clean-runner Prisma race and rewrote CI ordering                                                   | `turbo.json`, `.github/workflows/ci.yml`, `package.json`, `scripts/check-licences.mjs`                             | db:generate precedes typecheck and is uncached; build-first jobs; local typecheck 30/30, lint 29/29, tests 14/14, build 15/15; licence 937 packages / 5 exceptions / 0 denied |
 | 2026-12-10 | Made Prisma output cache-safe and verified a clean build                                                 | `packages/db-schema/prisma/schema.prisma`, `src/client.ts`, `package.json`, `turbo.json`                           | Client generated to `packages/db-schema/generated/client` and cached with build; clean build 15/15, typecheck 30/30, lint 29/29                                               |
 | 2026-12-10 | Added explicitly linked mobile deps for Metro bundling                                                   | `apps/mobile/package.json`, `pnpm-lock.yaml`                                                                       | `zod` 3.22.4 and `expo-asset` ~9.0.2; Android embed bundle builds (2.7 MB), no APK yet                                                                                        |
+| 2026-12-10 | Built the local job-file shell and bilingual navigation UI                                               | `apps/mobile/src/AppShell.tsx`, `domain/`, `data/`, `screens/`, `state/`, `components/`                            | Lead create/validate/gate/detail/list; 22/22 mobile tests; typecheck and lint clean; design scan 0/37; 15 web checkpoints no overflow; no device or APK                       |
+| 2026-12-10 | Diagnosed second and third EAS Gradle failures                                                           | EAS build logs `6a14eeea`, `faf0d00c`                                                                              | `expo-asset` then `@react-native/assets-registry` missing from the pnpm project node_modules; both linked explicitly; APK retry pending                                       |
+| 2026-12-10 | Captured job-shell browser evidence                                                                      | `docs/evidence/job-shell/`, Playwright + Chromium                                                                  | 9 screenshots; EN/AM, light/dark, 100%/200%, zero console errors; web memory store labelled non-durable                                                                       |
+| 2026-12-10 | Fixed the documentation-link job's missing pnpm setup                                                    | `.github/workflows/ci.yml`                                                                                         | pnpm installed before setup-node cache; actionlint clean; CI run pending                                                                                                      |
 
 ---
 

@@ -10,8 +10,10 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AppShell } from './AppShell';
 import type { Locale } from './i18n';
 import { TodayScreen, type TodayVariant } from './screens/TodayScreen';
+import { JobProvider } from './state/JobProvider';
 import { useTheme } from './theme';
 
 function webParam(name: string): string | null {
@@ -28,13 +30,16 @@ function initialLocale(): Locale {
   return languageCode === 'am' ? 'am' : 'en';
 }
 
-function initialVariant(): TodayVariant {
-  return webParam('state') === 'empty' ? 'empty' : 'sample';
+function referenceVariant(): TodayVariant | null {
+  const state = webParam('state');
+  if (state === 'empty') return 'empty';
+  if (state === 'sample') return 'sample';
+  return null;
 }
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(initialLocale);
-  const variant = initialVariant();
+  const variant = referenceVariant();
   const theme = useTheme();
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
@@ -51,7 +56,13 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
       {ready ? (
-        <TodayScreen locale={locale} onLocaleChange={setLocale} variant={variant} />
+        variant ? (
+          <TodayScreen locale={locale} onLocaleChange={setLocale} variant={variant} />
+        ) : (
+          <JobProvider>
+            <AppShell locale={locale} onLocaleChange={setLocale} />
+          </JobProvider>
+        )
       ) : (
         <View
           style={{

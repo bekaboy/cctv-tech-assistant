@@ -301,20 +301,20 @@ maintenance.
 
 | ID      | Requirement                                                                                                                                                | Priority | Release | Status  |
 | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- | ------- |
-| JOB-001 | The system MUST create one job file with a human-readable reference and an immutable internal ID.                                                          | P0       | MVP     | PLANNED |
-| JOB-002 | A job MUST reference an organization, customer, site, job type, assignee, and current stage.                                                               | P0       | MVP     | PLANNED |
-| JOB-003 | Customers and sites MUST be reusable across jobs without duplicating identity.                                                                             | P0       | MVP     | PLANNED |
-| JOB-004 | The job MUST expose a stage rail with completed, current, blocked, and upcoming stages.                                                                    | P0       | MVP     | PLANNED |
-| JOB-005 | Stage transitions MUST enforce the configured gate, role, and evidence rules.                                                                              | P0       | MVP     | PLANNED |
+| JOB-001 | The system MUST create one job file with a human-readable reference and an immutable internal ID.                                                          | P0       | MVP     | PARTIAL |
+| JOB-002 | A job MUST reference an organization, customer, site, job type, assignee, and current stage.                                                               | P0       | MVP     | PARTIAL |
+| JOB-003 | Customers and sites MUST be reusable across jobs without duplicating identity.                                                                             | P0       | MVP     | PARTIAL |
+| JOB-004 | The job MUST expose a stage rail with completed, current, blocked, and upcoming stages.                                                                    | P0       | MVP     | PARTIAL |
+| JOB-005 | Stage transitions MUST enforce the configured gate, role, and evidence rules.                                                                              | P0       | MVP     | PARTIAL |
 | JOB-006 | Authorized exceptions MUST be recorded with reason, scope, approver, and timestamp.                                                                        | P0       | MVP     | PLANNED |
 | JOB-007 | Every artifact (photo, note, survey answer, design, calculation, quote, test, report, signature) MUST link to a job and the stage in which it was created. | P0       | MVP     | PLANNED |
-| JOB-008 | The job timeline MUST be append-only for material events and MUST show actor, time, event type, and affected entity.                                       | P0       | MVP     | PLANNED |
-| JOB-009 | The app MUST show the next required action and any blockers on the job overview.                                                                           | P0       | MVP     | PLANNED |
+| JOB-008 | The job timeline MUST be append-only for material events and MUST show actor, time, event type, and affected entity.                                       | P0       | MVP     | PARTIAL |
+| JOB-009 | The app MUST show the next required action and any blockers on the job overview.                                                                           | P0       | MVP     | PARTIAL |
 | JOB-010 | Job creation and mutation MUST be idempotent to survive retries and duplicate sync delivery.                                                               | P0       | MVP     | PLANNED |
-| JOB-011 | Jobs MUST be searchable by customer, site, reference, stage, assignee, and date.                                                                           | P0       | MVP     | PLANNED |
+| JOB-011 | Jobs MUST be searchable by customer, site, reference, stage, assignee, and date.                                                                           | P0       | MVP     | PARTIAL |
 | JOB-012 | Archiving MUST hide a job from normal lists without destroying evidence or audit history. Hard deletion requires a retention policy and privileged action. | P0       | MVP     | PLANNED |
 | JOB-013 | As-built deviations MUST link to the design item they replace and state whether customer approval is required.                                             | P0       | MVP     | PLANNED |
-| JOB-014 | The system MUST distinguish local-only, pending-sync, synced, failed, and conflict states on the job.                                                      | P0       | MVP     | PLANNED |
+| JOB-014 | The system MUST distinguish local-only, pending-sync, synced, failed, and conflict states on the job.                                                      | P0       | MVP     | PARTIAL |
 
 **Acceptance criteria**
 
@@ -642,9 +642,9 @@ access.
 
 | ID      | Requirement                                                                                                                                      | Priority | Release | Status  |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- | ------- |
-| OFF-001 | The mobile app MUST use local SQLite with typed repositories and schema migrations.                                                              | P0       | MVP     | PLANNED |
-| OFF-002 | The app MUST validate data at boundaries with Zod or an equivalent runtime schema; the local database MUST NOT be the only validation layer.     | P0       | MVP     | PLANNED |
-| OFF-003 | Local writes MUST enter an explicit durable outbox with operation ID, entity, base version, payload, dependency, attempt count, and error.       | P0       | MVP     | PLANNED |
+| OFF-001 | The mobile app MUST use local SQLite with typed repositories and schema migrations.                                                              | P0       | MVP     | PARTIAL |
+| OFF-002 | The app MUST validate data at boundaries with Zod or an equivalent runtime schema; the local database MUST NOT be the only validation layer.     | P0       | MVP     | PARTIAL |
+| OFF-003 | Local writes MUST enter an explicit durable outbox with operation ID, entity, base version, payload, dependency, attempt count, and error.       | P0       | MVP     | PARTIAL |
 | OFF-004 | The app MUST display local-only, pending-sync, syncing, synced, failed, and conflict states.                                                     | P0       | MVP     | PLANNED |
 | OFF-005 | Sync MUST be idempotent and safe to retry after app termination.                                                                                 | P0       | MVP     | PLANNED |
 | OFF-006 | The app MUST apply a documented conflict policy by entity and field; it MUST NOT use blind last-write-wins for stage gates, approvals, or money. | P0       | MVP     | PLANNED |
