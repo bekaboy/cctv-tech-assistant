@@ -3,10 +3,11 @@
 **Project:** CCTV Technician Assistant  
 **Phase:** 0 - discovery, requirements, design, architecture, build preparation, Piece 0 reference UI, and the first
 local job-file shell  
-**Last updated:** 2026-12-10  
+**Last updated:** 2026-12-11  
 **Overall state:** Monorepo scaffold and documentation blueprint; Piece 0 Today reference and a local-only job-file
-shell exist in the Expo app. CI run `48547976361` passed all 12 jobs on `dcefb3e`; EAS native APK generation is still
-unproven. No API, admin UI, real-device validation, or signed Android APK exists.
+shell exist in the Expo app. CI runs `48547976361` (`dcefb3e`) and `48548889371` (`50bb168`) passed all 12 jobs; EAS
+native APK generation is still unproven. Builds 4-6 were diagnosed and fixed in sequence (Babel resolution, SQLite
+download, unused MMKV). No API, admin UI, real-device validation, or signed Android APK exists.
 
 ---
 
@@ -355,6 +356,10 @@ reviewed.
 | 2026-12-10 | Diagnosed second and third EAS Gradle failures                                                           | EAS build logs `6a14eeea`, `faf0d00c`                                                                              | `expo-asset` then `@react-native/assets-registry` missing from the pnpm project node_modules; both linked explicitly; APK retry pending                                       |
 | 2026-12-10 | Captured job-shell browser evidence                                                                      | `docs/evidence/job-shell/`, Playwright + Chromium                                                                  | 9 screenshots; EN/AM, light/dark, 100%/200%, zero console errors; web memory store labelled non-durable                                                                       |
 | 2026-12-10 | Fixed the documentation-link job's missing pnpm setup                                                    | `.github/workflows/ci.yml`                                                                                         | pnpm installed before setup-node cache; actionlint clean; CI run `48547976361` passed all 12 jobs on `dcefb3e`                                                                |
+| 2026-12-10 | Fixed release-bundle Babel resolution                                                                    | `apps/mobile/package.json`, `pnpm-lock.yaml`                                                                       | `babel-preset-expo@10.0.2` linked directly; Android embed bundle 3.3 MB / 27 assets; build 5 confirmed bundling passed                                                        |
+| 2026-12-10 | Diagnosed EAS build 5 SQLite download failure                                                            | `/tmp/opencode/eas-gradle-5.txt`                                                                                   | `:expo-sqlite:downloadSQLite` failed with `SocketException: Network is unreachable` reaching `sqlite.org`                                                                     |
+| 2026-12-10 | Forced IPv4 for Gradle dependency downloads                                                              | `apps/mobile/eas.json`                                                                                             | `JAVA_TOOL_OPTIONS`/`GRADLE_OPTS` set `preferIPv4Stack`; build 6 passed the SQLite download task                                                                              |
+| 2026-12-11 | Removed dead native MMKV dependency after EAS build 6 CMake failure                                      | `apps/mobile/package.json`, `pnpm-lock.yaml`, EAS build log `58dee355`                                             | `:react-native-mmkv:configureCMakeRelWithDebInfo[arm64-v8a]` failed; package had zero imports; removed; 22/22 tests, typecheck, lint pass; build 7 launched as versionCode 9  |
 
 ---
 
