@@ -23,6 +23,10 @@
       "distribution": "internal",
       "node": "20.18.0",
       "pnpm": "9.0.0",
+      "env": {
+        "JAVA_TOOL_OPTIONS": "-Djava.net.preferIPv4Stack=true",
+        "GRADLE_OPTS": "-Djava.net.preferIPv4Stack=true"
+      },
       "android": {
         "buildType": "apk"
       }
