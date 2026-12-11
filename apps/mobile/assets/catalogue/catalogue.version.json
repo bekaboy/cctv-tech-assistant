@@ -1,0 +1,13 @@
+{
+  "catalogue_version": "2026.12.11.1",
+  "spec_codec": "array-v1",
+  "built_at": "2026-12-11T10:05:29+00:00",
+  "counts": {
+    "camera": 30182,
+    "recorder": 4544,
+    "network": 1895,
+    "total": 36621
+  },
+  "device_count": 36621,
+  "db_bytes": 38977536
+}

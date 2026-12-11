@@ -2,433 +2,826 @@ export type Locale = 'en' | 'am';
 
 export type LocaleCopy = {
   appName: string;
-  todayTitle: string;
-  next: string;
-  currentJob: string;
-  continueSurvey: string;
-  scanEquipment: string;
-  gateLabel: string;
-  gateValue: string;
-  dueToday: string;
-  jobs: string;
-  sampleData: string;
-  sampleNote: string;
-  offlineNote: string;
-  lastSync: string;
-  notSynced: string;
-  onDevice: string;
-  waitingToSync: string;
-  synced: string;
-  needsAttention: string;
-  updated: string;
-  scope: string;
-  quoteVersion: string;
-  noJobsTitle: string;
-  noJobsBody: string;
-  createLead: string;
-  previewNotice: string;
-  visitClean: string;
-  visitCheck: string;
-  stageLead: string;
-  stageSurvey: string;
-  stageDesign: string;
-  stageQuote: string;
-  stageInstall: string;
-  stageCommission: string;
-  stageHandover: string;
-  stageMaintain: string;
-  statusComplete: string;
-  statusCurrent: string;
-  statusLocked: string;
-  jobBekele: string;
-  jobMeskel: string;
-  jobCmc: string;
-  placeBekele: string;
-  placeMeskel: string;
-  placeCmc: string;
-  tabToday: string;
-  tabJobs: string;
-  tabEquipment: string;
+  tabFind: string;
+  tabLibrary: string;
+  tabSaved: string;
   tabTools: string;
   tabMore: string;
-  localOnly: string;
-  syncNotConfigured: string;
-  nextAction: string;
-  myWork: string;
-  jobsSearchLabel: string;
-  jobsSearchPlaceholder: string;
-  jobsEmptySearch: string;
-  jobsCountLabel: string;
-  newLead: string;
-  jobTypeLabel: string;
-  jobTypeInstallation: string;
-  jobTypeSurvey: string;
-  jobTypeService: string;
-  jobTypeMaintenance: string;
-  stageWord: string;
-  overview: string;
-  gateChecklist: string;
-  activity: string;
-  noActivity: string;
-  customer: string;
-  site: string;
-  assignee: string;
-  created: string;
-  moveToSurvey: string;
-  moving: string;
-  gateLockedTitle: string;
-  gateMissing: string;
-  gateLockedBody: string;
-  localOnlyJobNote: string;
+
   back: string;
-  activityCreated: string;
-  activityStage: string;
-  reference: string;
-  openJobA11y: string;
-  newLeadTitle: string;
-  customerSection: string;
-  customerName: string;
-  customerPhone: string;
-  siteSection: string;
-  siteName: string;
-  siteAddress: string;
-  assignmentSection: string;
-  assigneeLabel: string;
-  consentLabel: string;
-  scopeLabel: string;
-  scopePlaceholder: string;
-  createLeadAction: string;
-  fieldRequired: string;
-  nameTooShort: string;
-  consentRequired: string;
-  saveFailed: string;
-  saving: string;
-  equipmentTitle: string;
-  equipmentLockedTitle: string;
-  equipmentLockedBody: string;
-  equipmentDeferred: string;
-  toolsTitle: string;
-  toolsLockedBody: string;
-  toolsCoverage: string;
-  toolsSizing: string;
-  toolsQuote: string;
-  toolsReports: string;
-  notAvailable: string;
-  moreTitle: string;
-  languageLabel: string;
-  storageLabel: string;
-  storageBody: string;
-  buildLabel: string;
-  buildValue: string;
-  dataSafetyLabel: string;
-  dataSafetyBody: string;
-  webPreviewNote: string;
-  gateCustomer: string;
-  gateSite: string;
-  gateConsent: string;
-  gateAssignee: string;
-  gateSurveyTemplate: string;
-  gateSitePhoto: string;
-  gateServiceNotes: string;
-  gateUnknowns: string;
-  openJob: string;
-  gateLockedLaterBody: string;
-  jobMissing: string;
+  close: string;
+  clear: string;
+  cancel: string;
+  retry: string;
   loading: string;
   loadFailed: string;
-  retry: string;
-  advanceFailed: string;
-  formErrors: string;
-  jobCountOne: string;
+  notFound: string;
+  unknown: string;
+
+  search: string;
+  scan: string;
+  save: string;
+  saved: string;
+  remove: string;
+  viewAll: string;
+  showMore: string;
+  showLess: string;
+  results: string;
+  devices: string;
+  brands: string;
+  source: string;
+  sources: string;
+  officialLink: string;
+  officialLinks: string;
+  openLink: string;
+
+  kindCamera: string;
+  kindRecorder: string;
+  kindNetwork: string;
+  cameras: string;
+  recorders: string;
+  networkDevices: string;
+  allDevices: string;
+
+  findTitle: string;
+  findIntro: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  scanLabel: string;
+  scanHint: string;
+  browseByType: string;
+  browseByTypeBody: string;
+  recentlyViewed: string;
+  noRecents: string;
+  savedShortcut: string;
+  noSavedShortcut: string;
+  noResultsTitle: string;
+  noResultsBody: string;
+  searchOfflineNote: string;
+  searchExamples: string;
+  exampleQueryOne: string;
+  exampleQueryTwo: string;
+  exampleQueryThree: string;
+  searchFailed: string;
+
+  libraryTitle: string;
+  libraryIntro: string;
+  catalogueCoverage: string;
+  browseByCategory: string;
+  topBrands: string;
+  librarySourceNote: string;
+  browseKind: string;
+  browseBrand: string;
+  browseEmpty: string;
+  browseEmptyBody: string;
+  browseLoading: string;
+  browseLoadMore: string;
+  browseShowing: string;
+
+  deviceTitle: string;
+  deviceNotFound: string;
+  technicalSpecs: string;
+  noSpecifications: string;
+  noSpecificationsBody: string;
+  specificationCoverage: string;
+  sourceClaimsNote: string;
+  compatibility: string;
+  noCompatibility: string;
+  noCompatibilityBody: string;
+  compatibilityNote: string;
+  aliases: string;
+  alsoKnownAs: string;
+  lifecycle: string;
+  releaseYear: string;
+  endSale: string;
+  endSupport: string;
+  lastVerified: string;
+  dataset: string;
+  primarySource: string;
+  sourceCount: string;
+  saveDevice: string;
+  removeDevice: string;
+  wiringForDevice: string;
+  openWiring: string;
+  linksOpenNote: string;
+  noLinks: string;
+  noLinksBody: string;
+  missingFields: string;
+  missingFieldsBody: string;
+  specificationsUnknown: string;
+  sourceClaimShort: string;
+
+  guidesTitle: string;
+  guidesIntro: string;
+  guideRead: string;
+  guideSourcesNote: string;
+  guideNotFound: string;
+  guideCategoryInstallation: string;
+  guideCategoryField: string;
+  guideCategoryNetwork: string;
+  guideCategoryReference: string;
+  guideCategorySafety: string;
+
+  wiringTitle: string;
+  wiringIntro: string;
+  wiringSafety: string;
+  wiringSafetyBody: string;
+  wiringCheckLabel: string;
+  wiringPoePlate: string;
+  wiringAnalogPlate: string;
+  wiringNetworkPlate: string;
+  wiringPoeCaption: string;
+  wiringAnalogCaption: string;
+  wiringNetworkCaption: string;
+  wiringOpenGuide: string;
+  wiringLegendPower: string;
+  wiringLegendData: string;
+
+  toolsTitle: string;
+  toolsIntro: string;
+  toolPoe: string;
+  toolPoeBody: string;
+  toolStorage: string;
+  toolStorageBody: string;
+  toolSubnet: string;
+  toolSubnetBody: string;
+  toolWiring: string;
+  toolWiringBody: string;
+  toolGuides: string;
+  toolGuidesBody: string;
+
+  calculate: string;
+  reset: string;
+  result: string;
+  poeBudgetLabel: string;
+  poeLoadLabel: string;
+  poeCountLabel: string;
+  poeTotal: string;
+  poeHeadroom: string;
+  poeUtilisation: string;
+  poeOverBudget: string;
+  poeWithinBudget: string;
+  poeAssumption: string;
+  poeInvalid: string;
+
+  storageBitrate: string;
+  storageCameras: string;
+  storageDays: string;
+  storageHours: string;
+  storageTotal: string;
+  storageHeadroom: string;
+  storageAssumption: string;
+  storageInvalid: string;
+
+  subnetAddress: string;
+  subnetPrefix: string;
+  subnetNetwork: string;
+  subnetBroadcast: string;
+  subnetFirst: string;
+  subnetLast: string;
+  subnetHosts: string;
+  subnetInvalid: string;
+  subnetNote: string;
+
+  scanTitle: string;
+  scanIntro: string;
+  scanPermissionTitle: string;
+  scanPermissionBody: string;
+  scanAllow: string;
+  scanUnavailable: string;
+  scanUnavailableBody: string;
+  scanFrameHint: string;
+  scanFormats: string;
+  scanManualLabel: string;
+  scanManualPlaceholder: string;
+  scanAction: string;
+  scanNoCandidatesTitle: string;
+  scanNoCandidatesBody: string;
+  scanResultTitle: string;
+  scanAgain: string;
+  scanTorchOn: string;
+  scanTorchOff: string;
+  scanCodeLabel: string;
+  scanSearchCode: string;
+  scanPrivacy: string;
+  scanWebNote: string;
+  scanPermissionDenied: string;
+  scanLooking: string;
+
+  savedTitle: string;
+  savedIntro: string;
+  savedEmptyTitle: string;
+  savedEmptyBody: string;
+  savedBrowse: string;
+  recentsTitle: string;
+  recentsEmpty: string;
+  savedOnDevice: string;
+
+  moreTitle: string;
+  moreIntro: string;
+  languageLabel: string;
+  languageBody: string;
+  english: string;
+  amharic: string;
+  catalogueSection: string;
+  catalogueVersionLabel: string;
+  catalogueBuiltLabel: string;
+  catalogueDevicesLabel: string;
+  catalogueBrandsLabel: string;
+  catalogueSchemaLabel: string;
+  dataSection: string;
+  dataBody: string;
+  dataCredentials: string;
+  dataPrices: string;
+  dataSources: string;
+  sourcesSection: string;
+  sourcesBody: string;
+  viewSources: string;
+  aboutSection: string;
+  aboutBody: string;
+  aboutLicence: string;
+  webPreviewNote: string;
+  translationNote: string;
+  catalogueWarning: string;
+  openSourceLicences: string;
+
+  sourcesTitle: string;
+  sourcesIntro: string;
+  bundled: string;
+  linkOnly: string;
+  licence: string;
+  attribution: string;
+  sourceNote: string;
+  noSources: string;
+  openSource: string;
+  sourceBundledBody: string;
+  sourceLinkOnlyBody: string;
+  sourceCountLabel: string;
+
+  statusAvailable: string;
+  statusAnnounced: string;
+  statusDiscontinued: string;
+
+  compatSourceClaim: string;
+  compatDocumented: string;
+  compatLikely: string;
+  compatLimitation: string;
+  compatInsufficient: string;
 };
 
 const en: LocaleCopy = {
-  appName: 'CCTV Technician Assistant',
-  todayTitle: 'Today',
-  next: 'Next',
-  currentJob: 'Current job',
-  continueSurvey: 'Continue survey',
-  scanEquipment: 'Scan equipment',
-  gateLabel: 'Next required',
-  gateValue: 'Record room risks and camera positions',
-  dueToday: 'Scheduled today',
-  jobs: 'Jobs',
-  sampleData: 'Sample data',
-  sampleNote: 'Reference screen for Piece 0. Values are sample data, not a live job.',
-  offlineNote: 'Works offline. Changes stay on this device; sync is not configured.',
-  lastSync: 'Last sync',
-  notSynced: 'Not synced yet',
-  onDevice: 'On this device',
-  waitingToSync: 'waiting to sync',
-  synced: 'Synced',
-  needsAttention: 'Needs attention',
-  updated: 'Updated',
-  scope: '6 cameras · 1 recorder',
-  quoteVersion: 'Quote v2',
-  noJobsTitle: 'No jobs on this device',
-  noJobsBody: 'A lead appears here after it is created or assigned to you.',
-  createLead: 'Create a lead',
-  previewNotice: 'Piece 0 preview. This action connects in a later build piece.',
-  visitClean: 'Quarterly camera clean',
-  visitCheck: 'Recording and retention check',
-  stageLead: 'Lead',
-  stageSurvey: 'Survey',
-  stageDesign: 'Design',
-  stageQuote: 'Quote',
-  stageInstall: 'Install',
-  stageCommission: 'Commission',
-  stageHandover: 'Handover',
-  stageMaintain: 'Maintain',
-  statusComplete: 'Complete',
-  statusCurrent: 'Current',
-  statusLocked: 'Locked',
-  jobBekele: 'Bekele Residence',
-  jobMeskel: 'Meskel Square Retail',
-  jobCmc: 'CMC Office Block',
-  placeBekele: 'Bekele Residence, Bole',
-  placeMeskel: 'Meskel Square Retail, Kirkos',
-  placeCmc: 'CMC Office Block, Yeka',
-  tabToday: 'Today',
-  tabJobs: 'Jobs',
-  tabEquipment: 'Equipment',
+  appName: 'CCTV Device Library',
+  tabFind: 'Find',
+  tabLibrary: 'Library',
+  tabSaved: 'Saved',
   tabTools: 'Tools',
   tabMore: 'More',
-  localOnly: 'Local only',
-  syncNotConfigured: 'Sync not configured',
-  nextAction: 'Next action',
-  myWork: 'My work',
-  jobsSearchLabel: 'Search jobs',
-  jobsSearchPlaceholder: 'Reference, customer, or site',
-  jobsEmptySearch: 'No jobs match this search.',
-  jobsCountLabel: 'jobs on this device',
-  newLead: 'New lead',
-  jobTypeLabel: 'Job type',
-  jobTypeInstallation: 'Installation',
-  jobTypeSurvey: 'Survey',
-  jobTypeService: 'Service',
-  jobTypeMaintenance: 'Maintenance',
-  stageWord: 'Stage',
-  overview: 'Overview',
-  gateChecklist: 'Required before moving on',
-  activity: 'Activity',
-  noActivity: 'No stage changes yet.',
-  customer: 'Customer',
-  site: 'Site',
-  assignee: 'Assignee',
-  created: 'Created',
-  moveToSurvey: 'Move to survey',
-  moving: 'Moving…',
-  gateLockedTitle: 'Next stage is locked',
-  gateMissing: 'Missing evidence',
-  gateLockedBody: 'Survey capture is not built yet, so this job cannot move past Survey.',
-  localOnlyJobNote:
-    'Saved on this device only. Sync is not configured, so this is not a server record.',
+
   back: 'Back',
-  activityCreated: 'Lead created',
-  activityStage: 'Stage changed',
-  reference: 'Reference',
-  openJobA11y: 'Open job',
-  newLeadTitle: 'New lead',
-  customerSection: 'Customer',
-  customerName: 'Customer name',
-  customerPhone: 'Phone',
-  siteSection: 'Site',
-  siteName: 'Site name',
-  siteAddress: 'Address',
-  assignmentSection: 'Assignment',
-  assigneeLabel: 'Assigned technician',
-  consentLabel: 'Customer consents to recording job details',
-  scopeLabel: 'Scope note',
-  scopePlaceholder: 'Cameras, recorder, rooms, known constraints',
-  createLeadAction: 'Create lead',
-  fieldRequired: 'Required',
-  nameTooShort: 'Enter at least 2 characters.',
-  consentRequired: 'Consent is required to record a job.',
-  saveFailed: 'Could not save on this device. Try again.',
-  saving: 'Saving…',
-  equipmentTitle: 'Equipment',
-  equipmentLockedTitle: 'Equipment import is not open',
-  equipmentLockedBody:
-    'The catalogue stays empty until source verification and approval are complete.',
-  equipmentDeferred: 'No camera, recorder, or cable records are available in this build.',
-  toolsTitle: 'Tools',
-  toolsLockedBody:
-    'Coverage, sizing, quote, and report tools arrive after the survey model exists.',
-  toolsCoverage: 'Coverage planning',
-  toolsSizing: 'Storage sizing',
-  toolsQuote: 'Quote builder',
-  toolsReports: 'Reports',
-  notAvailable: 'Not available',
-  moreTitle: 'More',
-  languageLabel: 'Language',
-  storageLabel: 'Storage',
-  storageBody:
-    'Android is built to use a local SQLite database; that path is not yet verified on a device. This web preview keeps jobs in memory only and loses them on reload.',
-  buildLabel: 'Build',
-  buildValue: 'Local pilot 0.0.0',
-  dataSafetyLabel: 'Data handling',
-  dataSafetyBody: 'Do not enter real customer data until privacy review is complete.',
-  webPreviewNote: 'Web preview: local memory only.',
-  gateCustomer: 'Customer identified',
-  gateSite: 'Site identified',
-  gateConsent: 'Consent recorded',
-  gateAssignee: 'Assignee set',
-  gateSurveyTemplate: 'Survey template completed',
-  gateSitePhoto: 'Site photos captured',
-  gateServiceNotes: 'Service and retention notes',
-  gateUnknowns: 'Unknowns recorded',
-  openJob: 'Open job',
-  gateLockedLaterBody: 'Capture, design, quote, install, and later stages are not built yet.',
-  jobMissing: 'Job not found on this device.',
-  loading: 'Loading…',
-  loadFailed: 'Could not open the local job store.',
+  close: 'Close',
+  clear: 'Clear',
+  cancel: 'Cancel',
   retry: 'Try again',
-  advanceFailed: 'Could not move this job. Reload the job and try again.',
-  formErrors: 'Check the highlighted fields.',
-  jobCountOne: 'job on this device',
+  loading: 'Loading',
+  loadFailed: 'The catalogue could not be opened on this device.',
+  notFound: 'Not found',
+  unknown: 'Unknown',
+
+  search: 'Search',
+  scan: 'Scan',
+  save: 'Save',
+  saved: 'Saved',
+  remove: 'Remove',
+  viewAll: 'View all',
+  showMore: 'Show more',
+  showLess: 'Show less',
+  results: 'results',
+  devices: 'devices',
+  brands: 'brands',
+  source: 'Source',
+  sources: 'Sources',
+  officialLink: 'Official link',
+  officialLinks: 'Official links',
+  openLink: 'Open link',
+
+  kindCamera: 'Camera',
+  kindRecorder: 'Recorder',
+  kindNetwork: 'Network device',
+  cameras: 'Cameras',
+  recorders: 'Recorders',
+  networkDevices: 'Network devices',
+  allDevices: 'All devices',
+
+  findTitle: 'Find a device',
+  findIntro: 'Search the offline catalogue by brand, model, or device type.',
+  searchLabel: 'Search devices',
+  searchPlaceholder: 'Brand or model, for example DS-2CD2143',
+  scanLabel: 'Scan model label',
+  scanHint: 'Read a QR or barcode on the device or box',
+  browseByType: 'Browse by type',
+  browseByTypeBody: 'Open a category and narrow it by brand.',
+  recentlyViewed: 'Recently viewed',
+  noRecents: 'Devices you open appear here.',
+  savedShortcut: 'Saved devices',
+  noSavedShortcut: 'Save devices to keep them here.',
+  noResultsTitle: 'No matching device',
+  noResultsBody:
+    'Try a shorter model, another brand, or browse a category. Unknown devices stay unknown; no specifications are guessed.',
+  searchOfflineNote: 'Search works without a connection.',
+  searchExamples: 'Examples',
+  exampleQueryOne: 'Hikvision dome',
+  exampleQueryTwo: 'PoE switch',
+  exampleQueryThree: '4 channel NVR',
+  searchFailed: 'Search could not run. Try again.',
+
+  libraryTitle: 'Library',
+  libraryIntro: 'Device records, categories, and brands in the bundled catalogue.',
+  catalogueCoverage: 'Catalogue coverage',
+  browseByCategory: 'Browse by category',
+  topBrands: 'Top brands',
+  librarySourceNote:
+    'Built from CC0 public datasets. Manufacturer photos and manuals are linked, never copied into the app.',
+  browseKind: 'Browse',
+  browseBrand: 'Brand',
+  browseEmpty: 'No devices in this view',
+  browseEmptyBody: 'Choose another category or brand, or search by model.',
+  browseLoading: 'Loading devices',
+  browseLoadMore: 'Load more',
+  browseShowing: 'Showing',
+
+  deviceTitle: 'Device',
+  deviceNotFound: 'This device is not in the bundled catalogue.',
+  technicalSpecs: 'Technical specifications',
+  noSpecifications: 'No specifications listed',
+  noSpecificationsBody:
+    'The source does not list usable specifications for this record. Nothing is filled in by the app.',
+  specificationCoverage: 'Specification coverage',
+  sourceClaimsNote: 'Specifications are source claims, not field measurements.',
+  compatibility: 'Compatibility',
+  noCompatibility: 'No compatibility claims',
+  noCompatibilityBody:
+    'This record has no source-backed compatibility statement. Test the combination before relying on it.',
+  compatibilityNote:
+    'Compatibility is shown only when a source states it. A missing row means unknown, not incompatible.',
+  aliases: 'Aliases',
+  alsoKnownAs: 'Also known as',
+  lifecycle: 'Lifecycle',
+  releaseYear: 'Release year',
+  endSale: 'End of sale',
+  endSupport: 'End of support',
+  lastVerified: 'Last source check',
+  dataset: 'Dataset',
+  primarySource: 'Primary source',
+  sourceCount: 'Source count',
+  saveDevice: 'Save device',
+  removeDevice: 'Remove from saved',
+  wiringForDevice: 'Wiring reference',
+  openWiring: 'Open wiring reference',
+  linksOpenNote: 'Official links open outside the app.',
+  noLinks: 'No official links',
+  noLinksBody: 'The source does not provide a usable official link for this record.',
+  missingFields: 'Not listed',
+  missingFieldsBody: 'Fields the source does not state are left blank.',
+  specificationsUnknown: 'Specification fields the source does not state are shown as not listed.',
+  sourceClaimShort: 'Source claim',
+
+  guidesTitle: 'Field guides',
+  guidesIntro: 'Short guides written for this app. Official manuals stay with their manufacturers.',
+  guideRead: 'Read guide',
+  guideSourcesNote: 'These guides are authored reference notes, not manufacturer manuals.',
+  guideNotFound: 'This guide is not in the bundled catalogue.',
+  guideCategoryInstallation: 'Installation',
+  guideCategoryField: 'Field work',
+  guideCategoryNetwork: 'Network',
+  guideCategoryReference: 'Reference',
+  guideCategorySafety: 'Safety',
+
+  wiringTitle: 'Wiring reference',
+  wiringIntro:
+    'Common low-voltage layouts. Confirm every pinout on the device label or official manual before connecting power.',
+  wiringSafety: 'Safety',
+  wiringSafetyBody:
+    'Work dead where possible. Confirm polarity, supply rating, and cable voltage drop. Do not connect mains wiring unless you are qualified to do so.',
+  wiringCheckLabel: 'Check before power',
+  wiringPoePlate: 'PoE camera run',
+  wiringAnalogPlate: 'Analog camera and DVR',
+  wiringNetworkPlate: 'Recorder, switch, and router',
+  wiringPoeCaption: 'Camera data and power share one Ethernet cable from a PoE switch or injector.',
+  wiringAnalogCaption: 'Video arrives on coax. Power arrives on a separate low-voltage pair.',
+  wiringNetworkCaption: 'Cameras and recorder share the switch. The router stays on the network edge.',
+  wiringOpenGuide: 'Read the wiring guide',
+  wiringLegendPower: 'Power',
+  wiringLegendData: 'Data',
+
+  toolsTitle: 'Tools',
+  toolsIntro: 'Calculators and references for common field checks.',
+  toolPoe: 'PoE budget',
+  toolPoeBody: 'Compare camera load with switch or injector budget.',
+  toolStorage: 'Storage estimate',
+  toolStorageBody: 'Estimate recorder disk size from bitrate and retention.',
+  toolSubnet: 'IPv4 subnet',
+  toolSubnetBody: 'Find the network, host range, and broadcast address.',
+  toolWiring: 'Wiring reference',
+  toolWiringBody: 'PoE, analog, and network connection plates.',
+  toolGuides: 'Field guides',
+  toolGuidesBody: 'Installation, network, and safety notes.',
+
+  calculate: 'Calculate',
+  reset: 'Reset',
+  result: 'Result',
+  poeBudgetLabel: 'Switch or injector budget (W)',
+  poeLoadLabel: 'Load per device (W)',
+  poeCountLabel: 'Device count',
+  poeTotal: 'Total load',
+  poeHeadroom: 'Headroom',
+  poeUtilisation: 'Budget used',
+  poeOverBudget: 'Over budget',
+  poeWithinBudget: 'Within budget',
+  poeAssumption: 'Use the rated PoE budget, not the power supply size. Long cable runs lose power.',
+  poeInvalid: 'Enter a positive budget and count, and a load of zero or more.',
+
+  storageBitrate: 'Bitrate per camera (Mbps)',
+  storageCameras: 'Camera count',
+  storageDays: 'Retention (days)',
+  storageHours: 'Recording hours per day',
+  storageTotal: 'Estimated storage',
+  storageHeadroom: 'With 10 percent headroom',
+  storageAssumption:
+    'Decimal terabytes, continuous recording. Motion recording, audio, and recorder overhead are not modelled.',
+  storageInvalid: 'Enter positive values and at most 24 hours per day.',
+
+  subnetAddress: 'IPv4 address',
+  subnetPrefix: 'Prefix length',
+  subnetNetwork: 'Network',
+  subnetBroadcast: 'Broadcast',
+  subnetFirst: 'First host',
+  subnetLast: 'Last host',
+  subnetHosts: 'Usable hosts',
+  subnetInvalid: 'Enter a valid IPv4 address and a prefix from 0 to 32.',
+  subnetNote: 'This is arithmetic only. It does not scan, ping, or change any device.',
+
+  scanTitle: 'Scan a label',
+  scanIntro: 'Read a QR or barcode on the device or its box. The code is used only as local search text.',
+  scanPermissionTitle: 'Camera permission',
+  scanPermissionBody: 'The camera is used to read a printed code. No photo is stored or uploaded.',
+  scanAllow: 'Allow camera',
+  scanUnavailable: 'Camera unavailable',
+  scanUnavailableBody: 'No usable camera was found. Enter the code or model below instead.',
+  scanFrameHint: 'Place the code inside the frame',
+  scanFormats: 'QR, EAN, Code 128, and Code 39',
+  scanManualLabel: 'Code or model',
+  scanManualPlaceholder: 'Enter printed code or model',
+  scanAction: 'Search this code',
+  scanNoCandidatesTitle: 'No model in this code',
+  scanNoCandidatesBody: 'The code did not contain a model-like string. Search the printed text or type the model.',
+  scanResultTitle: 'Catalogue matches',
+  scanAgain: 'Scan again',
+  scanTorchOn: 'Turn torch on',
+  scanTorchOff: 'Turn torch off',
+  scanCodeLabel: 'Scanned code',
+  scanSearchCode: 'Search scanned code',
+  scanPrivacy: 'Codes stay on this device. URLs in a code are never opened.',
+  scanWebNote: 'Camera scanning depends on the browser and a secure connection.',
+  scanPermissionDenied: 'Camera permission was denied. Enter the code or model below.',
+  scanLooking: 'Looking for a code',
+
+  savedTitle: 'Saved',
+  savedIntro: 'Devices you keep for field work, stored on this device.',
+  savedEmptyTitle: 'Nothing saved yet',
+  savedEmptyBody: 'Open a device and save it to keep its specifications close.',
+  savedBrowse: 'Browse the catalogue',
+  recentsTitle: 'Recently viewed',
+  recentsEmpty: 'Viewed devices appear here.',
+  savedOnDevice: 'Saved on this device only. No account or sync.',
+
+  moreTitle: 'More',
+  moreIntro: 'Language, catalogue details, sources, and data handling.',
+  languageLabel: 'Language',
+  languageBody: 'Interface language. Model numbers and standards stay as written.',
+  english: 'English',
+  amharic: 'አማርኛ',
+  catalogueSection: 'Catalogue',
+  catalogueVersionLabel: 'Catalogue version',
+  catalogueBuiltLabel: 'Built',
+  catalogueDevicesLabel: 'Devices',
+  catalogueBrandsLabel: 'Brands',
+  catalogueSchemaLabel: 'Format',
+  dataSection: 'Data handling',
+  dataBody:
+    'The catalogue is read-only and bundled with the app. Saved devices and recent views stay on this device.',
+  dataCredentials: 'No camera credentials, default passwords, or network scanning.',
+  dataPrices: 'No prices or stock data. The app does not invent either.',
+  dataSources: 'Specifications and compatibility are source claims, not measurements.',
+  sourcesSection: 'Sources and licences',
+  sourcesBody: 'See the bundled datasets and the sources kept as links.',
+  viewSources: 'View sources',
+  aboutSection: 'About',
+  aboutBody: 'An offline device library for CCTV and network technicians working in the field.',
+  aboutLicence: 'Bundled datasets are CC0. Original drawings and guides are part of this app.',
+  webPreviewNote: 'Web preview uses a representative sample, not the full catalogue.',
+  translationNote: 'Amharic technical review is pending. Model identifiers stay in Latin script.',
+  catalogueWarning: 'Specifications are source claims, not field measurements.',
+  openSourceLicences: 'Source and licence details',
+
+  sourcesTitle: 'Sources',
+  sourcesIntro: 'Bundled data is listed with its licence. Link-only sources are not copied into the app.',
+  bundled: 'Bundled',
+  linkOnly: 'Link only',
+  licence: 'Licence',
+  attribution: 'Attribution',
+  sourceNote: 'Note',
+  noSources: 'No sources are listed.',
+  openSource: 'Open source page',
+  sourceBundledBody: 'Bundled data used to build the offline catalogue.',
+  sourceLinkOnlyBody: 'Reference source kept as a link. Its content is not bundled.',
+  sourceCountLabel: 'sources',
+
+  statusAvailable: 'Available',
+  statusAnnounced: 'Announced',
+  statusDiscontinued: 'Discontinued',
+
+  compatSourceClaim: 'Source claim',
+  compatDocumented: 'Documented compatible',
+  compatLikely: 'Likely compatible, test required',
+  compatLimitation: 'Known limitation',
+  compatInsufficient: 'Insufficient data',
 };
 
 const am: LocaleCopy = {
-  appName: 'የሲሲቲቪ ቴክኒሻን አጋዥ',
-  todayTitle: 'ዛሬ',
-  next: 'ቀጣይ',
-  currentJob: 'የአሁኑ ሥራ',
-  continueSurvey: 'ምርመራውን ይቀጥሉ',
-  scanEquipment: 'መሣሪያ ይቃኙ',
-  gateLabel: 'የሚያስፈልገው',
-  gateValue: 'የክፍል አደጋዎችንና የካሜራ ቦታዎችን ይመዝግቡ',
-  dueToday: 'ዛሬ የተያዙ',
-  jobs: 'ሥራዎች',
-  sampleData: 'የናሙና ውሂብ',
-  sampleNote: 'የ Piece 0 መነሻ ገጽ። እሴቶቹ የናሙና ውሂብ ናቸው፣ ንቁ ሥራ አይደሉም።',
-  offlineNote: 'ያለ ኢንተርኔት ይሰራል። ለውጦች በዚህ መሣሪያ ላይ ይቆያሉ፤ ማመሳሰል አልተዘጋጀም።',
-  lastSync: 'መጨረሻ የተመሳሰለ',
-  notSynced: 'እስካሁን አልተመሳሰለም',
-  onDevice: 'በዚህ መሣሪያ ላይ',
-  waitingToSync: 'ለማመሳሰል በመጠበቅ',
-  synced: 'ተመሳስሏል',
-  needsAttention: 'ትኩረት ይፈልጋል',
-  updated: 'ተዘምኗል',
-  scope: '6 ካሜራዎች · 1 መቅጃ',
-  quoteVersion: 'የዋጋ ማቅረቢያ v2',
-  noJobsTitle: 'በዚህ መሣሪያ ላይ ሥራ የለም',
-  noJobsBody: 'መስክ ሥራ ሲፈጠር ወይም ሲመደብ እዚህ ይታያል።',
-  createLead: 'አዲስ ጥያቄ ይፍጠሩ',
-  previewNotice: 'የ Piece 0 ቅድመ እይታ። ይህ ተግባር በቀጣይ የግንባታ ክፍል ይገናኛል።',
-  visitClean: 'የሩብ ዓመት የካሜራ ጽዳት',
-  visitCheck: 'የቀረጻና የማከማቻ ማጣራት',
-  stageLead: 'የመጀመሪያ ጥያቄ',
-  stageSurvey: 'የጣቢያ ምርመራ',
-  stageDesign: 'ንድፍ',
-  stageQuote: 'የዋጋ ማቅረቢያ',
-  stageInstall: 'መትከል',
-  stageCommission: 'ሙከራና ማረጋገጫ',
-  stageHandover: 'ማስረከብ',
-  stageMaintain: 'ጥገና',
-  statusComplete: 'ተጠናቅቋል',
-  statusCurrent: 'የአሁኑ',
-  statusLocked: 'ተቆልፏል',
-  jobBekele: 'የበቀለ መኖሪያ ቤት',
-  jobMeskel: 'የመስቀል አደባባይ መደብር',
-  jobCmc: 'የሲኤምሲ ጽሕፈት ቤት',
-  placeBekele: 'የበቀለ መኖሪያ ቤት፣ ቦሌ',
-  placeMeskel: 'የመስቀል አደባባይ መደብር፣ ቂርቆስ',
-  placeCmc: 'የሲኤምሲ ጽሕፈት ቤት፣ የካ',
-  tabToday: 'ዛሬ',
-  tabJobs: 'ሥራ',
-  tabEquipment: 'እቃ',
+  appName: 'የሲሲቲቪ መሣሪያ ቤተ-መጽሐፍት',
+  tabFind: 'ፈልግ',
+  tabLibrary: 'ማውጫ',
+  tabSaved: 'የተቀመጡ',
   tabTools: 'መሣሪያ',
-  tabMore: 'ሌላ',
-  localOnly: 'በአካባቢ ብቻ',
-  syncNotConfigured: 'ማመሳሰል አልተዘጋጀም',
-  nextAction: 'ቀጣይ እርምጃ',
-  myWork: 'የእኔ ሥራ',
-  jobsSearchLabel: 'ሥራዎችን ይፈልጉ',
-  jobsSearchPlaceholder: 'ማጣቀሻ፣ ደንበኛ ወይም ጣቢያ',
-  jobsEmptySearch: 'ከዚህ ፍለጋ ጋር የሚዛመድ ሥራ የለም።',
-  jobsCountLabel: 'ሥራዎች በዚህ መሣሪያ ላይ',
-  newLead: 'አዲስ ጥያቄ',
-  jobTypeLabel: 'የሥራ ዓይነት',
-  jobTypeInstallation: 'መትከል',
-  jobTypeSurvey: 'ምርመራ',
-  jobTypeService: 'አገልግሎት',
-  jobTypeMaintenance: 'ጥገና',
-  stageWord: 'ደረጃ',
-  overview: 'አጠቃላይ መግለጫ',
-  gateChecklist: 'ከመቀጠል በፊት የሚያስፈልግ',
-  activity: 'እንቅስቃሴ',
-  noActivity: 'እስካሁን የደረጃ ለውጥ የለም።',
-  customer: 'ደንበኛ',
-  site: 'ጣቢያ',
-  assignee: 'ተመዳቢ',
-  created: 'ተፈጥሯል',
-  moveToSurvey: 'ወደ ምርመራ ያሸጋግሩ',
-  moving: 'በመሸጋገር ላይ…',
-  gateLockedTitle: 'ቀጣዩ ደረጃ ተቆልፏል',
-  gateMissing: 'የጎደለ ማስረጃ',
-  gateLockedBody: 'የምርመራ መዝገብ እስካሁን አልተገነባም፣ ስለዚህ ይህ ሥራ ከምርመራ ማለፍ አይችልም።',
-  localOnlyJobNote: 'በዚህ መሣሪያ ላይ ብቻ ተቀምጧል። ማመሳሰል አልተዘጋጀም፣ ስለዚህ ይህ የአገልጋይ መዝገብ አይደለም።',
+  tabMore: 'ተጨማሪ',
+
   back: 'ተመለስ',
-  activityCreated: 'ጥያቄ ተፈጥሯል',
-  activityStage: 'ደረጃ ተቀይሯል',
-  reference: 'ማጣቀሻ',
-  openJobA11y: 'ሥራውን ይክፈቱ',
-  newLeadTitle: 'አዲስ ጥያቄ',
-  customerSection: 'ደንበኛ',
-  customerName: 'የደንበኛ ስም',
-  customerPhone: 'ስልክ',
-  siteSection: 'ጣቢያ',
-  siteName: 'የጣቢያ ስም',
-  siteAddress: 'አድራሻ',
-  assignmentSection: 'ምደባ',
-  assigneeLabel: 'የተመደበ ቴክኒሻን',
-  consentLabel: 'ደንበኛው የሥራ ዝርዝሮችን ለመመዝገብ ተስማምቷል',
-  scopeLabel: 'የሥራ ስፋት ማስታወሻ',
-  scopePlaceholder: 'ካሜራዎች፣ መቅጃ፣ ክፍሎች፣ የታወቁ ገደቦች',
-  createLeadAction: 'ጥያቄ ፍጠሩ',
-  fieldRequired: 'ያስፈልጋል',
-  nameTooShort: 'ቢያንስ 2 ፊደሎችን ያስገቡ።',
-  consentRequired: 'ሥራ ለመመዝገብ ፈቃድ ያስፈልጋል።',
-  saveFailed: 'በዚህ መሣሪያ ላይ ማስቀመጥ አልተቻለም። እንደገና ይሞክሩ።',
-  saving: 'በማስቀመጥ ላይ…',
-  equipmentTitle: 'እቃዎች',
-  equipmentLockedTitle: 'የእቃ ማስገባት አልተከፈተም',
-  equipmentLockedBody: 'ምንጩ እስኪረጋገጥና እስኪፈቀድ ድረስ ካታሎጉ ባዶ ሆኖ ይቆያል።',
-  equipmentDeferred: 'በዚህ ግንባታ ውስጥ የካሜራ፣ የመቅጃ ወይም የገመድ መዝገቦች የሉም።',
-  toolsTitle: 'መሣሪያዎች',
-  toolsLockedBody: 'የሽፋን፣ የመጠን፣ የዋጋና የሪፖርት መሣሪያዎች ከምርመራ ሞዴል በኋላ ይመጣሉ።',
-  toolsCoverage: 'የሽፋን ዕቅድ',
-  toolsSizing: 'የማከማቻ መጠን',
-  toolsQuote: 'የዋጋ አዘጋጅ',
-  toolsReports: 'ሪፖርቶች',
-  notAvailable: 'አይገኝም',
-  moreTitle: 'ተጨማሪ',
-  languageLabel: 'ቋንቋ',
-  storageLabel: 'ማከማቻ',
-  storageBody:
-    'Android ለአካባቢ SQLite ዳታቤዝ እንዲጠቀም ተገንብቷል፤ ይህ መንገድ በመሣሪያ ላይ እስካሁን አልተረጋገጠም። ይህ የድር ቅድመ እይታ ሥራዎችን በማህደረ ትውስታ ብቻ ይይዛል፣ ገጹ ሲከፋት ይጠፋሉ።',
-  buildLabel: 'ግንባታ',
-  buildValue: 'የአካባቢ ሙከራ 0.0.0',
-  dataSafetyLabel: 'የውሂብ አያያዝ',
-  dataSafetyBody: 'የግላዊነት ግምገማ እስኪጠናቀቅ ድረስ እውነተኛ የደንበኛ ውሂብ አያስገቡ።',
-  webPreviewNote: 'የድር ቅድመ እይታ፦ በአካባቢ ማህደረ ትውስታ ብቻ።',
-  gateCustomer: 'ደንበኛ ተለይቷል',
-  gateSite: 'ጣቢያ ተለይቷል',
-  gateConsent: 'ፈቃድ ተመዝግቧል',
-  gateAssignee: 'ተመዳቢ ተወስኗል',
-  gateSurveyTemplate: 'የምርመራ ቅጽ ተሞልቷል',
-  gateSitePhoto: 'የጣቢያ ፎቶዎች ተነስተዋል',
-  gateServiceNotes: 'የአገልግሎትና የማከማቻ ማስታወሻዎች',
-  gateUnknowns: 'ያልታወቁ ነገሮች ተመዝግበዋል',
-  openJob: 'ሥራውን ይክፈቱ',
-  gateLockedLaterBody: 'ምርመራ፣ ንድፍ፣ ዋጋ፣ መትከልና ተከታይ ደረጃዎች እስካሁን አልተገነቡም።',
-  jobMissing: 'ሥራው በዚህ መሣሪያ ላይ አልተገኘም።',
-  loading: 'በመጫን ላይ…',
-  loadFailed: 'የአካባቢውን የሥራ ማከማቻ መክፈት አልተቻለም።',
+  close: 'ዝጋ',
+  clear: 'አጽዳ',
+  cancel: 'ሰርዝ',
   retry: 'እንደገና ይሞክሩ',
-  advanceFailed: 'ይህን ሥራ ማሸጋገር አልተቻለም። ሥራውን እንደገና ይጫኑና ይሞክሩ።',
-  formErrors: 'የምልክት የተደረገባቸውን መስኮች ያስተካክሉ።',
-  jobCountOne: 'ሥራ በዚህ መሣሪያ ላይ',
+  loading: 'በመጫን ላይ',
+  loadFailed: 'ካታሎጉ በዚህ መሣሪያ ላይ ሊከፈት አልቻለም።',
+  notFound: 'አልተገኘም',
+  unknown: 'ያልታወቀ',
+
+  search: 'ፍለጋ',
+  scan: 'ቃኝ',
+  save: 'አስቀምጥ',
+  saved: 'ተቀምጧል',
+  remove: 'አስወግድ',
+  viewAll: 'ሁሉንም ይመልከቱ',
+  showMore: 'ተጨማሪ አሳይ',
+  showLess: 'ያነሰ አሳይ',
+  results: 'ውጤቶች',
+  devices: 'መሣሪያዎች',
+  brands: 'ብራንዶች',
+  source: 'ምንጭ',
+  sources: 'ምንጮች',
+  officialLink: 'ይፋዊ አገናኝ',
+  officialLinks: 'ይፋዊ አገናኞች',
+  openLink: 'አገናኙን ክፈት',
+
+  kindCamera: 'ካሜራ',
+  kindRecorder: 'መቅጃ',
+  kindNetwork: 'የኔትወርክ መሣሪያ',
+  cameras: 'ካሜራዎች',
+  recorders: 'መቅጃዎች',
+  networkDevices: 'የኔትወርክ መሣሪያዎች',
+  allDevices: 'ሁሉም መሣሪያዎች',
+
+  findTitle: 'መሣሪያ ይፈልጉ',
+  findIntro: 'ካታሎጉን በብራንድ፣ በሞዴል ወይም በመሣሪያ ዓይነት ይፈልጉ።',
+  searchLabel: 'መሣሪያዎችን ይፈልጉ',
+  searchPlaceholder: 'ብራንድ ወይም ሞዴል፣ ለምሳሌ DS-2CD2143',
+  scanLabel: 'የሞዴል መለያ ይቃኙ',
+  scanHint: 'በመሣሪያው ወይም በሳጥኑ ላይ ያለውን QR ወይም ባርኮድ ያንብቡ',
+  browseByType: 'በዓይነት ያስሱ',
+  browseByTypeBody: 'ምድብ ይክፈቱና በብራንድ ያጥብቁ።',
+  recentlyViewed: 'በቅርቡ የታዩ',
+  noRecents: 'የከፈቷቸው መሣሪያዎች እዚህ ይታያሉ።',
+  savedShortcut: 'የተቀመጡ መሣሪያዎች',
+  noSavedShortcut: 'መሣሪያዎችን አስቀምጠው እዚህ ያቆዩ።',
+  noResultsTitle: 'ተመሳሳይ መሣሪያ አልተገኘም',
+  noResultsBody:
+    'አጭር ሞዴል፣ ሌላ ብራንድ ወይም ምድብ ይሞክሩ። ያልታወቁ መሣሪያዎች ያልታወቁ ሆነው ይቆያሉ፤ ዝርዝር መረጃ አይገመትም።',
+  searchOfflineNote: 'ፍለጋው ያለ ኢንተርኔት ይሰራል።',
+  searchExamples: 'ምሳሌዎች',
+  exampleQueryOne: 'Hikvision dome',
+  exampleQueryTwo: 'PoE switch',
+  exampleQueryThree: '4 channel NVR',
+  searchFailed: 'ፍለጋው ሊሠራ አልቻለም። እንደገና ይሞክሩ።',
+
+  libraryTitle: 'ማውጫ',
+  libraryIntro: 'በተካተተው ካታሎግ ውስጥ የመሣሪያ መዝገቦች፣ ምድቦችና ብራንዶች።',
+  catalogueCoverage: 'የካታሎግ ሽፋን',
+  browseByCategory: 'በምድብ ያስሱ',
+  topBrands: 'ዋና ብራንዶች',
+  librarySourceNote:
+    'ከCC0 ይፋዊ የውሂብ ስብስቦች የተገነባ። የአምራች ፎቶዎችና መመሪያዎች በአገናኝ ብቻ ይታያሉ፣ ወደ መተግበሪያው አይቀዳም።',
+  browseKind: 'ያስሱ',
+  browseBrand: 'ብራንድ',
+  browseEmpty: 'በዚህ እይታ መሣሪያ የለም',
+  browseEmptyBody: 'ሌላ ምድብ ወይም ብራንድ ይምረጡ፣ ወይም በሞዴል ይፈልጉ።',
+  browseLoading: 'መሣሪያዎች በመጫን ላይ',
+  browseLoadMore: 'ተጨማሪ ጫን',
+  browseShowing: 'በማሳየት ላይ',
+
+  deviceTitle: 'መሣሪያ',
+  deviceNotFound: 'ይህ መሣሪያ በተካተተው ካታሎግ ውስጥ የለም።',
+  technicalSpecs: 'የቴክኒክ ዝርዝር',
+  noSpecifications: 'የተዘረዘረ ዝርዝር የለም',
+  noSpecificationsBody:
+    'ምንጩ ለዚህ መዝገብ ጠቃሚ ዝርዝር አልዘረዘረም። መተግበሪያው ምንም አይሞላም።',
+  specificationCoverage: 'የዝርዝር ሽፋን',
+  sourceClaimsNote: 'ዝርዝሩ የምንጭ መግለጫ ነው፣ የመስክ መለኪያ አይደለም።',
+  compatibility: 'ተኳሃኝነት',
+  noCompatibility: 'የተኳሃኝነት መግለጫ የለም',
+  noCompatibilityBody:
+    'ይህ መዝገብ በምንጭ የተደገፈ የተኳሃኝነት መግለጫ የለውም። ከመተማመንዎ በፊት ጥምሩን ይፈትኑ።',
+  compatibilityNote:
+    'ተኳሃኝነት የሚታየው ምንጭ ሲገልጸው ብቻ ነው። የጎደለ ረድፍ ማለት ያልታወቀ ነው፣ ተኳሃኝ አይደለም ማለት አይደለም።',
+  aliases: 'ሌሎች ስሞች',
+  alsoKnownAs: 'በተጨማሪ የሚታወቅ',
+  lifecycle: 'የሕይወት ዑደት',
+  releaseYear: 'የተለቀቀበት ዓመት',
+  endSale: 'የሽያጭ መጨረሻ',
+  endSupport: 'የድጋፍ መጨረሻ',
+  lastVerified: 'የመጨረሻ የምንጭ ማረጋገጫ',
+  dataset: 'የውሂብ ስብስብ',
+  primarySource: 'ዋና ምንጭ',
+  sourceCount: 'የምንጮች ብዛት',
+  saveDevice: 'መሣሪያውን አስቀምጥ',
+  removeDevice: 'ከተቀመጡት አስወግድ',
+  wiringForDevice: 'የሽቦ ማጣቀሻ',
+  openWiring: 'የሽቦ ማጣቀሻውን ክፈት',
+  linksOpenNote: 'ይፋዊ አገናኞች ከመተግበሪያው ውጭ ይከፈታሉ።',
+  noLinks: 'ይፋዊ አገናኝ የለም',
+  noLinksBody: 'ምንጩ ለዚህ መዝገብ ጠቃሚ ይፋዊ አገናኝ አልሰጠም።',
+  missingFields: 'አልተዘረዘረም',
+  missingFieldsBody: 'ምንጩ ያልገለጸው መስክ ባዶ ሆኖ ይቀራል።',
+  specificationsUnknown: 'ምንጩ ያልገለጻቸው የዝርዝር መስኮች አልተዘረዘሩም ተብለው ይታያሉ።',
+  sourceClaimShort: 'የምንጭ መግለጫ',
+
+  guidesTitle: 'የመስክ መመሪያዎች',
+  guidesIntro: 'ለዚህ መተግበሪያ የተጻፉ አጭር መመሪያዎች። ይፋዊ መመሪያዎች ከአምራቾቻቸው ጋር ይቆያሉ።',
+  guideRead: 'መመሪያውን አንብብ',
+  guideSourcesNote: 'እነዚህ መመሪያዎች ለዚህ መተግበሪያ የተዘጋጁ ማጣቀሻዎች ናቸው፣ የአምራች መመሪያ አይደሉም።',
+  guideNotFound: 'ይህ መመሪያ በተካተተው ካታሎግ ውስጥ የለም።',
+  guideCategoryInstallation: 'መትከል',
+  guideCategoryField: 'የመስክ ሥራ',
+  guideCategoryNetwork: 'ኔትወርክ',
+  guideCategoryReference: 'ማጣቀሻ',
+  guideCategorySafety: 'ደህንነት',
+
+  wiringTitle: 'የሽቦ ማጣቀሻ',
+  wiringIntro:
+    'የተለመዱ የዝቅተኛ ቮልቴጅ አቀራረቦች። ኃይል ከመስጠትዎ በፊት በመሣሪያው መለያ ወይም በይፋዊ መመሪያ ላይ ያለውን የፒን አቀራረብ ያረጋግጡ።',
+  wiringSafety: 'ደህንነት',
+  wiringSafetyBody:
+    'በተቻለ መጠን ኃይል አቋርጠው ይሥሩ። ፖላሪቲ፣ የኃይል ምንጭ አቅምና የሽቦ ቮልት መውረድ ያረጋግጡ። ብቁ ካልሆኑ የኤሌክትሪክ ሽቦ አያገናኙ።',
+  wiringCheckLabel: 'ከኃይል በፊት ያረጋግጡ',
+  wiringPoePlate: 'የPoE ካሜራ መስመር',
+  wiringAnalogPlate: 'አናሎግ ካሜራና DVR',
+  wiringNetworkPlate: 'መቅጃ፣ ስዊችና ራውተር',
+  wiringPoeCaption: 'የካሜራ ውሂብና ኃይል ከPoE ስዊች ወይም ኢንጀክተር በአንድ የኤተርኔት ሽቦ ይጓጓዛሉ።',
+  wiringAnalogCaption: 'ቪዲዮ በኮአክስ ይመጣል። ኃይል በተለየ የዝቅተኛ ቮልቴጅ ጥንድ ይመጣል።',
+  wiringNetworkCaption: 'ካሜራዎችና መቅጃው ስዊቹን ይጋራሉ። ራውተሩ በኔትወርክ ጠርዝ ላይ ይቆያል።',
+  wiringOpenGuide: 'የሽቦ መመሪያውን አንብብ',
+  wiringLegendPower: 'ኃይል',
+  wiringLegendData: 'ውሂብ',
+
+  toolsTitle: 'መሣሪያዎች',
+  toolsIntro: 'ለተለመዱ የመስክ ማረጋገጫዎች ስሌቶችና ማጣቀሻዎች።',
+  toolPoe: 'የPoE በጀት',
+  toolPoeBody: 'የካሜራ ጫናን ከስዊች ወይም ከኢንጀክተር በጀት ጋር ያነጻጽሩ።',
+  toolStorage: 'የማከማቻ ግምት',
+  toolStorageBody: 'ከቢትሬትና ከማቆያ ጊዜ የመቅጃ ዲስክ መጠን ይገምቱ።',
+  toolSubnet: 'IPv4 ንዑስ ኔትወርክ',
+  toolSubnetBody: 'ኔትወርኩን፣ የአስተናጋጅ ክልሉንና የብሮድካስት አድራሻውን ይፈልጉ።',
+  toolWiring: 'የሽቦ ማጣቀሻ',
+  toolWiringBody: 'የPoE፣ አናሎግና ኔትወርክ ግንኙነት አቀራረቦች።',
+  toolGuides: 'የመስክ መመሪያዎች',
+  toolGuidesBody: 'የመትከል፣ የኔትወርክና የደህንነት ማስታወሻዎች።',
+
+  calculate: 'አስላ',
+  reset: 'እንደገና አስጀምር',
+  result: 'ውጤት',
+  poeBudgetLabel: 'የስዊች ወይም ኢንጀክተር በጀት (W)',
+  poeLoadLabel: 'ጫና በአንድ መሣሪያ (W)',
+  poeCountLabel: 'የመሣሪያ ብዛት',
+  poeTotal: 'ጠቅላላ ጫና',
+  poeHeadroom: 'ቀሪ አቅም',
+  poeUtilisation: 'የተጠቀመ በጀት',
+  poeOverBudget: 'ከበጀት በላይ',
+  poeWithinBudget: 'በበጀት ውስጥ',
+  poeAssumption: 'የተጠቀሰውን የPoE በጀት ይጠቀሙ፣ የኃይል ምንጩን መጠን አይደለም። ረዥም ሽቦ ኃይል ያጣል።',
+  poeInvalid: 'አዎንታዊ በጀትና ብዛት፣ እንዲሁም ዜሮ ወይም ከዚያ በላይ ጫና ያስገቡ።',
+
+  storageBitrate: 'ቢትሬት በአንድ ካሜራ (Mbps)',
+  storageCameras: 'የካሜራ ብዛት',
+  storageDays: 'የማቆያ ጊዜ (ቀናት)',
+  storageHours: 'የቀረጻ ሰዓት በቀን',
+  storageTotal: 'የሚገመት ማከማቻ',
+  storageHeadroom: 'ከ10 በመቶ ተጨማሪ አቅም ጋር',
+  storageAssumption:
+    'በአስርዮሽ ቴራባይት፣ ቀጣይ ቀረጻ። የእንቅስቃሴ ቀረጻ፣ ድምጽና የመቅጃ ተጨማሪ ጫና አልተቆጠረም።',
+  storageInvalid: 'አዎንታዊ እሴቶችንና በቀን ቢበዛ 24 ሰዓት ያስገቡ።',
+
+  subnetAddress: 'የIPv4 አድራሻ',
+  subnetPrefix: 'የቅድመ ቁልፍ ርዝመት',
+  subnetNetwork: 'ኔትወርክ',
+  subnetBroadcast: 'ብሮድካስት',
+  subnetFirst: 'የመጀመሪያ አስተናጋጅ',
+  subnetLast: 'የመጨረሻ አስተናጋጅ',
+  subnetHosts: 'ጥቅም ላይ የሚውሉ አስተናጋጆች',
+  subnetInvalid: 'ትክክለኛ የIPv4 አድራሻና ከ0 እስከ 32 ቅድመ ቁልፍ ያስገቡ።',
+  subnetNote: 'ይህ ስሌት ብቻ ነው። ምንም መሣሪያ አይቃኝም፣ አይጠራም፣ አይለወጥም።',
+
+  scanTitle: 'መለያ ይቃኙ',
+  scanIntro: 'በመሣሪያው ወይም በሳጥኑ ላይ ያለውን QR ወይም ባርኮድ ያንብቡ። ኮዱ እንደ አካባቢ ፍለጋ ጽሑፍ ብቻ ይጠቀማል።',
+  scanPermissionTitle: 'የካሜራ ፈቃድ',
+  scanPermissionBody: 'ካሜራው የታተመ ኮድ ለማንበብ ብቻ ይጠቀማል። ፎቶ አይቀመጥም፣ አይላክም።',
+  scanAllow: 'ካሜራ ይፍቀዱ',
+  scanUnavailable: 'ካሜራ አይገኝም',
+  scanUnavailableBody: 'ጥቅም ላይ የሚውል ካሜራ አልተገኘም። ከዚህ በታች ኮዱን ወይም ሞዴሉን ያስገቡ።',
+  scanFrameHint: 'ኮዱን በማዕቀፉ ውስጥ ያድርጉ',
+  scanFormats: 'QR፣ EAN፣ Code 128 እና Code 39',
+  scanManualLabel: 'ኮድ ወይም ሞዴል',
+  scanManualPlaceholder: 'የታተመ ኮድ ወይም ሞዴል ያስገቡ',
+  scanAction: 'ይህን ኮድ ፈልግ',
+  scanNoCandidatesTitle: 'በዚህ ኮድ ውስጥ ሞዴል የለም',
+  scanNoCandidatesBody: 'ኮዱ ከሞዴል ጋር የሚመሳሰል ጽሑፍ አልያዘም። የታተመውን ጽሑፍ ይፈልጉ ወይም ሞዴሉን ይተይቡ።',
+  scanResultTitle: 'የካታሎግ ውጤቶች',
+  scanAgain: 'እንደገና ቃኝ',
+  scanTorchOn: 'ብርሃን አብራ',
+  scanTorchOff: 'ብርሃን አጥፋ',
+  scanCodeLabel: 'የተቃኘ ኮድ',
+  scanSearchCode: 'የተቃኘውን ኮድ ፈልግ',
+  scanPrivacy: 'ኮዶች በዚህ መሣሪያ ላይ ይቆያሉ። በኮድ ውስጥ ያሉ አገናኞች ፈጽሞ አይከፈቱም።',
+  scanWebNote: 'የካሜራ ቃና በአሳሹና በደህንነቱ በተጠበቀ ግንኙነት ላይ ይመሠረታል።',
+  scanPermissionDenied: 'የካሜራ ፈቃድ ተከልክሏል። ከዚህ በታች ኮዱን ወይም ሞዴሉን ያስገቡ።',
+  scanLooking: 'ኮድ በመፈለግ ላይ',
+
+  savedTitle: 'የተቀመጡ',
+  savedIntro: 'ለመስክ ሥራ የሚያስቀምጧቸው መሣሪያዎች፣ በዚህ መሣሪያ ላይ።',
+  savedEmptyTitle: 'እስካሁን ምንም አልተቀመጠም',
+  savedEmptyBody: 'መሣሪያ ከፍተው ዝርዝሩን በቅርብ ለማቆየት ያስቀምጡት።',
+  savedBrowse: 'ካታሎጉን ያስሱ',
+  recentsTitle: 'በቅርቡ የታዩ',
+  recentsEmpty: 'የተመለከቷቸው መሣሪያዎች እዚህ ይታያሉ።',
+  savedOnDevice: 'በዚህ መሣሪያ ላይ ብቻ ተቀምጧል። አካውንት ወይም ማመሳሰል የለም።',
+
+  moreTitle: 'ተጨማሪ',
+  moreIntro: 'ቋንቋ፣ የካታሎግ ዝርዝር፣ ምንጮችና የውሂብ አያያዝ።',
+  languageLabel: 'ቋንቋ',
+  languageBody: 'የገጽታ ቋንቋ። የሞዴል ቁጥሮችና መመዘኛዎች እንደተጻፉ ይቆያሉ።',
+  english: 'English',
+  amharic: 'አማርኛ',
+  catalogueSection: 'ካታሎግ',
+  catalogueVersionLabel: 'የካታሎግ ስሪት',
+  catalogueBuiltLabel: 'የተገነባበት',
+  catalogueDevicesLabel: 'መሣሪያዎች',
+  catalogueBrandsLabel: 'ብራንዶች',
+  catalogueSchemaLabel: 'ቅርጸት',
+  dataSection: 'የውሂብ አያያዝ',
+  dataBody: 'ካታሎጉ ተነባቢ ብቻ ነው፣ ከመተግበሪያው ጋር ይቀመጣል። የተቀመጡ መሣሪያዎችና የቅርብ እይታዎች በዚህ መሣሪያ ላይ ይቆያሉ።',
+  dataCredentials: 'የካሜራ ምስክርነቶች፣ ነባሪ የይለፍ ቃላት ወይም የኔትወርክ ቃና የለም።',
+  dataPrices: 'የዋጋ ወይም የክምችት ውሂብ የለም። መተግበሪያው ሁለቱንም አይፈጥርም።',
+  dataSources: 'ዝርዝርና ተኳሃኝነት የምንጭ መግለጫ ነው፣ መለኪያ አይደለም።',
+  sourcesSection: 'ምንጮችና ፈቃዶች',
+  sourcesBody: 'የተካተቱትን የውሂብ ስብስቦችና በአገናኝ የተቀመጡ ምንጮች ይመልከቱ።',
+  viewSources: 'ምንጮችን ይመልከቱ',
+  aboutSection: 'ስለ መተግበሪያው',
+  aboutBody: 'በመስክ ለሚሠሩ የሲሲቲቪና የኔትወርክ ቴክኒሻኖች ከመስመር ውጭ የመሣሪያ ቤተ-መጽሐፍት።',
+  aboutLicence: 'የተካተቱ የውሂብ ስብስቦች CC0 ናቸው። ዋናዎቹ ሥዕሎችና መመሪያዎች የዚህ መተግበሪያ አካል ናቸው።',
+  webPreviewNote: 'የድር ቅድመ እይታ ሙሉውን ካታሎግ አይደለም፣ ወኪል ናሙና ይጠቀማል።',
+  translationNote: 'የአማርኛ የቴክኒክ ግምገማ በመካሄድ ላይ ነው። የሞዴል መለያዎች በላቲን ፊደል ይቆያሉ።',
+  catalogueWarning: 'ዝርዝሩ የምንጭ መግለጫ ነው፣ የመስክ መለኪያ አይደለም።',
+  openSourceLicences: 'የምንጭና ፈቃድ ዝርዝር',
+
+  sourcesTitle: 'ምንጮች',
+  sourcesIntro: 'የተካተተው ውሂብ ከፈቃዱ ጋር ተዘርዝሯል። በአገናኝ ብቻ ያሉ ምንጮች ወደ መተግበሪያው አይቀዳሙም።',
+  bundled: 'ተካትቷል',
+  linkOnly: 'በአገናኝ ብቻ',
+  licence: 'ፈቃድ',
+  attribution: 'ምስጋና',
+  sourceNote: 'ማስታወሻ',
+  noSources: 'ምንም ምንጭ አልተዘረዘረም።',
+  openSource: 'የምንጭ ገጽ ክፈት',
+  sourceBundledBody: 'ከመስመር ውጭ ካታሎጉን ለመገንባት የተጠቀመ የተካተተ ውሂብ።',
+  sourceLinkOnlyBody: 'በአገናኝ የተቀመጠ ማጣቀሻ ምንጭ። ይዘቱ አልተካተተም።',
+  sourceCountLabel: 'ምንጮች',
+
+  statusAvailable: 'ይገኛል',
+  statusAnnounced: 'ተገልጿል',
+  statusDiscontinued: 'ተቋርጧል',
+
+  compatSourceClaim: 'የምንጭ መግለጫ',
+  compatDocumented: 'በሰነድ የተረጋገጠ ተኳሃኝ',
+  compatLikely: 'ተኳሃኝ ይመስላል፣ ሙከራ ያስፈልጋል',
+  compatLimitation: 'የታወቀ ገደብ',
+  compatInsufficient: 'በቂ ውሂብ የለም',
 };
 
 export const copy: Record<Locale, LocaleCopy> = { en, am };
@@ -437,25 +830,65 @@ export function t(locale: Locale, key: keyof LocaleCopy): string {
   return copy[locale][key];
 }
 
-export const stageKeys = [
-  'stageLead',
-  'stageSurvey',
-  'stageDesign',
-  'stageQuote',
-  'stageInstall',
-  'stageCommission',
-  'stageHandover',
-  'stageMaintain',
-] as const satisfies readonly (keyof LocaleCopy)[];
-
-export function stageLabel(locale: Locale, index: number): string {
-  return t(locale, stageKeys[index] ?? 'stageLead');
+export function categoryLabel(locale: Locale, category: string): string {
+  const labels: Record<string, { en: string; am: string }> = {
+    bullet: { en: 'Bullet', am: 'ቡሌት' },
+    dome: { en: 'Dome', am: 'ዶም' },
+    turret: { en: 'Turret', am: 'ተረት' },
+    ptz: { en: 'PTZ', am: 'PTZ' },
+    box: { en: 'Box', am: 'ቦክስ' },
+    panoramic: { en: 'Panoramic', am: 'ፓኖራሚክ' },
+    fisheye: { en: 'Fisheye', am: 'ፊሽአይ' },
+    'dual-lens': { en: 'Dual-lens', am: 'ሁለት ሌንስ' },
+    doorbell: { en: 'Doorbell', am: 'የበር ደወል' },
+    covert: { en: 'Covert', am: 'ድብቅ' },
+    floodlight: { en: 'Floodlight', am: 'ፍሎድላይት' },
+    nvr: { en: 'NVR', am: 'NVR' },
+    dvr: { en: 'DVR', am: 'DVR' },
+    hybrid: { en: 'Hybrid recorder', am: 'Hybrid መቅጃ' },
+    access_point: { en: 'Access point', am: 'Access point' },
+    poe_switch: { en: 'PoE switch', am: 'PoE switch' },
+    switch: { en: 'Switch', am: 'Switch' },
+    wireless_device: { en: 'Wireless device', am: 'Wireless device' },
+    router: { en: 'Router', am: 'Router' },
+  };
+  const label = labels[category];
+  if (label) return label[locale];
+  return category.replace(/[_-]+/g, ' ').replace(/^./, c => c.toUpperCase());
 }
 
-export function stageProgress(locale: Locale, current: number, total: number): string {
-  return locale === 'am' ? `ደረጃ ${current} ከ ${total}` : `Stage ${current} of ${total}`;
+export function kindLabel(locale: Locale, kind: 'camera' | 'recorder' | 'network'): string {
+  return t(locale, kind === 'camera' ? 'kindCamera' : kind === 'recorder' ? 'kindRecorder' : 'kindNetwork');
 }
 
-export function jobsOnDevice(locale: Locale, count: number): string {
-  return `${count} ${t(locale, count === 1 ? 'jobCountOne' : 'jobsCountLabel')}`;
+export function kindPlural(locale: Locale, kind: 'camera' | 'recorder' | 'network'): string {
+  return t(locale, kind === 'camera' ? 'cameras' : kind === 'recorder' ? 'recorders' : 'networkDevices');
+}
+
+export function statusLabel(locale: Locale, status: string | null): string | null {
+  if (status === 'available') return t(locale, 'statusAvailable');
+  if (status === 'announced') return t(locale, 'statusAnnounced');
+  if (status === 'discontinued') return t(locale, 'statusDiscontinued');
+  return null;
+}
+
+export function compatibilityLabel(locale: Locale, state: string): string {
+  if (state === 'documented_compatible') return t(locale, 'compatDocumented');
+  if (state === 'likely_compatible_test_required') return t(locale, 'compatLikely');
+  if (state === 'known_limitation') return t(locale, 'compatLimitation');
+  if (state === 'insufficient_data') return t(locale, 'compatInsufficient');
+  return t(locale, 'compatSourceClaim');
+}
+
+export function guideCategoryLabel(locale: Locale, category: string): string {
+  if (category === 'installation') return t(locale, 'guideCategoryInstallation');
+  if (category === 'field') return t(locale, 'guideCategoryField');
+  if (category === 'network') return t(locale, 'guideCategoryNetwork');
+  if (category === 'reference') return t(locale, 'guideCategoryReference');
+  if (category === 'safety') return t(locale, 'guideCategorySafety');
+  return category;
+}
+
+export function resultCount(locale: Locale, count: number): string {
+  return `${count} ${t(locale, 'results')}`;
 }

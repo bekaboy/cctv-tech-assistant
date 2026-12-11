@@ -7,13 +7,12 @@ import {
 import { useFonts } from 'expo-font';
 import { getLocales } from 'expo-localization';
 import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppShell } from './AppShell';
 import type { Locale } from './i18n';
-import { TodayScreen, type TodayVariant } from './screens/TodayScreen';
-import { JobProvider } from './state/JobProvider';
+import { CatalogueProvider } from './state/CatalogueProvider';
+import { LocaleProvider, useLocale } from './state/LocaleProvider';
 import { useTheme } from './theme';
 
 function webParam(name: string): string | null {
@@ -30,17 +29,17 @@ function initialLocale(): Locale {
   return languageCode === 'am' ? 'am' : 'en';
 }
 
-function referenceVariant(): TodayVariant | null {
-  const state = webParam('state');
-  if (state === 'empty') return 'empty';
-  if (state === 'sample') return 'sample';
-  return null;
+function AppContent() {
+  const { locale, setLocale } = useLocale();
+
+  return (
+    <CatalogueProvider>
+      <AppShell locale={locale} onLocaleChange={setLocale} />
+    </CatalogueProvider>
+  );
 }
 
 export default function App() {
-  const [locale, setLocale] = useState<Locale>(initialLocale);
-  const variant = referenceVariant();
-  const theme = useTheme();
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
     Inter_500Medium,
@@ -49,6 +48,7 @@ export default function App() {
     NotoSansEthiopic_500Medium,
     NotoSansEthiopic_600SemiBold,
   });
+  const theme = useTheme();
 
   const ready = fontsLoaded || Boolean(fontError);
 
@@ -56,13 +56,9 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
       {ready ? (
-        variant ? (
-          <TodayScreen locale={locale} onLocaleChange={setLocale} variant={variant} />
-        ) : (
-          <JobProvider>
-            <AppShell locale={locale} onLocaleChange={setLocale} />
-          </JobProvider>
-        )
+        <LocaleProvider initialLocale={initialLocale()}>
+          <AppContent />
+        </LocaleProvider>
       ) : (
         <View
           style={{

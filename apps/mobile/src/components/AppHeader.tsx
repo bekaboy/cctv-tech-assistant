@@ -78,7 +78,7 @@ export function AppHeader({
           <StatusDot tone="neutral" />
         </View>
         <AppText locale={locale} size={12} tone="tertiary" style={{ flexShrink: 1 }}>
-          {`${t(locale, 'localOnly')} · ${t(locale, 'syncNotConfigured')}`}
+          {t(locale, 'savedOnDevice')}
         </AppText>
       </View>
     </View>

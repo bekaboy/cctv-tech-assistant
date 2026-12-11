@@ -12,5 +12,6 @@ config.resolver.nodeModulesPaths = [
   path.resolve(workspaceRoot, 'node_modules'),
 ];
 config.resolver.unstable_enableSymlinks = true;
+config.resolver.assetExts.push('db');
 
 module.exports = config;

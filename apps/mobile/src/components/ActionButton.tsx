@@ -1,14 +1,17 @@
-import { Pressable } from 'react-native';
+import { Pressable, View, type ViewStyle } from 'react-native';
 import type { Locale } from '../i18n';
 import { radii, space, useTheme } from '../theme';
 import { AppText } from './AppText';
+import { Icon, type IconName } from './Icon';
 
 export interface ActionButtonProps {
   locale: Locale;
   label: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'quiet';
   onPress: () => void;
   disabled?: boolean;
+  icon?: IconName;
+  style?: ViewStyle;
 }
 
 export function ActionButton({
@@ -17,9 +20,14 @@ export function ActionButton({
   variant = 'primary',
   onPress,
   disabled = false,
+  icon,
 }: ActionButtonProps) {
   const { color } = useTheme();
   const primary = variant === 'primary';
+  const secondary = variant === 'secondary';
+
+  const textTone = primary ? 'inverse' : 'brand';
+  const iconColor = primary ? color.onBrand : color.brand;
 
   return (
     <Pressable
@@ -30,23 +38,24 @@ export function ActionButton({
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: 48,
+        flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'center',
-        alignItems: primary ? 'center' : 'flex-start',
-        paddingHorizontal: primary ? space.md : space.xxs,
-        borderRadius: primary ? radii.sm : 0,
+        gap: space.xs,
+        paddingHorizontal: secondary ? space.md : space.sm,
+        borderRadius: secondary ? radii.sm : 0,
+        borderWidth: secondary ? 1 : 0,
+        borderColor: secondary ? color.borderControl : 'transparent',
         backgroundColor: primary ? color.brand : 'transparent',
-        opacity: disabled ? 0.5 : pressed ? 0.82 : 1,
+        opacity: disabled ? 0.45 : pressed ? 0.75 : 1,
       })}
     >
-      <AppText
-        locale={locale}
-        size={16}
-        weight="medium"
-        tone={primary ? 'inverse' : 'brand'}
-        style={primary ? undefined : { textDecorationLine: 'underline' }}
-      >
-        {label}
-      </AppText>
+      {icon ? <Icon name={icon} size={18} color={iconColor} /> : null}
+      <View>
+        <AppText locale={locale} size={15} weight="medium" tone={textTone}>
+          {label}
+        </AppText>
+      </View>
     </Pressable>
   );
 }

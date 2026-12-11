@@ -1,30 +1,36 @@
 # Design Direction and Token Contract
 
-**Project:** CCTV Technician Assistant (working title)  
+**Project:** CCTV Device Library (working title)  
 **Status:** Direction approved by the owner in conversation; brand accent selected (B. Instrument blue, 2026-12-07).  
-**Date:** 2026-12-07, updated 2026-12-10  
+**Date:** 2026-12-07, updated 2026-12-11  
 **Authority:** This file governs every UI decision. Where `docs/02-design/app-design.md` conflicts with this file, this
 file and `docs/02-design/ui-execution-spec.md` win.  
-**UI code status:** Piece 0 reference Today screen and a local-only job-file shell are implemented in `apps/mobile`. The
-shell covers Today, Jobs, job detail, lead creation, the Lead gate, and locked Equipment/Tools/More states. Survey and
-later stages are not built. The admin app has configuration only; no API, auth, or sync exists. Neither Piece 0 nor the
-shell is a claim that the full job-file flow is implemented.
+**UI code status:** Offline bilingual device library implemented in `apps/mobile`. Five tabs: Find, Library, Saved, Tools, More. No job workflow, no sync, no credentials. Catalogue: 30,182 cameras, 4,544 recorders, 1,895 network devices from CC0 sources.
 
 ---
 
 ## Direction
 
 ```
-Product:   A bilingual field workspace that carries a CCTV job from first survey to signed handover.
+Product:   An offline bilingual catalogue that lets a CCTV/network technician identify any device by QR/barcode or brand/model search and see honest specs, wiring guidance, sources, and unknown states.
 Character: exact, steady, field-worn
 World:     night instruments, survey marks, copper cable, work-light amber
-Moments:   the coverage result with its "why" disclosure; the handover asset sheet with real photos and QR labels
-Signature: a hairline survey tick rule beside stage and reference numbers, with tabular figures
+Moments:   the scan-to-spec flow with zero guessing; the wiring plate that matches the cable in hand
+Signature: a hairline survey tick rule beside every spec row, with tabular figures and original line drawings only
 ```
 
-**Template check:** swap in another product's name. A generic project-management app would not have coverage results,
-DORI purposes, camera positions, commissioning evidence, or handover asset sheets. The copy, the Moments, and the
-Signature keep this product specific.
+**Template check:** swap in another product's name. A generic catalogue app would not have PoE budget calculators, IPv4 subnet tools, wiring plates for analog/PoE/network, or original device line drawings. The copy, the Moments, and the Signature keep this product specific.
+
+---
+
+## Removed patterns
+
+- Job-file workflow (Today/Jobs/Lead/Stage machine) — removed entirely per pivot decision
+- JobProvider, JobService, job SQLite store, job domain types
+- Stage chips, gate checklists, lead creation forms
+- Sync/outbox infrastructure, credentials storage
+- Equipment screen with "locked" placeholder state
+- `expo-crypto`, `expo-image-picker`, `expo-notifications`, `expo-secure-store`, `@tanstack/react-query`, `zustand`, `i18next`, `react-i18next`, `react-native-get-random-values`, `url-polyfill`, `netinfo` (job-only deps removed)
 
 ---
 

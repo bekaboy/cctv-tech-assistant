@@ -1,21 +1,36 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
-import { BackHandler, Platform, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { BackHandler, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AppHeader } from './components/AppHeader';
-import { AppText } from './components/AppText';
 import { AppTabBar, type TabKey } from './components/TabBar';
-import { t, type Locale } from './i18n';
-import { EquipmentScreen } from './screens/EquipmentScreen';
-import { JobDetailScreen } from './screens/JobDetailScreen';
-import { JobsListScreen } from './screens/JobsListScreen';
+import type { Locale } from './i18n';
+import { DeviceDetailScreen } from './screens/DeviceDetailScreen';
+import { FindScreen } from './screens/FindScreen';
+import { GuideScreen } from './screens/GuideScreen';
+import { LibraryScreen } from './screens/LibraryScreen';
 import { MoreScreen } from './screens/MoreScreen';
-import { NewLeadScreen } from './screens/NewLeadScreen';
-import { TodayHomeScreen } from './screens/TodayHomeScreen';
+import { SavedScreen } from './screens/SavedScreen';
+import { ScanScreen } from './screens/ScanScreen';
+import { SourcesScreen } from './screens/SourcesScreen';
 import { ToolsScreen } from './screens/ToolsScreen';
-import { useJobs } from './state/JobProvider';
-import { space, useTheme } from './theme';
+import { WiringScreen } from './screens/WiringScreen';
+import { useCatalogue } from './state/CatalogueProvider';
+import { useTheme } from './theme';
 
-type JobsRoute = { name: 'list' } | { name: 'detail'; jobId: string } | { name: 'new' };
+type Route =
+  | { name: 'find' }
+  | { name: 'library' }
+  | { name: 'saved' }
+  | { name: 'tools' }
+  | { name: 'more' }
+  | { name: 'device'; publicId: string }
+  | { name: 'guide'; slug: string }
+  | { name: 'wiring'; kind: 'poe' | 'analog' | 'network' }
+  | { name: 'sources' }
+  | { name: 'scan' };
+
+type TabRoute = Extract<Route, { name: TabKey }>;
+
+const tabRoutes: TabKey[] = ['find', 'library', 'saved', 'tools', 'more'];
 
 export function AppShell({
   locale,
@@ -24,114 +39,71 @@ export function AppShell({
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
 }) {
-  const { color } = useTheme();
-  const { state, jobs, refresh } = useJobs();
-  const [tab, setTab] = useState<TabKey>('today');
-  const [jobsRoute, setJobsRoute] = useState<JobsRoute>({ name: 'list' });
+  useCatalogue();
+  const [route, setRoute] = useState<Route>({ name: 'find' });
+  const [routeStack, setRouteStack] = useState<Route[]>([{ name: 'find' }]);
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (tab === 'jobs' && jobsRoute.name !== 'list') {
-        setJobsRoute({ name: 'list' });
-        return true;
-      }
-      if (tab !== 'today') {
-        setTab('today');
+      if (routeStack.length > 1) {
+        const next = routeStack.slice(0, -1);
+        setRouteStack(next);
+        setRoute(next[next.length - 1]);
         return true;
       }
       return false;
     });
     return () => subscription.remove();
-  }, [tab, jobsRoute]);
+  }, [routeStack]);
 
-  const openJob = (jobId: string) => {
-    setJobsRoute({ name: 'detail', jobId });
-    setTab('jobs');
+  const push = (next: Route) => {
+    setRouteStack(prev => [...prev, next]);
+    setRoute(next);
   };
-
-  const newLead = () => {
-    setJobsRoute({ name: 'new' });
-    setTab('jobs');
-  };
-
-  const currentJob = useMemo(() => {
-    if (jobsRoute.name !== 'detail') return null;
-    return jobs.find(item => item.job.id === jobsRoute.jobId) ?? null;
-  }, [jobs, jobsRoute]);
-
-  const title = (() => {
-    if (tab === 'today') return t(locale, 'todayTitle');
-    if (tab === 'jobs') {
-      if (jobsRoute.name === 'new') return t(locale, 'newLeadTitle');
-      if (jobsRoute.name === 'detail') return currentJob?.customerName ?? t(locale, 'jobs');
-      return t(locale, 'jobs');
+  const pop = () => {
+    if (routeStack.length > 1) {
+      const next = routeStack.slice(0, -1);
+      setRouteStack(next);
+      setRoute(next[next.length - 1]);
     }
-    if (tab === 'equipment') return t(locale, 'equipmentTitle');
-    if (tab === 'tools') return t(locale, 'toolsTitle');
-    return t(locale, 'moreTitle');
+  };
+  const goTab = (tab: TabKey) => {
+    const next: TabRoute = { name: tab };
+    setRouteStack([next]);
+    setRoute(next);
+  };
+
+  const activeTab = tabRoutes.find(t => routeStack.some(r => r.name === t)) ?? 'find';
+
+  const content = (() => {
+    switch (route.name) {
+      case 'find':
+        return <FindScreen onDevicePress={id => push({ name: 'device', publicId: id })} onScanPress={() => push({ name: 'scan' })} />;
+      case 'library':
+        return <LibraryScreen onDevicePress={id => push({ name: 'device', publicId: id })} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+      case 'saved':
+        return <SavedScreen onDevicePress={id => push({ name: 'device', publicId: id })} />;
+      case 'tools':
+        return <ToolsScreen onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+      case 'more':
+        return <MoreScreen locale={locale} onLocaleChange={onLocaleChange} onSourcesPress={() => push({ name: 'sources' })} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+      case 'device':
+        return <DeviceDetailScreen publicId={route.publicId} onBack={pop} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidePress={slug => push({ name: 'guide', slug })} />;
+      case 'guide':
+        return <GuideScreen slug={route.slug} onBack={pop} />;
+      case 'wiring':
+        return <WiringScreen kind={route.kind} onBack={pop} />;
+      case 'sources':
+        return <SourcesScreen onBack={pop} />;
+      case 'scan':
+        return <ScanScreen onBack={pop} onDevicePress={id => push({ name: 'device', publicId: id })} />;
+    }
   })();
 
-  const showJobsBack = tab === 'jobs' && jobsRoute.name !== 'list';
-
-  let content: ReactNode;
-  if (tab === 'today') {
-    content = (
-      <TodayHomeScreen
-        locale={locale}
-        state={state}
-        jobs={jobs}
-        onOpenJob={openJob}
-        onNewLead={newLead}
-        onRetry={() => void refresh()}
-      />
-    );
-  } else if (tab === 'jobs') {
-    if (jobsRoute.name === 'new') {
-      content = (
-        <NewLeadScreen
-          locale={locale}
-          onCreated={jobId => setJobsRoute({ name: 'detail', jobId })}
-        />
-      );
-    } else if (jobsRoute.name === 'detail') {
-      content = <JobDetailScreen locale={locale} jobId={jobsRoute.jobId} />;
-    } else {
-      content = (
-        <JobsListScreen
-          locale={locale}
-          state={state}
-          jobs={jobs}
-          onOpenJob={openJob}
-          onNewLead={newLead}
-          onRetry={() => void refresh()}
-        />
-      );
-    }
-  } else if (tab === 'equipment') {
-    content = <EquipmentScreen locale={locale} />;
-  } else if (tab === 'tools') {
-    content = <ToolsScreen locale={locale} />;
-  } else {
-    content = <MoreScreen locale={locale} onLocaleChange={onLocaleChange} />;
-  }
-
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: color.bg }}>
-      <AppHeader
-        locale={locale}
-        title={title}
-        jobReference={currentJob?.job.reference}
-        onBack={showJobsBack ? () => setJobsRoute({ name: 'list' }) : undefined}
-      />
-      {Platform.OS === 'web' ? (
-        <View style={{ paddingHorizontal: space.md, paddingTop: space.xs }}>
-          <AppText locale={locale} size={12} tone="warning">
-            {t(locale, 'webPreviewNote')}
-          </AppText>
-        </View>
-      ) : null}
+    <SafeAreaView style={{ flex: 1, backgroundColor: useTheme().color.bg }}>
       <View style={{ flex: 1 }}>{content}</View>
-      <AppTabBar locale={locale} active={tab} onChange={setTab} />
+      <AppTabBar locale={locale} active={activeTab} onChange={goTab} />
     </SafeAreaView>
   );
 }

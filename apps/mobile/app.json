@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "CCTV Technician Assistant",
+    "name": "CCTV Device Library",
     "slug": "cctv-tech-assistant",
     "version": "0.0.0",
     "orientation": "portrait",
@@ -26,14 +26,18 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.cctvtech.assistant",
-      "versionCode": 1,
+      "versionCode": 11,
       "permissions": ["CAMERA", "USE_BIOMETRIC", "USE_FINGERPRINT"]
     },
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "plugins": ["expo-secure-store", "expo-localization", "expo-notifications"],
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization",
+      ["expo-camera", { "cameraPermission": "Allow $(PRODUCT_NAME) to scan device labels." }]
+    ],
     "extra": {
       "eas": {
         "projectId": "554eb9e6-56f5-43df-9a10-d50db8ca5705"
