@@ -1,16 +1,20 @@
 import { useState } from 'react';
-import { Keyboard, View, TextInput } from 'react-native';
-import { t, type Locale } from '../i18n';
-import { space, useTheme } from '../theme';
+import { Keyboard, View } from 'react-native';
 import { formatDecimal, formatTb } from '../catalogue/format';
-import { AppText } from '../components/AppText';
-import { Page } from '../components/Page';
-import { Section } from '../components/Section';
 import { ActionButton } from '../components/ActionButton';
-import { KeyValueRow } from '../components/Section';
-import { poeBudget, storageEstimate, subnetInfo } from '../tools/calculators';
-import { useCatalogue } from '../state/CatalogueProvider';
+import { AppText } from '../components/AppText';
+import { TextField } from '../components/Field';
+import { Page } from '../components/Page';
+import { Section , KeyValueRow } from '../components/Section';
+import { t } from '../i18n';
 import { useLocale } from '../state/LocaleProvider';
+import { space, useTheme } from '../theme';
+import { poeBudget, parseIpv4, storageEstimate, subnetInfo } from '../tools/calculators';
+import { parseDecimalInput, parseIntegerInput } from '../tools/input';
+
+type PoeField = 'budget' | 'load' | 'count';
+type StorageField = 'bitrate' | 'cameras' | 'days' | 'hours';
+type SubnetField = 'address' | 'prefix';
 
 export function ToolsScreen({
   onWiringPress,
@@ -22,48 +26,99 @@ export function ToolsScreen({
   const { locale } = useLocale();
   const { color } = useTheme();
 
-  // PoE calculator
   const [poeBudgetW, setPoeBudgetW] = useState('130');
   const [poeLoadW, setPoeLoadW] = useState('7.5');
   const [poeCount, setPoeCount] = useState('8');
   const [poeResult, setPoeResult] = useState<ReturnType<typeof poeBudget> | null>(null);
+  const [poeErrors, setPoeErrors] = useState<Partial<Record<PoeField, string>>>({});
 
   const handlePoe = () => {
-    const budget = parseFloat(poeBudgetW);
-    const load = parseFloat(poeLoadW);
-    const count = parseInt(poeCount, 10);
-    const result = poeBudget(budget, load, count);
-    setPoeResult(result);
     Keyboard.dismiss();
+    const budget = parseDecimalInput(poeBudgetW);
+    const load = parseDecimalInput(poeLoadW);
+    const count = parseIntegerInput(poeCount);
+    const errors: Partial<Record<PoeField, string>> = {
+      budget: budget > 0 ? undefined : t(locale, 'enterPositiveNumber'),
+      load: load >= 0 ? undefined : t(locale, 'enterNonNegativeNumber'),
+      count: Number.isInteger(count) && count > 0 ? undefined : t(locale, 'enterPositiveWhole'),
+    };
+    setPoeErrors(errors);
+    setPoeResult(errors.budget || errors.load || errors.count ? null : poeBudget(budget, load, count));
   };
 
-  // Storage calculator
+  const resetPoe = () => {
+    setPoeBudgetW('130');
+    setPoeLoadW('7.5');
+    setPoeCount('8');
+    setPoeResult(null);
+    setPoeErrors({});
+  };
+
   const [storageBitrate, setStorageBitrate] = useState('4');
   const [storageCameras, setStorageCameras] = useState('8');
   const [storageDays, setStorageDays] = useState('14');
   const [storageHours, setStorageHours] = useState('24');
   const [storageResult, setStorageResult] = useState<ReturnType<typeof storageEstimate> | null>(null);
+  const [storageErrors, setStorageErrors] = useState<Partial<Record<StorageField, string>>>({});
 
   const handleStorage = () => {
-    const bitrate = parseFloat(storageBitrate);
-    const cameras = parseInt(storageCameras, 10);
-    const days = parseInt(storageDays, 10);
-    const hours = parseInt(storageHours, 10);
-    const result = storageEstimate(bitrate, cameras, days, hours);
-    setStorageResult(result);
     Keyboard.dismiss();
+    const bitrate = parseDecimalInput(storageBitrate);
+    const cameras = parseIntegerInput(storageCameras);
+    const days = parseIntegerInput(storageDays);
+    const hours = parseIntegerInput(storageHours);
+    const errors: Partial<Record<StorageField, string>> = {
+      bitrate: bitrate > 0 ? undefined : t(locale, 'enterPositiveNumber'),
+      cameras: Number.isInteger(cameras) && cameras > 0 ? undefined : t(locale, 'enterPositiveWhole'),
+      days: Number.isInteger(days) && days > 0 ? undefined : t(locale, 'enterPositiveWhole'),
+      hours:
+        Number.isInteger(hours) && hours >= 1 && hours <= 24
+          ? undefined
+          : t(locale, 'enterHoursRange'),
+    };
+    setStorageErrors(errors);
+    setStorageResult(
+      errors.bitrate || errors.cameras || errors.days || errors.hours
+        ? null
+        : storageEstimate(bitrate, cameras, days, hours),
+    );
   };
 
-  // Subnet calculator
+  const resetStorage = () => {
+    setStorageBitrate('4');
+    setStorageCameras('8');
+    setStorageDays('14');
+    setStorageHours('24');
+    setStorageResult(null);
+    setStorageErrors({});
+  };
+
   const [subnetAddress, setSubnetAddress] = useState('192.168.1.10');
   const [subnetPrefix, setSubnetPrefix] = useState('24');
   const [subnetResult, setSubnetResult] = useState<ReturnType<typeof subnetInfo> | null>(null);
+  const [subnetErrors, setSubnetErrors] = useState<Partial<Record<SubnetField, string>>>({});
 
   const handleSubnet = () => {
-    const prefix = parseInt(subnetPrefix, 10);
-    const result = subnetInfo(subnetAddress, prefix);
-    setSubnetResult(result);
     Keyboard.dismiss();
+    const prefix = parseIntegerInput(subnetPrefix);
+    const errors: Partial<Record<SubnetField, string>> = {
+      address: parseIpv4(subnetAddress) !== null ? undefined : t(locale, 'enterIpv4'),
+      prefix:
+        Number.isInteger(prefix) && prefix >= 0 && prefix <= 32
+          ? undefined
+          : t(locale, 'enterPrefixRange'),
+    };
+    setSubnetErrors(errors);
+    setSubnetResult(
+      errors.address || errors.prefix ? null : subnetInfo(subnetAddress, prefix),
+    );
+  };
+
+  const resetSubnet = () => {
+    setSubnetAddress('192.168.1.10');
+    setSubnetPrefix('24');
+    setSubnetResult(null);
+    setSubnetErrors({});
   };
 
   return (
@@ -74,34 +129,55 @@ export function ToolsScreen({
         </AppText>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.sm }}>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'poeBudgetLabel')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'poeBudgetLabel')}
               value={poeBudgetW}
-              onChangeText={setPoeBudgetW}
-              keyboardType="numeric"
-              style={inputStyle}
-            />
-          </View>
-          <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'poeLoadLabel')}</AppText>
-            <TextInput
-              value={poeLoadW}
-              onChangeText={setPoeLoadW}
+              onChangeText={value => {
+                setPoeBudgetW(value);
+                setPoeErrors(previous => ({ ...previous, budget: undefined }));
+                setPoeResult(null);
+              }}
               keyboardType="decimal-pad"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={poeErrors.budget}
             />
           </View>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'poeCountLabel')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'poeLoadLabel')}
+              value={poeLoadW}
+              onChangeText={value => {
+                setPoeLoadW(value);
+                setPoeErrors(previous => ({ ...previous, load: undefined }));
+                setPoeResult(null);
+              }}
+              keyboardType="decimal-pad"
+              autoCapitalize="none"
+              error={poeErrors.load}
+            />
+          </View>
+          <View style={{ flex: 1, minWidth: 140 }}>
+            <TextField
+              locale={locale}
+              label={t(locale, 'poeCountLabel')}
               value={poeCount}
-              onChangeText={setPoeCount}
+              onChangeText={value => {
+                setPoeCount(value);
+                setPoeErrors(previous => ({ ...previous, count: undefined }));
+                setPoeResult(null);
+              }}
               keyboardType="numeric"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={poeErrors.count}
             />
           </View>
         </View>
-        <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handlePoe} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs }}>
+          <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handlePoe} />
+          <ActionButton locale={locale} label={t(locale, 'reset')} variant="secondary" onPress={resetPoe} />
+        </View>
         {poeResult && (
           <View style={{ marginTop: space.md, paddingTop: space.md, borderTopWidth: 1, borderTopColor: color.borderSubtle }}>
             <AppText locale={locale} size={14} weight="semibold">{t(locale, 'result')}</AppText>
@@ -116,11 +192,6 @@ export function ToolsScreen({
             </AppText>
           </View>
         )}
-        {poeBudgetW && !poeResult && (
-          <AppText locale={locale} size={12} tone="tertiary" style={{ marginTop: space.xs }}>
-            {t(locale, 'poeAssumption')}
-          </AppText>
-        )}
       </Section>
 
       <Section locale={locale} title={t(locale, 'toolStorage')}>
@@ -129,43 +200,70 @@ export function ToolsScreen({
         </AppText>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.sm }}>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'storageBitrate')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'storageBitrate')}
               value={storageBitrate}
-              onChangeText={setStorageBitrate}
+              onChangeText={value => {
+                setStorageBitrate(value);
+                setStorageErrors(previous => ({ ...previous, bitrate: undefined }));
+                setStorageResult(null);
+              }}
               keyboardType="decimal-pad"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={storageErrors.bitrate}
             />
           </View>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'storageCameras')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'storageCameras')}
               value={storageCameras}
-              onChangeText={setStorageCameras}
+              onChangeText={value => {
+                setStorageCameras(value);
+                setStorageErrors(previous => ({ ...previous, cameras: undefined }));
+                setStorageResult(null);
+              }}
               keyboardType="numeric"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={storageErrors.cameras}
             />
           </View>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'storageDays')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'storageDays')}
               value={storageDays}
-              onChangeText={setStorageDays}
+              onChangeText={value => {
+                setStorageDays(value);
+                setStorageErrors(previous => ({ ...previous, days: undefined }));
+                setStorageResult(null);
+              }}
               keyboardType="numeric"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={storageErrors.days}
             />
           </View>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'storageHours')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'storageHours')}
               value={storageHours}
-              onChangeText={setStorageHours}
+              onChangeText={value => {
+                setStorageHours(value);
+                setStorageErrors(previous => ({ ...previous, hours: undefined }));
+                setStorageResult(null);
+              }}
               keyboardType="numeric"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={storageErrors.hours}
             />
           </View>
         </View>
-        <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handleStorage} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs }}>
+          <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handleStorage} />
+          <ActionButton locale={locale} label={t(locale, 'reset')} variant="secondary" onPress={resetStorage} />
+        </View>
         {storageResult && (
           <View style={{ marginTop: space.md, paddingTop: space.md, borderTopWidth: 1, borderTopColor: color.borderSubtle }}>
             <AppText locale={locale} size={14} weight="semibold">{t(locale, 'result')}</AppText>
@@ -184,25 +282,40 @@ export function ToolsScreen({
         </AppText>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginBottom: space.sm }}>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'subnetAddress')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'subnetAddress')}
               value={subnetAddress}
-              onChangeText={setSubnetAddress}
+              onChangeText={value => {
+                setSubnetAddress(value);
+                setSubnetErrors(previous => ({ ...previous, address: undefined }));
+                setSubnetResult(null);
+              }}
               keyboardType="decimal-pad"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={subnetErrors.address}
             />
           </View>
           <View style={{ flex: 1, minWidth: 140 }}>
-            <AppText locale={locale} size={13} tone="secondary">{t(locale, 'subnetPrefix')}</AppText>
-            <TextInput
+            <TextField
+              locale={locale}
+              label={t(locale, 'subnetPrefix')}
               value={subnetPrefix}
-              onChangeText={setSubnetPrefix}
+              onChangeText={value => {
+                setSubnetPrefix(value);
+                setSubnetErrors(previous => ({ ...previous, prefix: undefined }));
+                setSubnetResult(null);
+              }}
               keyboardType="numeric"
-              style={inputStyle}
+              autoCapitalize="none"
+              error={subnetErrors.prefix}
             />
           </View>
         </View>
-        <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handleSubnet} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs }}>
+          <ActionButton locale={locale} label={t(locale, 'calculate')} onPress={handleSubnet} />
+          <ActionButton locale={locale} label={t(locale, 'reset')} variant="secondary" onPress={resetSubnet} />
+        </View>
         {subnetResult && (
           <View style={{ marginTop: space.md, paddingTop: space.md, borderTopWidth: 1, borderTopColor: color.borderSubtle }}>
             <AppText locale={locale} size={14} weight="semibold">{t(locale, 'result')}</AppText>
@@ -238,14 +351,3 @@ export function ToolsScreen({
     </Page>
   );
 }
-
-const inputStyle = {
-  minHeight: 48,
-  marginTop: space.xxs,
-  paddingHorizontal: space.sm,
-  paddingVertical: space.xs,
-  backgroundColor: 'var(--surface-1)',
-  borderWidth: 1,
-  borderColor: 'var(--border-control)',
-  borderRadius: 8,
-};

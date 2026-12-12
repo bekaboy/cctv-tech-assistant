@@ -1,4 +1,15 @@
-import { t, categoryLabel, kindLabel, statusLabel, compatibilityLabel, guideCategoryLabel, resultCount } from '../index';
+import {
+  copy,
+  t,
+  categoryLabel,
+  kindLabel,
+  statusLabel,
+  compatibilityLabel,
+  guideCategoryLabel,
+  guideTitle,
+  resultCount,
+  deviceCount,
+} from '../index';
 
 describe('i18n', () => {
   test('English copy exists for all keys', () => {
@@ -21,6 +32,29 @@ describe('i18n', () => {
     expect(typeof t('am', 'tabMore')).toBe('string');
     expect(typeof t('am', 'search')).toBe('string');
     expect(typeof t('am', 'scan')).toBe('string');
+  });
+
+  test('English and Amharic copy have identical non-empty key sets', () => {
+    expect(Object.keys(copy.en).sort()).toEqual(Object.keys(copy.am).sort());
+    for (const [locale, values] of Object.entries(copy)) {
+      for (const [key, value] of Object.entries(values)) {
+        expect(`${locale}.${key}`).not.toBe('');
+        expect(value.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('guideTitle prefers an available Amharic title', () => {
+    expect(guideTitle('en', { titleEn: 'Site survey', titleAm: 'የቦታ ጥናት' })).toBe('Site survey');
+    expect(guideTitle('am', { titleEn: 'Site survey', titleAm: 'የቦታ ጥናት' })).toBe('የቦታ ጥናት');
+    expect(guideTitle('am', { titleEn: 'Site survey', titleAm: '' })).toBe('Site survey');
+  });
+
+  test('deviceCount uses the singular only for one device', () => {
+    expect(deviceCount('en', 1)).toBe('1 device');
+    expect(deviceCount('en', 2)).toBe('2 devices');
+    expect(deviceCount('am', 1)).toBe('1 መሣሪያ');
+    expect(deviceCount('am', 2)).toBe('2 መሣሪያዎች');
   });
 
   test('categoryLabel translates known categories', () => {

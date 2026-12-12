@@ -1,5 +1,6 @@
 import Svg, { Circle, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
-import { useTheme } from '../theme';
+import { categoryLabel, t, type Locale } from '../i18n';
+import { useTheme, useType } from '../theme';
 
 export type WiringKind = 'poe' | 'analog' | 'network';
 
@@ -8,16 +9,25 @@ function Label({
   y,
   children,
   color,
+  fontFamily,
   anchor = 'middle',
 }: {
   x: number;
   y: number;
   children: string;
   color: string;
+  fontFamily?: string;
   anchor?: 'start' | 'middle' | 'end';
 }) {
   return (
-    <SvgText x={x} y={y} fill={color} fontSize={8} textAnchor={anchor}>
+    <SvgText
+      x={x}
+      y={y}
+      fill={color}
+      fontFamily={fontFamily}
+      fontSize={11}
+      textAnchor={anchor}
+    >
       {children}
     </SvgText>
   );
@@ -27,8 +37,22 @@ function Label({
  * Original wiring plates. They show topology and cable type only. Pinouts and
  * polarity always come from the device label or official manual.
  */
-export function WiringPlate({ kind }: { kind: WiringKind }) {
+export function WiringPlate({ kind, locale }: { kind: WiringKind; locale: Locale }) {
   const { color } = useTheme();
+  const labelFont = useType(locale)(11).fontFamily;
+  const camera = t(locale, 'kindCamera');
+  const poeSwitch = categoryLabel(locale, 'poe_switch');
+  const nvr = categoryLabel(locale, 'nvr');
+  const dvr = categoryLabel(locale, 'dvr');
+  const router = categoryLabel(locale, 'router');
+
+  const PlateLabel = (props: {
+    x: number;
+    y: number;
+    children: string;
+    color: string;
+    anchor?: 'start' | 'middle' | 'end';
+  }) => <Label {...props} fontFamily={labelFont} />;
   const ink = color.text1;
   const quiet = color.text3;
   const power = color.brand;
@@ -61,33 +85,33 @@ export function WiringPlate({ kind }: { kind: WiringKind }) {
 
           <Line x1={58} y1={57} x2={116} y2={60} stroke={power} strokeWidth={1.6} />
           <Circle cx={88} cy={58} r={1.8} stroke={power} strokeWidth={1.4} fill={fill} />
-          <Label x={87} y={44} color={power}>
+          <PlateLabel x={87} y={44} color={power}>
             PoE
-          </Label>
+          </PlateLabel>
 
           <Line x1={174} y1={60} x2={226} y2={60} stroke={data} strokeWidth={1.6} />
-          <Label x={200} y={52} color={quiet}>
+          <PlateLabel x={200} y={52} color={quiet}>
             LAN
-          </Label>
+          </PlateLabel>
 
-          <Label x={36} y={104} color={quiet}>
-            Camera
-          </Label>
-          <Label x={145} y={92} color={quiet}>
-            PoE switch
-          </Label>
-          <Label x={258} y={92} color={quiet}>
-            NVR
-          </Label>
+          <PlateLabel x={36} y={104} color={quiet}>
+            {camera}
+          </PlateLabel>
+          <PlateLabel x={145} y={92} color={quiet}>
+            {poeSwitch}
+          </PlateLabel>
+          <PlateLabel x={258} y={92} color={quiet}>
+            {nvr}
+          </PlateLabel>
 
           <Line x1={14} y1={130} x2={44} y2={130} stroke={power} strokeWidth={1.6} />
-          <Label x={50} y={133} color={quiet} anchor="start">
-            Power and data
-          </Label>
+          <PlateLabel x={50} y={133} color={quiet} anchor="start">
+            {t(locale, 'wiringPowerAndData')}
+          </PlateLabel>
           <Line x1={144} y1={130} x2={174} y2={130} stroke={data} strokeWidth={1.6} />
-          <Label x={180} y={133} color={quiet} anchor="start">
-            Data
-          </Label>
+          <PlateLabel x={180} y={133} color={quiet} anchor="start">
+            {t(locale, 'wiringLegendData')}
+          </PlateLabel>
         </>
       ) : null}
 
@@ -108,35 +132,35 @@ export function WiringPlate({ kind }: { kind: WiringKind }) {
 
           <Rect x={24} y={118} width={40} height={20} rx={2} stroke={ink} strokeWidth={stroke} fill={fill} />
           <Line x1={32} y1={128} x2={56} y2={128} stroke={ink} strokeWidth={stroke} />
-          <Label x={44} y={113} color={quiet}>
+          <PlateLabel x={44} y={113} color={quiet}>
             12 V DC
-          </Label>
+          </PlateLabel>
 
           <Path d="M58 51 C104 51 120 42 196 42" stroke={data} strokeWidth={1.6} />
-          <Label x={126} y={34} color={quiet}>
+          <PlateLabel x={126} y={34} color={quiet}>
             BNC coax
-          </Label>
+          </PlateLabel>
 
           <Line x1={44} y1={118} x2={30} y2={80} stroke={power} strokeWidth={1.5} strokeDasharray="4 3" />
-          <Label x={74} y={130} color={quiet} anchor="start">
-            Power pair
-          </Label>
+          <PlateLabel x={74} y={130} color={quiet} anchor="start">
+            {t(locale, 'wiringPowerPair')}
+          </PlateLabel>
 
-          <Label x={36} y={34} color={quiet}>
-            Camera
-          </Label>
-          <Label x={232} y={24} color={quiet}>
-            DVR
-          </Label>
+          <PlateLabel x={36} y={34} color={quiet}>
+            {camera}
+          </PlateLabel>
+          <PlateLabel x={232} y={24} color={quiet}>
+            {dvr}
+          </PlateLabel>
 
           <Line x1={14} y1={152} x2={44} y2={152} stroke={data} strokeWidth={1.6} />
-          <Label x={50} y={155} color={quiet} anchor="start">
-            Video
-          </Label>
+          <PlateLabel x={50} y={155} color={quiet} anchor="start">
+            {t(locale, 'wiringVideo')}
+          </PlateLabel>
           <Line x1={124} y1={152} x2={154} y2={152} stroke={power} strokeWidth={1.5} strokeDasharray="4 3" />
-          <Label x={160} y={155} color={quiet} anchor="start">
-            Low-voltage power
-          </Label>
+          <PlateLabel x={160} y={155} color={quiet} anchor="start">
+            {t(locale, 'wiringLowVoltagePower')}
+          </PlateLabel>
         </>
       ) : null}
 
@@ -165,47 +189,47 @@ export function WiringPlate({ kind }: { kind: WiringKind }) {
           <Circle cx={246} cy={106} r={1.8} stroke={ink} strokeWidth={stroke} fill={fill} />
 
           <Line x1={50} y1={33} x2={112} y2={58} stroke={power} strokeWidth={1.6} />
-          <Label x={78} y={36} color={power}>
+          <PlateLabel x={78} y={36} color={power}>
             PoE
-          </Label>
+          </PlateLabel>
           <Line x1={50} y1={97} x2={112} y2={74} stroke={power} strokeWidth={1.6} />
-          <Label x={78} y={100} color={power}>
+          <PlateLabel x={78} y={100} color={power}>
             PoE
-          </Label>
+          </PlateLabel>
 
           <Line x1={170} y1={60} x2={224} y2={40} stroke={data} strokeWidth={1.6} />
-          <Label x={196} y={42} color={quiet}>
+          <PlateLabel x={196} y={42} color={quiet}>
             LAN
-          </Label>
+          </PlateLabel>
           <Line x1={170} y1={72} x2={224} y2={104} stroke={data} strokeWidth={1.6} />
-          <Label x={196} y={96} color={quiet}>
+          <PlateLabel x={196} y={96} color={quiet}>
             WAN
-          </Label>
+          </PlateLabel>
 
-          <Label x={31} y={17} color={quiet}>
-            Camera 1
-          </Label>
-          <Label x={31} y={81} color={quiet}>
-            Camera 2
-          </Label>
-          <Label x={141} y={48} color={quiet}>
-            PoE switch
-          </Label>
-          <Label x={255} y={17} color={quiet}>
-            NVR
-          </Label>
-          <Label x={255} y={89} color={quiet}>
-            Router
-          </Label>
+          <PlateLabel x={31} y={17} color={quiet}>
+            {`${camera} 1`}
+          </PlateLabel>
+          <PlateLabel x={31} y={81} color={quiet}>
+            {`${camera} 2`}
+          </PlateLabel>
+          <PlateLabel x={141} y={48} color={quiet}>
+            {poeSwitch}
+          </PlateLabel>
+          <PlateLabel x={255} y={17} color={quiet}>
+            {nvr}
+          </PlateLabel>
+          <PlateLabel x={255} y={89} color={quiet}>
+            {router}
+          </PlateLabel>
 
           <Line x1={12} y1={136} x2={42} y2={136} stroke={power} strokeWidth={1.6} />
-          <Label x={48} y={139} color={quiet} anchor="start">
+          <PlateLabel x={48} y={139} color={quiet} anchor="start">
             PoE
-          </Label>
+          </PlateLabel>
           <Line x1={98} y1={136} x2={128} y2={136} stroke={data} strokeWidth={1.6} />
-          <Label x={134} y={139} color={quiet} anchor="start">
+          <PlateLabel x={134} y={139} color={quiet} anchor="start">
             Ethernet
-          </Label>
+          </PlateLabel>
         </>
       ) : null}
     </Svg>

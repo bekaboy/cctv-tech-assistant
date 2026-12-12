@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { t, type Locale, categoryLabel, kindLabel } from '../i18n';
-import { space, useTheme } from '../theme';
-import { useCatalogue } from '../state/CatalogueProvider';
-import { useLocale } from '../state/LocaleProvider';
+import type {
+  BrandCount,
+  CategoryCount,
+  DeviceKind,
+  DeviceSummary,
+} from '../catalogue/types';
+import { ActionButton } from '../components/ActionButton';
 import { AppText } from '../components/AppText';
 import { DeviceRow } from '../components/DeviceRow';
 import { EmptyState } from '../components/EmptyState';
 import { Page } from '../components/Page';
 import { Section } from '../components/Section';
-import { ActionButton } from '../components/ActionButton';
+import { t, type Locale, categoryLabel, kindPlural } from '../i18n';
+import { useCatalogue } from '../state/CatalogueProvider';
+import { useLocale } from '../state/LocaleProvider';
+import { space, useTheme } from '../theme';
 
 function FilterChip({
   locale,
@@ -83,41 +89,62 @@ function StatItem({
 
 export function LibraryScreen({
   onDevicePress,
-  onWiringPress,
-  onGuidesPress,
 }: {
   onDevicePress: (publicId: string) => void;
-  onWiringPress: (kind: 'poe' | 'analog' | 'network') => void;
-  onGuidesPress: () => void;
 }) {
   const { locale } = useLocale();
   const { store, meta, addRecent } = useCatalogue();
-  const { color } = useTheme();
-  const [kinds, setKinds] = useState<import('../catalogue/types').DeviceKind[]>(['camera', 'recorder', 'network']);
-  const [selectedKind, setSelectedKind] = useState<import('../catalogue/types').DeviceKind>('camera');
-  const [categories, setCategories] = useState<{ category: string; count: number }[]>([]);
-  const [brands, setBrands] = useState<{ brand: string; brandNorm: string; count: number }[]>([]);
+  const [kinds] = useState<DeviceKind[]>(['camera', 'recorder', 'network']);
+  const [selectedKind, setSelectedKind] = useState<DeviceKind>('camera');
+  const [categories, setCategories] = useState<CategoryCount[]>([]);
+  const [allBrands, setAllBrands] = useState<BrandCount[]>([]);
+  const [brandsExpanded, setBrandsExpanded] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedBrand, setSelectedBrand] = useState<string | null>(null);
-  const [devices, setDevices] = useState<import('../catalogue/types').DeviceSummary[]>([]);
-  const [offset, setOffset] = useState(0);
+  const [devices, setDevices] = useState<DeviceSummary[]>([]);
   const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [error, setError] = useState(false);
+  const offsetRef = useRef(0);
+  const requestRef = useRef(0);
   const limit = 40;
 
   useEffect(() => {
     if (!store) return;
-    store.categories(selectedKind).then(setCategories);
-    store.brands(selectedKind, undefined, 12).then(setBrands);
-  }, [store, selectedKind]);
+    let active = true;
+    store
+      .categories(selectedKind)
+      .then(list => {
+        if (active) setCategories(list);
+      })
+      .catch(() => {
+        if (active) setCategories([]);
+      });
+    store
+      .brands(selectedKind, selectedCategory ?? undefined, Number.MAX_SAFE_INTEGER)
+      .then(list => {
+        if (active) setAllBrands(list);
+      })
+      .catch(() => {
+        if (active) setAllBrands([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [store, selectedKind, selectedCategory]);
 
   const load = useCallback(
-    async (reset = false) => {
+    async (reset: boolean) => {
       if (!store) return;
-      const nextOffset = reset ? 0 : offset;
-      if (reset) setLoading(true);
-      else setLoadingMore(true);
+      const request = ++requestRef.current;
+      const nextOffset = reset ? 0 : offsetRef.current;
+      if (reset) {
+        setLoading(true);
+        setError(false);
+      } else {
+        setLoadingMore(true);
+      }
       try {
         const result = await store.browse({
           kind: selectedKind,
@@ -126,26 +153,52 @@ export function LibraryScreen({
           limit,
           offset: nextOffset,
         });
-        setDevices(prev => (reset ? result.items : [...prev, ...result.items]));
+        if (request !== requestRef.current) return;
+        offsetRef.current = nextOffset + result.items.length;
+        setDevices(previous => (reset ? result.items : [...previous, ...result.items]));
         setTotal(result.total);
-        setOffset(nextOffset + result.items.length);
+        setError(false);
       } catch {
-        if (reset) setDevices([]);
+        if (request === requestRef.current) {
+          if (reset) {
+            setDevices([]);
+            setTotal(0);
+            offsetRef.current = 0;
+          }
+          setError(true);
+        }
       } finally {
-        setLoading(false);
-        setLoadingMore(false);
+        if (request === requestRef.current) {
+          setLoading(false);
+          setLoadingMore(false);
+        }
       }
     },
-    [store, selectedKind, selectedCategory, selectedBrand, offset],
+    [store, selectedKind, selectedCategory, selectedBrand],
   );
 
   useEffect(() => {
-    load(true);
+    void load(true);
   }, [load]);
 
   const handleLoadMore = () => {
-    if (!loadingMore && offset < total) load(false);
+    if (!loading && !loadingMore && devices.length < total) void load(false);
   };
+
+  const selectKind = (kind: DeviceKind) => {
+    setSelectedKind(kind);
+    setSelectedCategory(null);
+    setSelectedBrand(null);
+    setBrandsExpanded(false);
+  };
+
+  const selectCategory = (category: string | null) => {
+    setSelectedCategory(category);
+    setSelectedBrand(null);
+    setBrandsExpanded(false);
+  };
+
+  const visibleBrands = brandsExpanded ? allBrands : allBrands.slice(0, 12);
 
   return (
     <Page locale={locale} title={t(locale, 'libraryTitle')} subtitle={t(locale, 'libraryIntro')}>
@@ -166,7 +219,7 @@ export function LibraryScreen({
         </View>
       )}
 
-      <Section locale={locale} title={t(locale, 'browseByCategory')} first={true}>
+      <Section locale={locale} title={t(locale, 'browseByType')} first={true}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs }}>
           {kinds.map(kind => (
             <FilterChip
@@ -174,11 +227,7 @@ export function LibraryScreen({
               locale={locale}
               label={kindPlural(locale, kind)}
               selected={selectedKind === kind}
-              onPress={() => {
-                setSelectedKind(kind);
-                setSelectedCategory(null);
-                setSelectedBrand(null);
-              }}
+              onPress={() => selectKind(kind)}
             />
           ))}
         </View>
@@ -191,7 +240,7 @@ export function LibraryScreen({
               locale={locale}
               label={t(locale, 'allDevices')}
               selected={!selectedCategory}
-              onPress={() => setSelectedCategory(null)}
+              onPress={() => selectCategory(null)}
             />
             {categories.map(cat => (
               <FilterChip
@@ -200,14 +249,14 @@ export function LibraryScreen({
                 label={categoryLabel(locale, cat.category)}
                 selected={selectedCategory === cat.category}
                 count={cat.count}
-                onPress={() => setSelectedCategory(cat.category)}
+                onPress={() => selectCategory(cat.category)}
               />
             ))}
           </View>
         </Section>
       )}
 
-      {brands.length > 0 && (
+      {allBrands.length > 0 && (
         <Section locale={locale} title={t(locale, 'topBrands')}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs }}>
             <FilterChip
@@ -216,7 +265,7 @@ export function LibraryScreen({
               selected={!selectedBrand}
               onPress={() => setSelectedBrand(null)}
             />
-            {brands.map(brand => (
+            {visibleBrands.map(brand => (
               <FilterChip
                 key={brand.brandNorm}
                 locale={locale}
@@ -227,18 +276,39 @@ export function LibraryScreen({
               />
             ))}
           </View>
+          {allBrands.length > 12 && (
+            <View style={{ alignSelf: 'flex-start', marginTop: space.xs }}>
+              <ActionButton
+                locale={locale}
+                label={brandsExpanded ? t(locale, 'showLess') : t(locale, 'showMore')}
+                variant="quiet"
+                onPress={() => setBrandsExpanded(expanded => !expanded)}
+              />
+            </View>
+          )}
         </Section>
       )}
 
-      <Section locale={locale} title={`${devices.length} ${t(locale, 'results')}`}>
+      <Section locale={locale} title={`${total.toLocaleString()} ${t(locale, 'results')}`}>
         {loading ? (
           <View style={{ paddingVertical: space.md, alignItems: 'center' }}>
             <AppText locale={locale} size={14} tone="tertiary">{t(locale, 'browseLoading')}</AppText>
           </View>
+        ) : error ? (
+          <EmptyState
+            locale={locale}
+            title={t(locale, 'devicesLoadFailed')}
+            body={t(locale, 'browseEmptyBody')}
+            actionLabel={t(locale, 'retry')}
+            onAction={() => void load(true)}
+          />
         ) : devices.length === 0 ? (
           <EmptyState locale={locale} title={t(locale, 'browseEmpty')} body={t(locale, 'browseEmptyBody')} />
         ) : (
           <>
+            <AppText locale={locale} size={12} tone="tertiary" tabular style={{ marginBottom: space.xs }}>
+              {`${t(locale, 'browseShowing')} ${devices.length.toLocaleString()} / ${total.toLocaleString()}`}
+            </AppText>
             {devices.map(device => (
               <DeviceRow
                 key={device.publicId}
@@ -250,7 +320,7 @@ export function LibraryScreen({
                 }}
               />
             ))}
-            {offset < total && (
+            {devices.length < total && (
               <ActionButton
                 locale={locale}
                 label={t(locale, 'browseLoadMore')}
@@ -264,8 +334,4 @@ export function LibraryScreen({
       </Section>
     </Page>
   );
-}
-
-function kindPlural(locale: Locale, kind: 'camera' | 'recorder' | 'network') {
-  return t(locale, kind === 'camera' ? 'cameras' : kind === 'recorder' ? 'recorders' : 'networkDevices');
 }

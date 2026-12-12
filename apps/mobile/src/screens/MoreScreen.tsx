@@ -1,15 +1,13 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, Platform, View } from 'react-native';
-import { t, type Locale } from '../i18n';
-import { space, useTheme } from '../theme';
-import { useCatalogue } from '../state/CatalogueProvider';
-import { useLocale } from '../state/LocaleProvider';
+import { Alert, Platform, View } from 'react-native';
+import { ActionButton } from '../components/ActionButton';
 import { AppText } from '../components/AppText';
+import { LocaleSwitch } from '../components/LocaleSwitch';
 import { Page } from '../components/Page';
 import { Section } from '../components/Section';
-import { ActionButton } from '../components/ActionButton';
-import { KeyValueRow } from '../components/Section';
-import { LocaleSwitch } from '../components/LocaleSwitch';
+import { t, type Locale } from '../i18n';
+import { useCatalogue } from '../state/CatalogueProvider';
+import { space } from '../theme';
+import { openExternal } from '../utils/openExternal';
 
 export function MoreScreen({
   locale,
@@ -25,29 +23,20 @@ export function MoreScreen({
   onGuidesPress: () => void;
 }) {
   const { meta } = useCatalogue();
-  const { color } = useTheme();
-  const [versionInfo, setVersionInfo] = useState<string>('');
-
-  useEffect(() => {
-    if (meta) {
-      const lines = [
+  const versionInfo = meta
+    ? [
         `${t(locale, 'catalogueVersionLabel')}: ${meta.version}`,
         `${t(locale, 'catalogueBuiltLabel')}: ${meta.builtAt.slice(0, 10)}`,
         `${t(locale, 'catalogueDevicesLabel')}: ${meta.counts.total.toLocaleString()}`,
         `${t(locale, 'catalogueBrandsLabel')}: ${meta.brandCount}`,
         `${t(locale, 'catalogueSchemaLabel')}: v${meta.schemaVersion}`,
-      ];
-      setVersionInfo(lines.join('\n'));
-    }
-  }, [meta, locale]);
+      ].join('\n')
+    : '';
 
-  const openUrl = useCallback(async (url: string) => {
-    try {
-      await Linking.openURL(url);
-    } catch {
-      Alert.alert(t(locale, 'loadFailed'));
-    }
-  }, [locale]);
+  const openUrl = async (url: string) => {
+    const opened = await openExternal(url);
+    if (!opened) Alert.alert(t(locale, 'linkOpenFailed'));
+  };
 
   return (
     <Page locale={locale} title={t(locale, 'moreTitle')} subtitle={t(locale, 'moreIntro')}>

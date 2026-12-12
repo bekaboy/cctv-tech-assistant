@@ -755,6 +755,21 @@ export function missingImportantKeys(
   return IMPORTANT_KEYS[kind].filter(key => !present(specs[key]));
 }
 
+export function importantSpecKeys(kind: DeviceKind): readonly string[] {
+  return IMPORTANT_KEYS[kind];
+}
+
+export function importantSpecCoverage(
+  kind: DeviceKind,
+  specs: Record<string, unknown>,
+): { present: number; total: number } {
+  const keys = IMPORTANT_KEYS[kind];
+  return {
+    present: keys.filter(key => present(specs[key])).length,
+    total: keys.length,
+  };
+}
+
 export function allSpecKeys(kind: DeviceKind): readonly string[] {
   return SPEC_KEYS[kind];
 }

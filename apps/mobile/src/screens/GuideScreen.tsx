@@ -1,31 +1,37 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { t, type Locale, guideCategoryLabel } from '../i18n';
-import { space, useTheme } from '../theme';
-import { useCatalogue } from '../state/CatalogueProvider';
-import { useLocale } from '../state/LocaleProvider';
+import type { Guide, GuideSummary } from '../catalogue/types';
 import { AppText } from '../components/AppText';
+import { EmptyState } from '../components/EmptyState';
+import { Icon } from '../components/Icon';
 import { Page } from '../components/Page';
 import { Section } from '../components/Section';
-import { EmptyState } from '../components/EmptyState';
+import { t, guideCategoryLabel, guideTitle } from '../i18n';
+import { useCatalogue } from '../state/CatalogueProvider';
+import { useLocale } from '../state/LocaleProvider';
+import { space, useTheme } from '../theme';
 
 export function GuideScreen({
   slug,
   onBack,
+  onOpenGuide,
 }: {
   slug: string;
   onBack: () => void;
+  onOpenGuide: (slug: string) => void;
 }) {
   const { locale } = useLocale();
   const { store } = useCatalogue();
   const { color } = useTheme();
-  const [guide, setGuide] = useState<import('../catalogue/types').Guide | null>(null);
+  const [guide, setGuide] = useState<Guide | null>(null);
   const [loading, setLoading] = useState(true);
-  const [guideList, setGuideList] = useState<import('../catalogue/types').GuideSummary[]>([]);
+  const [error, setError] = useState(false);
+  const [guideList, setGuideList] = useState<GuideSummary[]>([]);
 
   const load = useCallback(async () => {
     if (!store) return;
     setLoading(true);
+    setError(false);
     try {
       if (slug) {
         const found = await store.guide(slug);
@@ -34,6 +40,8 @@ export function GuideScreen({
         const list = await store.guides();
         setGuideList(list);
       }
+    } catch {
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -53,6 +61,20 @@ export function GuideScreen({
     );
   }
 
+  if (error) {
+    return (
+      <Page locale={locale} title={t(locale, 'guidesTitle')} onBack={onBack}>
+        <EmptyState
+          locale={locale}
+          title={t(locale, 'loadFailed')}
+          body={t(locale, 'guideSourcesNote')}
+          actionLabel={t(locale, 'retry')}
+          onAction={load}
+        />
+      </Page>
+    );
+  }
+
   if (!slug && guideList.length > 0) {
     return (
       <Page locale={locale} title={t(locale, 'guidesTitle')} subtitle={t(locale, 'guidesIntro')} onBack={onBack}>
@@ -60,22 +82,40 @@ export function GuideScreen({
           {t(locale, 'guideSourcesNote')}
         </AppText>
         <Section locale={locale} title={t(locale, 'guidesTitle')} first={true}>
-          {guideList.map(g => (
-            <Pressable key={g.slug} accessibilityRole="button" onPress={() => { /* navigation would happen */ }} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: color.borderSubtle }}>
-                <View style={{ width: 24, marginRight: space.sm }}>
-                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color.brand }} />
+          {guideList.map(g => {
+            const title = guideTitle(locale, g);
+            return (
+              <Pressable
+                key={g.slug}
+                accessibilityRole="button"
+                accessibilityLabel={`${title}, ${t(locale, 'guideRead')}`}
+                onPress={() => onOpenGuide(g.slug)}
+                style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+              >
+                <View style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: color.borderSubtle }}>
+                  <View style={{ width: 24, marginRight: space.sm }}>
+                    <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color.brand }} />
+                  </View>
+                  <View style={{ flex: 1, minWidth: 0 }}>
+                    <AppText locale={locale} size={14}>{title}</AppText>
+                    <AppText locale={locale} size={12} tone="tertiary" style={{ marginTop: 2 }}>
+                      {guideCategoryLabel(locale, g.category)}
+                    </AppText>
+                  </View>
+                  <Icon name="chevron-right" size={16} color={color.text3} />
                 </View>
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <AppText locale={locale} size={14}>{g.titleEn}</AppText>
-                  <AppText locale={locale} size={12} tone="tertiary" style={{ marginTop: 2 }}>
-                    {guideCategoryLabel(locale, g.category)}
-                  </AppText>
-                </View>
-              </View>
-            </Pressable>
-          ))}
+              </Pressable>
+            );
+          })}
         </Section>
+      </Page>
+    );
+  }
+
+  if (!slug && guideList.length === 0) {
+    return (
+      <Page locale={locale} title={t(locale, 'guidesTitle')} onBack={onBack}>
+        <EmptyState locale={locale} title={t(locale, 'noGuides')} body={t(locale, 'guideSourcesNote')} />
       </Page>
     );
   }
@@ -83,13 +123,19 @@ export function GuideScreen({
   if (!guide) {
     return (
       <Page locale={locale} title={t(locale, 'guidesTitle')} onBack={onBack}>
-        <EmptyState locale={locale} title={t(locale, 'guideNotFound')} body={t(locale, 'missingFieldsBody')} />
+        <EmptyState
+          locale={locale}
+          title={t(locale, 'guideNotFound')}
+          body={t(locale, 'missingFieldsBody')}
+          actionLabel={t(locale, 'guidesTitle')}
+          onAction={() => onOpenGuide('')}
+        />
       </Page>
     );
   }
 
   return (
-    <Page locale={locale} title={guide.titleEn} onBack={onBack}>
+    <Page locale={locale} title={guideTitle(locale, guide)} onBack={onBack}>
       <AppText locale={locale} size={13} tone="tertiary" style={{ marginBottom: space.md }}>
         {t(locale, 'guideSourcesNote')}
       </AppText>

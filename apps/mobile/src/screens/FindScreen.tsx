@@ -1,45 +1,87 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, View } from 'react-native';
-import { t, type Locale } from '../i18n';
-import { space, useTheme } from '../theme';
-import { useCatalogue } from '../state/CatalogueProvider';
-import { useLocale } from '../state/LocaleProvider';
+import type { DeviceSummary, SearchResult } from '../catalogue/types';
+import { ActionButton } from '../components/ActionButton';
 import { AppText } from '../components/AppText';
 import { DeviceRow } from '../components/DeviceRow';
 import { EmptyState } from '../components/EmptyState';
 import { Page } from '../components/Page';
 import { SearchField } from '../components/SearchField';
 import { Section } from '../components/Section';
-import { ActionButton } from '../components/ActionButton';
-import { Icon } from '../components/Icon';
+import { t } from '../i18n';
+import { useCatalogue } from '../state/CatalogueProvider';
+import { useLocale } from '../state/LocaleProvider';
+import { space } from '../theme';
 
 export function FindScreen({
   onDevicePress,
   onScanPress,
+  onSavedPress,
 }: {
   onDevicePress: (publicId: string) => void;
   onScanPress: () => void;
+  onSavedPress: () => void;
 }) {
   const { locale } = useLocale();
-  const { store, meta, saved, recents, addRecent, isSaved, toggleSaved } = useCatalogue();
-  const { color } = useTheme();
+  const { store, saved, recents, addRecent } = useCatalogue();
   const [query, setQuery] = useState('');
-  const [results, setResults] = useState<import('../catalogue/types').SearchResult[]>([]);
+  const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
-  const [focused, setFocused] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const [shortcutDevices, setShortcutDevices] = useState<DeviceSummary[]>([]);
   const searchTimeout = useRef<NodeJS.Timeout>();
+
+  const shortcutIds = useMemo(
+    () => [...new Set([...recents.slice(0, 6), ...saved.slice(0, 6)])],
+    [recents, saved],
+  );
+
+  useEffect(() => {
+    if (!store || shortcutIds.length === 0) {
+      setShortcutDevices([]);
+      return;
+    }
+    let active = true;
+    store
+      .getDevices(shortcutIds)
+      .then(devices => {
+        if (active) setShortcutDevices(devices);
+      })
+      .catch(() => {
+        if (active) setShortcutDevices([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [store, shortcutIds]);
+
+  const shortcutById = useMemo(
+    () => new Map(shortcutDevices.map(device => [device.publicId, device])),
+    [shortcutDevices],
+  );
+  const recentRows = recents
+    .slice(0, 6)
+    .map(publicId => shortcutById.get(publicId))
+    .filter((device): device is DeviceSummary => Boolean(device));
+  const savedRows = saved
+    .slice(0, 6)
+    .map(publicId => shortcutById.get(publicId))
+    .filter((device): device is DeviceSummary => Boolean(device));
 
   const runSearch = useCallback(async (text: string) => {
     if (!store || !text.trim()) {
       setResults([]);
+      setSearchError(false);
       return;
     }
     setLoading(true);
+    setSearchError(false);
     try {
       const found = await store.search(text.trim(), { limit: 60 });
       setResults(found);
     } catch {
       setResults([]);
+      setSearchError(true);
     } finally {
       setLoading(false);
     }
@@ -55,12 +97,11 @@ export function FindScreen({
 
   const handleChange = (text: string) => {
     setQuery(text);
-    setFocused(true);
+    setSearchError(false);
   };
 
   const handleSubmit = () => {
     Keyboard.dismiss();
-    setFocused(false);
   };
 
   const handleScan = () => {
@@ -68,7 +109,7 @@ export function FindScreen({
     onScanPress();
   };
 
-  const isSavedLocal = isSaved ?? ((id: string) => saved.includes(id));
+  const hasShortcuts = recents.length > 0 || saved.length > 0;
 
   return (
     <Page
@@ -84,7 +125,6 @@ export function FindScreen({
         placeholder={t(locale, 'searchPlaceholder')}
         label={t(locale, 'searchLabel')}
         onSubmit={handleSubmit}
-        autoFocus={!focused}
       />
 
       <View style={{ marginTop: space.md, flexDirection: 'row', gap: space.xs, flexWrap: 'wrap' }}>
@@ -104,19 +144,15 @@ export function FindScreen({
       </View>
 
       {recents.length > 0 && (
-        <Section
-          locale={locale}
-          title={t(locale, 'recentlyViewed')}
-          first={true}
-        >
-          {recents.slice(0, 6).map(publicId => (
-            <RecentsDeviceRow
-              key={publicId}
+        <Section locale={locale} title={t(locale, 'recentlyViewed')} first={true}>
+          {recentRows.map(device => (
+            <DeviceRow
+              key={device.publicId}
               locale={locale}
-              publicId={publicId}
+              device={device}
               onPress={() => {
-                onDevicePress(publicId);
-                addRecent(publicId);
+                onDevicePress(device.publicId);
+                addRecent(device.publicId);
               }}
             />
           ))}
@@ -124,15 +160,15 @@ export function FindScreen({
       )}
 
       {saved.length > 0 && (
-        <Section locale={locale} title={t(locale, 'savedShortcut')}>
-          {saved.slice(0, 6).map(publicId => (
-            <RecentsDeviceRow
-              key={publicId}
+        <Section locale={locale} title={t(locale, 'savedShortcut')} first={!recents.length}>
+          {savedRows.map(device => (
+            <DeviceRow
+              key={device.publicId}
               locale={locale}
-              publicId={publicId}
+              device={device}
               onPress={() => {
-                onDevicePress(publicId);
-                addRecent(publicId);
+                onDevicePress(device.publicId);
+                addRecent(device.publicId);
               }}
             />
           ))}
@@ -140,16 +176,28 @@ export function FindScreen({
             locale={locale}
             label={t(locale, 'viewAll')}
             variant="quiet"
-            onPress={() => {
-              // Handled by tab bar
-            }}
+            onPress={onSavedPress}
           />
         </Section>
       )}
 
       {query.trim() && (
-        <Section locale={locale} title={`${results.length} ${t(locale, 'results')}`} first={!recents.length && !saved.length}>
-          {loading ? (
+        <Section locale={locale} title={`${results.length} ${t(locale, 'results')}`} first={!hasShortcuts}>
+          {searchError ? (
+            <View style={{ paddingVertical: space.md }}>
+              <AppText locale={locale} size={14} tone="danger" accessibilityLiveRegion="polite">
+                {t(locale, 'searchFailed')}
+              </AppText>
+              <View style={{ marginTop: space.sm, alignSelf: 'flex-start' }}>
+                <ActionButton
+                  locale={locale}
+                  label={t(locale, 'retry')}
+                  variant="quiet"
+                  onPress={() => runSearch(query)}
+                />
+              </View>
+            </View>
+          ) : loading ? (
             <View style={{ paddingVertical: space.md, alignItems: 'center' }}>
               <AppText locale={locale} size={14} tone="tertiary">{t(locale, 'loading')}</AppText>
             </View>
@@ -175,8 +223,8 @@ export function FindScreen({
         </Section>
       )}
 
-      {!query.trim() && !loading && results.length === 0 && (
-        <View style={{ marginTop: space.lg }}>
+      {!query.trim() && !hasShortcuts && (
+        <View style={{ marginTop: space.xl }}>
           <AppText locale={locale} size={13} weight="medium" style={{ marginBottom: space.xs }}>
             {t(locale, 'searchExamples')}
           </AppText>
@@ -197,44 +245,7 @@ export function FindScreen({
           </View>
         </View>
       )}
-
-      {!query.trim() && !recents.length && !saved.length && (
-        <EmptyState
-          locale={locale}
-          title={t(locale, 'findTitle')}
-          body={t(locale, 'findIntro')}
-        />
-      )}
     </Page>
   );
 }
 
-function RecentsDeviceRow({
-  locale,
-  publicId,
-  onPress,
-}: {
-  locale: Locale;
-  publicId: string;
-  onPress: () => void;
-}) {
-  const { store } = useCatalogue();
-  const [device, setDevice] = useState<import('../catalogue/types').DeviceSummary | null>(null);
-
-  useEffect(() => {
-    if (!store) return;
-    store.getDevices([publicId]).then(devices => {
-      if (devices.length > 0) setDevice(devices[0]);
-    });
-  }, [store, publicId]);
-
-  if (!device) {
-    return (
-      <View style={{ minHeight: 68, paddingVertical: space.xs }}>
-        <AppText locale={locale} size={15} tone="tertiary">{publicId}</AppText>
-      </View>
-    );
-  }
-
-  return <DeviceRow locale={locale} device={device} onPress={onPress} />;
-}
