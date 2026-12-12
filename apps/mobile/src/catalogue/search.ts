@@ -144,19 +144,25 @@ export function scoreDevice(query: ParsedQuery, device: RankableDevice): number 
   const aliases = (device.aliases ?? []).map(foldSearchText);
 
   let score = 0;
+  let hasMatch = false;
 
   if (model === query.normalized || modelCompact === query.compact) {
     score += 1600;
+    hasMatch = true;
   } else if (model.startsWith(query.normalized) || modelCompact.startsWith(query.compact)) {
     score += 820;
+    hasMatch = true;
   } else if (model.includes(query.normalized) || modelCompact.includes(query.compact)) {
     score += 460;
+    hasMatch = true;
   }
 
   if (brand === query.normalized) {
     score += 1200;
+    hasMatch = true;
   } else if (brand.startsWith(query.normalized)) {
     score += 620;
+    hasMatch = true;
   }
 
   let matchedTokens = 0;
@@ -168,7 +174,10 @@ export function scoreDevice(query: ParsedQuery, device: RankableDevice): number 
     if (category.includes(token)) tokenScore += 75;
     if (title.includes(token)) tokenScore += 45;
     if (aliases.some(alias => alias.includes(token))) tokenScore += 35;
-    if (tokenScore > 0) matchedTokens += 1;
+    if (tokenScore > 0) {
+      matchedTokens += 1;
+      hasMatch = true;
+    }
     score += tokenScore;
   }
 
@@ -180,12 +189,19 @@ export function scoreDevice(query: ParsedQuery, device: RankableDevice): number 
 
   const intent = searchIntent(query.tokens);
   if (intent.kind) {
-    if (device.kind === intent.kind) score += 380;
-    else score -= 180;
+    if (device.kind === intent.kind) {
+      score += 380;
+      hasMatch = true;
+    } else score -= 180;
   }
   if (intent.categories?.includes(device.category)) {
     score += 320;
+    hasMatch = true;
   }
+
+  // Completeness and source counts are quality boosts, not search matches.
+  // Without this guard an unrelated query returns the best-documented devices.
+  if (!hasMatch && !intent.kind) return 0;
 
   score += Math.min(24, Math.max(0, device.completeness) / 4);
   score += Math.min(12, Math.max(0, device.sourceCount) * 2);

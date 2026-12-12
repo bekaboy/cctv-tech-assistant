@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { BackHandler, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { AppText } from './components/AppText';
+import { EmptyState } from './components/EmptyState';
+import { Page } from './components/Page';
 import { AppTabBar, type TabKey } from './components/TabBar';
-import type { Locale } from './i18n';
+import { t, type Locale } from './i18n';
 import { DeviceDetailScreen } from './screens/DeviceDetailScreen';
 import { FindScreen } from './screens/FindScreen';
 import { GuideScreen } from './screens/GuideScreen';
@@ -14,7 +17,7 @@ import { SourcesScreen } from './screens/SourcesScreen';
 import { ToolsScreen } from './screens/ToolsScreen';
 import { WiringScreen } from './screens/WiringScreen';
 import { useCatalogue } from './state/CatalogueProvider';
-import { useTheme } from './theme';
+import { space, useTheme } from './theme';
 
 type Route =
   | { name: 'find' }
@@ -39,7 +42,8 @@ export function AppShell({
   locale: Locale;
   onLocaleChange: (locale: Locale) => void;
 }) {
-  useCatalogue();
+  const { state, error, reload } = useCatalogue();
+  const { color } = useTheme();
   const [route, setRoute] = useState<Route>({ name: 'find' });
   const [routeStack, setRouteStack] = useState<Route[]>([{ name: 'find' }]);
 
@@ -73,26 +77,107 @@ export function AppShell({
     setRoute(next);
   };
 
-  const activeTab = tabRoutes.find(t => routeStack.some(r => r.name === t)) ?? 'find';
+  const activeTab = tabRoutes.find(tab => routeStack.some(item => item.name === tab)) ?? 'find';
+
+  if (state === 'loading') {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }}>
+        <Page locale={locale} title={t(locale, 'appName')}>
+          <View style={{ paddingVertical: space['2xl'], alignItems: 'center' }}>
+            <AppText locale={locale} size={14} tone="tertiary">{t(locale, 'loading')}</AppText>
+          </View>
+        </Page>
+      </SafeAreaView>
+    );
+  }
+
+  if (state === 'error') {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }}>
+        <Page locale={locale} title={t(locale, 'appName')}>
+          <EmptyState
+            locale={locale}
+            title={t(locale, 'loadFailed')}
+            body={error ?? t(locale, 'loadFailed')}
+            actionLabel={t(locale, 'retry')}
+            onAction={() => void reload()}
+          />
+        </Page>
+      </SafeAreaView>
+    );
+  }
 
   const content = (() => {
     switch (route.name) {
       case 'find':
-        return <FindScreen onDevicePress={id => push({ name: 'device', publicId: id })} onScanPress={() => push({ name: 'scan' })} />;
+        return (
+          <FindScreen
+            onDevicePress={id => push({ name: 'device', publicId: id })}
+            onScanPress={() => push({ name: 'scan' })}
+            onSavedPress={() => goTab('saved')}
+          />
+        );
       case 'library':
-        return <LibraryScreen onDevicePress={id => push({ name: 'device', publicId: id })} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+        return <LibraryScreen onDevicePress={id => push({ name: 'device', publicId: id })} />;
       case 'saved':
-        return <SavedScreen onDevicePress={id => push({ name: 'device', publicId: id })} />;
+        return (
+          <SavedScreen
+            onDevicePress={id => push({ name: 'device', publicId: id })}
+            onBrowsePress={() => goTab('library')}
+          />
+        );
       case 'tools':
-        return <ToolsScreen onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+        return (
+          <ToolsScreen
+            onWiringPress={kind => push({ name: 'wiring', kind })}
+            onGuidesPress={() => push({ name: 'guide', slug: '' })}
+          />
+        );
       case 'more':
-        return <MoreScreen locale={locale} onLocaleChange={onLocaleChange} onSourcesPress={() => push({ name: 'sources' })} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidesPress={() => push({ name: 'guide', slug: '' })} />;
+        return (
+          <MoreScreen
+            locale={locale}
+            onLocaleChange={onLocaleChange}
+            onSourcesPress={() => push({ name: 'sources' })}
+            onWiringPress={kind => push({ name: 'wiring', kind })}
+            onGuidesPress={() => push({ name: 'guide', slug: '' })}
+          />
+        );
       case 'device':
-        return <DeviceDetailScreen publicId={route.publicId} onBack={pop} onWiringPress={kind => push({ name: 'wiring', kind })} onGuidePress={slug => push({ name: 'guide', slug })} />;
+        return (
+          <DeviceDetailScreen
+            publicId={route.publicId}
+            onBack={pop}
+            onWiringPress={kind => push({ name: 'wiring', kind })}
+            onGuidePress={slug => push({ name: 'guide', slug })}
+          />
+        );
       case 'guide':
-        return <GuideScreen slug={route.slug} onBack={pop} />;
+        return (
+          <GuideScreen
+            slug={route.slug}
+            onBack={pop}
+            onOpenGuide={slug => push({ name: 'guide', slug })}
+          />
+        );
       case 'wiring':
-        return <WiringScreen kind={route.kind} onBack={pop} />;
+        return (
+          <WiringScreen
+            kind={route.kind}
+            onBack={pop}
+            onGuidePress={() =>
+              push({
+                name: 'guide',
+                slug:
+                  route.kind === 'poe'
+                    ? 'poe-power'
+                    : route.kind === 'analog'
+                      ? 'cabling'
+                      : 'network-addressing',
+              })
+            }
+          />
+        );
       case 'sources':
         return <SourcesScreen onBack={pop} />;
       case 'scan':
@@ -101,7 +186,7 @@ export function AppShell({
   })();
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: useTheme().color.bg }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: color.bg }}>
       <View style={{ flex: 1 }}>{content}</View>
       <AppTabBar locale={locale} active={activeTab} onChange={goTab} />
     </SafeAreaView>

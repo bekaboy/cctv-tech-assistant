@@ -1,19 +1,27 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, Pressable, View } from 'react-native';
-import { useCatalogue } from '../state/CatalogueProvider';
-import { useLocale } from '../state/LocaleProvider';
-import { t, type Locale, categoryLabel, statusLabel, compatibilityLabel, kindLabel } from '../i18n';
-import { space, useTheme } from '../theme';
+import { Alert, Pressable, View } from 'react-native';
+import {
+  describeSpecValue,
+  importantSpecCoverage,
+  missingImportantKeys,
+  presentSectionKeys,
+  specLabel,
+  specSectionDefinitions,
+  specSectionTitle,
+} from '../catalogue/specView';
+import type { DeviceDetail } from '../catalogue/types';
+import { ActionButton } from '../components/ActionButton';
 import { AppText } from '../components/AppText';
 import { DeviceDrawing } from '../components/DeviceDrawing';
 import { EmptyState } from '../components/EmptyState';
-import { Page } from '../components/Page';
-import { Section } from '../components/Section';
-import { ActionButton } from '../components/ActionButton';
-import { KeyValueRow, InsetNote } from '../components/Section';
 import { Icon } from '../components/Icon';
-import { describeSpecValue, missingImportantKeys, specSections, specSectionTitle, specSectionDefinitions } from '../catalogue/specView';
-import { specLabel } from '../catalogue/specView';
+import { Page } from '../components/Page';
+import { Section , KeyValueRow, InsetNote } from '../components/Section';
+import { t, categoryLabel, statusLabel, compatibilityLabel, kindLabel } from '../i18n';
+import { useCatalogue } from '../state/CatalogueProvider';
+import { useLocale } from '../state/LocaleProvider';
+import { space, useTheme } from '../theme';
+import { openExternal } from '../utils/openExternal';
 
 export function DeviceDetailScreen({
   publicId,
@@ -27,9 +35,9 @@ export function DeviceDetailScreen({
   onGuidePress: (slug: string) => void;
 }) {
   const { locale } = useLocale();
-  const { store, saved, addRecent, isSaved, toggleSaved } = useCatalogue();
+  const { store, addRecent, isSaved, toggleSaved } = useCatalogue();
   const { color } = useTheme();
-  const [device, setDevice] = useState<import('../catalogue/types').DeviceDetail | null>(null);
+  const [device, setDevice] = useState<DeviceDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -71,6 +79,20 @@ export function DeviceDetailScreen({
     );
   }
 
+  if (error === 'failed') {
+    return (
+      <Page locale={locale} title={t(locale, 'deviceTitle')} onBack={onBack}>
+        <EmptyState
+          locale={locale}
+          title={t(locale, 'devicesLoadFailed')}
+          body={t(locale, 'missingFieldsBody')}
+          actionLabel={t(locale, 'retry')}
+          onAction={load}
+        />
+      </Page>
+    );
+  }
+
   if (error || !device) {
     return (
       <Page locale={locale} title={t(locale, 'deviceTitle')} onBack={onBack}>
@@ -85,15 +107,13 @@ export function DeviceDetailScreen({
 
   const savedStatus = isSaved(device.publicId);
   const specs = device.specs;
-  const sections = specSections(device.kind);
+  const sections = specSectionDefinitions(device.kind);
   const missing = missingImportantKeys(device.kind, specs);
+  const coverage = importantSpecCoverage(device.kind, specs);
 
   const openLink = async (url: string) => {
-    try {
-      await Linking.openURL(url);
-    } catch {
-      Alert.alert(t(locale, 'loadFailed'));
-    }
+    const opened = await openExternal(url);
+    if (!opened) Alert.alert(t(locale, 'linkOpenFailed'));
   };
 
   return (
@@ -132,7 +152,7 @@ export function DeviceDetailScreen({
       )}
 
       {device.categoryNote && (
-        <InsetNote locale={locale} title={t(locale, 'missingFields')} body={device.categoryNote} />
+        <InsetNote locale={locale} title={t(locale, 'sourceNote')} body={device.categoryNote} />
       )}
 
       {Object.keys(specs).length === 0 && (
@@ -153,12 +173,10 @@ export function DeviceDetailScreen({
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: space.xs }}>
             <AppText locale={locale} size={14} weight="semibold">{t(locale, 'technicalSpecs')}</AppText>
             <AppText locale={locale} size={12} tone="tertiary">
-              {t(locale, 'specificationCoverage')}: {Object.keys(specs).length} / {specSectionDefinitions(device.kind).flatMap(s => s.keys).length}
+              {t(locale, 'specificationCoverage')}: {coverage.present} / {coverage.total}
             </AppText>
           </View>
-          {sections.map(sectionDef => {
-            const section = specSectionDefinitions(device.kind).find(s => s.key === sectionDef.key);
-            if (!section) return null;
+          {sections.map(section => {
             const presentKeys = presentSectionKeys(device.kind, specs, section);
             if (presentKeys.length === 0) return null;
             return (
@@ -222,7 +240,7 @@ export function DeviceDetailScreen({
       {device.links.length > 0 && (
         <Section locale={locale} title={t(locale, 'officialLinks')}>
           {device.links.map((link, i) => (
-            <Pressable key={i} accessibilityRole="button" accessibilityLabel={link.title} onPress={() => openLink(link.url)} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
+            <Pressable key={i} accessibilityRole="link" accessibilityLabel={link.title} onPress={() => openLink(link.url)} style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
               <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: color.borderSubtle }}>
                 <Icon name="external" size={18} color={color.brand} />
                 <AppText locale={locale} size={14} tone="brand" style={{ marginLeft: space.sm }}>{link.title}</AppText>
@@ -287,23 +305,40 @@ export function DeviceDetailScreen({
         {device.endSaleYear && <KeyValueRow locale={locale} label={t(locale, 'endSale')} value={String(device.endSaleYear)} latin />}
         {device.endSupportYear && <KeyValueRow locale={locale} label={t(locale, 'endSupport')} value={String(device.endSupportYear)} latin />}
         {device.lastVerified && <KeyValueRow locale={locale} label={t(locale, 'lastVerified')} value={device.lastVerified} latin />}
-        {device.sourceUrl && <KeyValueRow locale={locale} label={t(locale, 'primarySource')} value={device.sourceUrl} latin />}
+        {device.sourceUrl && (
+          <Pressable
+            accessibilityRole="link"
+            accessibilityLabel={`${t(locale, 'primarySource')}: ${device.sourceUrl}`}
+            onPress={() => openLink(device.sourceUrl!)}
+            style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'flex-start', paddingVertical: space.sm, borderBottomWidth: 1, borderBottomColor: color.borderSubtle }}>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <AppText locale={locale} size={13} tone="secondary">{t(locale, 'primarySource')}</AppText>
+                <AppText locale={locale} size={13} tone="brand" latinOnly style={{ marginTop: 2 }}>
+                  {device.sourceUrl}
+                </AppText>
+              </View>
+              <Icon name="external" size={16} color={color.text3} />
+            </View>
+          </Pressable>
+        )}
         <KeyValueRow locale={locale} label={t(locale, 'sourceCount')} value={String(device.sourceCount)} latin />
       </Section>
 
-      {device.kind === 'camera' && (
-        <ActionButton locale={locale} label={t(locale, 'wiringPoePlate')} variant="secondary" onPress={() => onWiringPress('poe')} />
-      )}
-      {device.kind === 'recorder' && (
-        <ActionButton locale={locale} label={t(locale, 'wiringAnalogPlate')} variant="secondary" onPress={() => onWiringPress('analog')} />
-      )}
-      {device.kind === 'network' && (
-        <ActionButton locale={locale} label={t(locale, 'wiringNetworkPlate')} variant="secondary" onPress={() => onWiringPress('network')} />
-      )}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, marginTop: space.md }}>
+        {device.kind === 'camera' && (
+          <ActionButton locale={locale} label={t(locale, 'wiringPoePlate')} variant="secondary" onPress={() => onWiringPress('poe')} />
+        )}
+        {device.kind === 'recorder' && (
+          <ActionButton locale={locale} label={t(locale, 'wiringAnalogPlate')} variant="secondary" onPress={() => onWiringPress('analog')} />
+        )}
+        {device.kind === 'network' && (
+          <ActionButton locale={locale} label={t(locale, 'wiringNetworkPlate')} variant="secondary" onPress={() => onWiringPress('network')} />
+        )}
+        <ActionButton locale={locale} label={t(locale, 'guidesTitle')} variant="secondary" onPress={() => onGuidePress('')} />
+      </View>
     </Page>
   );
 }
 
-function presentSectionKeys(kind: 'camera' | 'recorder' | 'network', specs: Record<string, unknown>, section: import('../catalogue/specView').SectionDefinition): string[] {
-  return section.keys.filter(key => specs[key] !== undefined && specs[key] !== null);
-}

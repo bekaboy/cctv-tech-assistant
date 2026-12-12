@@ -1,8 +1,12 @@
 import { useState } from 'react';
-import { Pressable, TextInput, View } from 'react-native';
-import type { Locale } from '../i18n';
+import { Platform, Pressable, TextInput, View, type TextStyle } from 'react-native';
+import { t, type Locale } from '../i18n';
 import { radii, space, useTheme, useType } from '../theme';
 import { Icon } from './Icon';
+
+const webInputReset = Platform.OS === 'web'
+  ? ({ outlineStyle: 'none' } as unknown as TextStyle)
+  : null;
 
 export function SearchField({
   locale,
@@ -63,16 +67,17 @@ export function SearchField({
             paddingHorizontal: space.xs,
             paddingVertical: space.sm,
           },
+          webInputReset,
         ]}
       />
       {value ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Clear search"
+          accessibilityLabel={t(locale, 'clear')}
           hitSlop={6}
           onPress={() => onChangeText('')}
           style={({ pressed }) => ({
-            width: 44,
+            width: 48,
             height: 48,
             alignItems: 'center',
             justifyContent: 'center',

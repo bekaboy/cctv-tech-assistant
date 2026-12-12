@@ -69,6 +69,13 @@ describe('search', () => {
     expect(score).toBeLessThan(0);
   });
 
+  test('unrelated devices do not match on completeness alone', () => {
+    const device = makeDevice();
+    const query = parseQuery('qqqqqqqqqqqqqqqqqq');
+    expect(scoreDevice(query, device)).toBe(0);
+    expect(rankDevices(query, [device], 10)).toEqual([]);
+  });
+
   test('rankDevices sorts by score and completeness', () => {
     const devices = [
       makeDevice({ publicId: 'a', completeness: 50 }),

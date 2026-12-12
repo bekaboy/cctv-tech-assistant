@@ -1,6 +1,6 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, View, type GestureResponderEvent } from 'react-native';
 import type { DeviceSummary } from '../catalogue/types';
-import { categoryLabel, statusLabel, type Locale } from '../i18n';
+import { categoryLabel, kindLabel, statusLabel, type Locale } from '../i18n';
 import { space, useTheme } from '../theme';
 import { AppText } from './AppText';
 import { DeviceDrawing } from './DeviceDrawing';
@@ -11,21 +11,30 @@ export function DeviceRow({
   device,
   onPress,
   showKind = false,
+  onRemove,
+  removeLabel,
 }: {
   locale: Locale;
   device: DeviceSummary;
   onPress: () => void;
   showKind?: boolean;
+  onRemove?: () => void;
+  removeLabel?: string;
 }) {
   const { color } = useTheme();
   const status = statusLabel(locale, device.status);
   const detail = [
     device.brand,
-    showKind ? categoryLabel(locale, device.category) : categoryLabel(locale, device.category),
+    showKind ? kindLabel(locale, device.kind) : categoryLabel(locale, device.category),
     status,
   ]
     .filter(Boolean)
     .join(' · ');
+
+  const handleRemove = (event: GestureResponderEvent) => {
+    event.stopPropagation();
+    onRemove?.();
+  };
 
   return (
     <Pressable
@@ -60,6 +69,23 @@ export function DeviceRow({
             <AppText locale={locale} size={11} tone="tertiary" tabular>
               {device.sourceCount}
             </AppText>
+          ) : null}
+          {onRemove ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={removeLabel}
+              hitSlop={6}
+              onPress={handleRemove}
+              style={({ pressed }) => ({
+                width: 48,
+                height: 48,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: pressed ? 0.55 : 1,
+              })}
+            >
+              <Icon name="close" size={16} color={color.text3} />
+            </Pressable>
           ) : null}
           <Icon name="chevron-right" size={16} color={color.text3} />
         </View>

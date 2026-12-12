@@ -51,12 +51,16 @@ export default function App() {
   const theme = useTheme();
 
   const ready = fontsLoaded || Boolean(fontError);
+  const requestedLocale = webParam('lang');
 
   return (
     <SafeAreaProvider>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
       {ready ? (
-        <LocaleProvider initialLocale={initialLocale()}>
+        <LocaleProvider
+          initialLocale={initialLocale()}
+          restoreStored={requestedLocale !== 'am' && requestedLocale !== 'en'}
+        >
           <AppContent />
         </LocaleProvider>
       ) : (

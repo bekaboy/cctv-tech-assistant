@@ -28,12 +28,14 @@ export type LocaleCopy = {
   showLess: string;
   results: string;
   devices: string;
+  deviceSingular: string;
   brands: string;
   source: string;
   sources: string;
   officialLink: string;
   officialLinks: string;
   openLink: string;
+  linkOpenFailed: string;
 
   kindCamera: string;
   kindRecorder: string;
@@ -77,6 +79,7 @@ export type LocaleCopy = {
   browseLoading: string;
   browseLoadMore: string;
   browseShowing: string;
+  devicesLoadFailed: string;
 
   deviceTitle: string;
   deviceNotFound: string;
@@ -116,6 +119,7 @@ export type LocaleCopy = {
   guideRead: string;
   guideSourcesNote: string;
   guideNotFound: string;
+  noGuides: string;
   guideCategoryInstallation: string;
   guideCategoryField: string;
   guideCategoryNetwork: string;
@@ -136,6 +140,10 @@ export type LocaleCopy = {
   wiringOpenGuide: string;
   wiringLegendPower: string;
   wiringLegendData: string;
+  wiringPowerAndData: string;
+  wiringVideo: string;
+  wiringLowVoltagePower: string;
+  wiringPowerPair: string;
 
   toolsTitle: string;
   toolsIntro: string;
@@ -172,6 +180,10 @@ export type LocaleCopy = {
   storageHeadroom: string;
   storageAssumption: string;
   storageInvalid: string;
+  enterPositiveNumber: string;
+  enterNonNegativeNumber: string;
+  enterPositiveWhole: string;
+  enterHoursRange: string;
 
   subnetAddress: string;
   subnetPrefix: string;
@@ -182,6 +194,8 @@ export type LocaleCopy = {
   subnetHosts: string;
   subnetInvalid: string;
   subnetNote: string;
+  enterIpv4: string;
+  enterPrefixRange: string;
 
   scanTitle: string;
   scanIntro: string;
@@ -207,6 +221,7 @@ export type LocaleCopy = {
   scanWebNote: string;
   scanPermissionDenied: string;
   scanLooking: string;
+  scanEnterManually: string;
 
   savedTitle: string;
   savedIntro: string;
@@ -257,6 +272,7 @@ export type LocaleCopy = {
   sourceBundledBody: string;
   sourceLinkOnlyBody: string;
   sourceCountLabel: string;
+  sourcesLoadFailed: string;
 
   statusAvailable: string;
   statusAnnounced: string;
@@ -297,12 +313,14 @@ const en: LocaleCopy = {
   showLess: 'Show less',
   results: 'results',
   devices: 'devices',
+  deviceSingular: 'device',
   brands: 'brands',
   source: 'Source',
   sources: 'Sources',
   officialLink: 'Official link',
   officialLinks: 'Official links',
   openLink: 'Open link',
+  linkOpenFailed: 'This link could not be opened on this device.',
 
   kindCamera: 'Camera',
   kindRecorder: 'Recorder',
@@ -348,6 +366,7 @@ const en: LocaleCopy = {
   browseLoading: 'Loading devices',
   browseLoadMore: 'Load more',
   browseShowing: 'Showing',
+  devicesLoadFailed: 'Devices could not be loaded. Try again.',
 
   deviceTitle: 'Device',
   deviceNotFound: 'This device is not in the bundled catalogue.',
@@ -390,6 +409,7 @@ const en: LocaleCopy = {
   guideRead: 'Read guide',
   guideSourcesNote: 'These guides are authored reference notes, not manufacturer manuals.',
   guideNotFound: 'This guide is not in the bundled catalogue.',
+  noGuides: 'No field guides are bundled in this catalogue.',
   guideCategoryInstallation: 'Installation',
   guideCategoryField: 'Field work',
   guideCategoryNetwork: 'Network',
@@ -412,6 +432,10 @@ const en: LocaleCopy = {
   wiringOpenGuide: 'Read the wiring guide',
   wiringLegendPower: 'Power',
   wiringLegendData: 'Data',
+  wiringPowerAndData: 'Power and data',
+  wiringVideo: 'Video',
+  wiringLowVoltagePower: 'Low-voltage power',
+  wiringPowerPair: 'Power pair',
 
   toolsTitle: 'Tools',
   toolsIntro: 'Calculators and references for common field checks.',
@@ -449,6 +473,10 @@ const en: LocaleCopy = {
   storageAssumption:
     'Decimal terabytes, continuous recording. Motion recording, audio, and recorder overhead are not modelled.',
   storageInvalid: 'Enter positive values and at most 24 hours per day.',
+  enterPositiveNumber: 'Enter a number greater than zero.',
+  enterNonNegativeNumber: 'Enter zero or more.',
+  enterPositiveWhole: 'Enter a positive whole number.',
+  enterHoursRange: 'Enter between 1 and 24 hours.',
 
   subnetAddress: 'IPv4 address',
   subnetPrefix: 'Prefix length',
@@ -459,6 +487,8 @@ const en: LocaleCopy = {
   subnetHosts: 'Usable hosts',
   subnetInvalid: 'Enter a valid IPv4 address and a prefix from 0 to 32.',
   subnetNote: 'This is arithmetic only. It does not scan, ping, or change any device.',
+  enterIpv4: 'Enter a valid IPv4 address.',
+  enterPrefixRange: 'Enter a prefix from 0 to 32.',
 
   scanTitle: 'Scan a label',
   scanIntro: 'Read a QR or barcode on the device or its box. The code is used only as local search text.',
@@ -481,9 +511,10 @@ const en: LocaleCopy = {
   scanCodeLabel: 'Scanned code',
   scanSearchCode: 'Search scanned code',
   scanPrivacy: 'Codes stay on this device. URLs in a code are never opened.',
-  scanWebNote: 'Camera scanning depends on the browser and a secure connection.',
+  scanWebNote: 'Camera scanning is not available in the web preview. Enter the printed code or model below.',
   scanPermissionDenied: 'Camera permission was denied. Enter the code or model below.',
   scanLooking: 'Looking for a code',
+  scanEnterManually: 'Enter code manually',
 
   savedTitle: 'Saved',
   savedIntro: 'Devices you keep for field work, stored on this device.',
@@ -535,6 +566,7 @@ const en: LocaleCopy = {
   sourceBundledBody: 'Bundled data used to build the offline catalogue.',
   sourceLinkOnlyBody: 'Reference source kept as a link. Its content is not bundled.',
   sourceCountLabel: 'sources',
+  sourcesLoadFailed: 'Sources could not be loaded. Try again.',
 
   statusAvailable: 'Available',
   statusAnnounced: 'Announced',
@@ -575,12 +607,14 @@ const am: LocaleCopy = {
   showLess: 'ያነሰ አሳይ',
   results: 'ውጤቶች',
   devices: 'መሣሪያዎች',
+  deviceSingular: 'መሣሪያ',
   brands: 'ብራንዶች',
   source: 'ምንጭ',
   sources: 'ምንጮች',
   officialLink: 'ይፋዊ አገናኝ',
   officialLinks: 'ይፋዊ አገናኞች',
   openLink: 'አገናኙን ክፈት',
+  linkOpenFailed: 'ይህ አገናኝ በዚህ መሣሪያ ላይ ሊከፈት አልቻለም።',
 
   kindCamera: 'ካሜራ',
   kindRecorder: 'መቅጃ',
@@ -626,6 +660,7 @@ const am: LocaleCopy = {
   browseLoading: 'መሣሪያዎች በመጫን ላይ',
   browseLoadMore: 'ተጨማሪ ጫን',
   browseShowing: 'በማሳየት ላይ',
+  devicesLoadFailed: 'መሣሪያዎቹ ሊጫኑ አልቻሉም። እንደገና ይሞክሩ።',
 
   deviceTitle: 'መሣሪያ',
   deviceNotFound: 'ይህ መሣሪያ በተካተተው ካታሎግ ውስጥ የለም።',
@@ -668,6 +703,7 @@ const am: LocaleCopy = {
   guideRead: 'መመሪያውን አንብብ',
   guideSourcesNote: 'እነዚህ መመሪያዎች ለዚህ መተግበሪያ የተዘጋጁ ማጣቀሻዎች ናቸው፣ የአምራች መመሪያ አይደሉም።',
   guideNotFound: 'ይህ መመሪያ በተካተተው ካታሎግ ውስጥ የለም።',
+  noGuides: 'በዚህ ካታሎግ ውስጥ ምንም የመስክ መመሪያ አልተካተተም።',
   guideCategoryInstallation: 'መትከል',
   guideCategoryField: 'የመስክ ሥራ',
   guideCategoryNetwork: 'ኔትወርክ',
@@ -690,6 +726,10 @@ const am: LocaleCopy = {
   wiringOpenGuide: 'የሽቦ መመሪያውን አንብብ',
   wiringLegendPower: 'ኃይል',
   wiringLegendData: 'ውሂብ',
+  wiringPowerAndData: 'ኃይልና ውሂብ',
+  wiringVideo: 'ቪዲዮ',
+  wiringLowVoltagePower: 'ዝቅተኛ ቮልቴጅ',
+  wiringPowerPair: 'የኃይል ጥንድ',
 
   toolsTitle: 'መሣሪያዎች',
   toolsIntro: 'ለተለመዱ የመስክ ማረጋገጫዎች ስሌቶችና ማጣቀሻዎች።',
@@ -727,6 +767,10 @@ const am: LocaleCopy = {
   storageAssumption:
     'በአስርዮሽ ቴራባይት፣ ቀጣይ ቀረጻ። የእንቅስቃሴ ቀረጻ፣ ድምጽና የመቅጃ ተጨማሪ ጫና አልተቆጠረም።',
   storageInvalid: 'አዎንታዊ እሴቶችንና በቀን ቢበዛ 24 ሰዓት ያስገቡ።',
+  enterPositiveNumber: 'ከዜሮ በላይ ቁጥር ያስገቡ።',
+  enterNonNegativeNumber: 'ዜሮ ወይም ከዚያ በላይ ቁጥር ያስገቡ።',
+  enterPositiveWhole: 'አዎንታዊ ሙሉ ቁጥር ያስገቡ።',
+  enterHoursRange: 'ከ1 እስከ 24 ሰዓት ያስገቡ።',
 
   subnetAddress: 'የIPv4 አድራሻ',
   subnetPrefix: 'የቅድመ ቁልፍ ርዝመት',
@@ -737,6 +781,8 @@ const am: LocaleCopy = {
   subnetHosts: 'ጥቅም ላይ የሚውሉ አስተናጋጆች',
   subnetInvalid: 'ትክክለኛ የIPv4 አድራሻና ከ0 እስከ 32 ቅድመ ቁልፍ ያስገቡ።',
   subnetNote: 'ይህ ስሌት ብቻ ነው። ምንም መሣሪያ አይቃኝም፣ አይጠራም፣ አይለወጥም።',
+  enterIpv4: 'ትክክለኛ የIPv4 አድራሻ ያስገቡ።',
+  enterPrefixRange: 'ከ0 እስከ 32 ቅድመ ቁጥር ያስገቡ።',
 
   scanTitle: 'መለያ ይቃኙ',
   scanIntro: 'በመሣሪያው ወይም በሳጥኑ ላይ ያለውን QR ወይም ባርኮድ ያንብቡ። ኮዱ እንደ አካባቢ ፍለጋ ጽሑፍ ብቻ ይጠቀማል።',
@@ -759,9 +805,10 @@ const am: LocaleCopy = {
   scanCodeLabel: 'የተቃኘ ኮድ',
   scanSearchCode: 'የተቃኘውን ኮድ ፈልግ',
   scanPrivacy: 'ኮዶች በዚህ መሣሪያ ላይ ይቆያሉ። በኮድ ውስጥ ያሉ አገናኞች ፈጽሞ አይከፈቱም።',
-  scanWebNote: 'የካሜራ ቃና በአሳሹና በደህንነቱ በተጠበቀ ግንኙነት ላይ ይመሠረታል።',
+  scanWebNote: 'በድረ-ገጽ ቅድመ-እይታ የካሜራ ቃና አይገኝም። የታተመውን ኮድ ወይም ሞዴሉን ከዚህ በታች ያስገቡ።',
   scanPermissionDenied: 'የካሜራ ፈቃድ ተከልክሏል። ከዚህ በታች ኮዱን ወይም ሞዴሉን ያስገቡ።',
   scanLooking: 'ኮድ በመፈለግ ላይ',
+  scanEnterManually: 'ኮድ በእጅ ያስገቡ',
 
   savedTitle: 'የተቀመጡ',
   savedIntro: 'ለመስክ ሥራ የሚያስቀምጧቸው መሣሪያዎች፣ በዚህ መሣሪያ ላይ።',
@@ -812,6 +859,7 @@ const am: LocaleCopy = {
   sourceBundledBody: 'ከመስመር ውጭ ካታሎጉን ለመገንባት የተጠቀመ የተካተተ ውሂብ።',
   sourceLinkOnlyBody: 'በአገናኝ የተቀመጠ ማጣቀሻ ምንጭ። ይዘቱ አልተካተተም።',
   sourceCountLabel: 'ምንጮች',
+  sourcesLoadFailed: 'ምንጮቹ ሊጫኑ አልቻሉም። እንደገና ይሞክሩ።',
 
   statusAvailable: 'ይገኛል',
   statusAnnounced: 'ተገልጿል',
@@ -880,6 +928,13 @@ export function compatibilityLabel(locale: Locale, state: string): string {
   return t(locale, 'compatSourceClaim');
 }
 
+export function guideTitle(
+  locale: Locale,
+  guide: { titleEn: string; titleAm: string },
+): string {
+  return locale === 'am' && guide.titleAm ? guide.titleAm : guide.titleEn;
+}
+
 export function guideCategoryLabel(locale: Locale, category: string): string {
   if (category === 'installation') return t(locale, 'guideCategoryInstallation');
   if (category === 'field') return t(locale, 'guideCategoryField');
@@ -891,4 +946,8 @@ export function guideCategoryLabel(locale: Locale, category: string): string {
 
 export function resultCount(locale: Locale, count: number): string {
   return `${count} ${t(locale, 'results')}`;
+}
+
+export function deviceCount(locale: Locale, count: number): string {
+  return `${count} ${t(locale, count === 1 ? 'deviceSingular' : 'devices')}`;
 }

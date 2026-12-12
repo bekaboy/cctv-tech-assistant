@@ -1,4 +1,4 @@
-import Svg, { Circle, Line, Path, Polyline, Rect } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Polyline } from 'react-native-svg';
 import { useTheme } from '../theme';
 
 export type IconName =

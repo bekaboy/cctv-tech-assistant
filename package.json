@@ -24,12 +24,15 @@
     "check:contrast": "node packages/ui-tokens/scripts/check-contrast.mjs",
     "check:design": "node scripts/design-scan.mjs",
     "check:design:all": "SCAN_ALL=1 node scripts/design-scan.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:build": "EXPO_OFFLINE=1 CI=1 pnpm --filter @cctv/mobile export:web && playwright test",
     "licence:check": "pnpm licenses list --prod --json | node scripts/check-licences.mjs",
     "db:migrate:deploy": "pnpm --filter @cctv/db-schema db:migrate:deploy",
     "docs:links": "node scripts/check-links.cjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",
+    "@playwright/test": "^1.49.0",
     "@types/node": "^20.11.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",

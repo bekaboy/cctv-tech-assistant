@@ -21,6 +21,7 @@ export function ActionButton({
   onPress,
   disabled = false,
   icon,
+  style,
 }: ActionButtonProps) {
   const { color } = useTheme();
   const primary = variant === 'primary';
@@ -36,19 +37,22 @@ export function ActionButton({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => ({
-        minHeight: 48,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: space.xs,
-        paddingHorizontal: secondary ? space.md : space.sm,
-        borderRadius: secondary ? radii.sm : 0,
-        borderWidth: secondary ? 1 : 0,
-        borderColor: secondary ? color.borderControl : 'transparent',
-        backgroundColor: primary ? color.brand : 'transparent',
-        opacity: disabled ? 0.45 : pressed ? 0.75 : 1,
-      })}
+      style={({ pressed }) => [
+        {
+          minHeight: 48,
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: space.xs,
+          paddingHorizontal: secondary ? space.md : space.sm,
+          borderRadius: secondary ? radii.sm : 0,
+          borderWidth: secondary ? 1 : 0,
+          borderColor: secondary ? color.borderControl : 'transparent',
+          backgroundColor: primary ? color.brand : 'transparent',
+        },
+        style,
+        { opacity: disabled ? 0.45 : pressed ? 0.75 : 1 },
+      ]}
     >
       {icon ? <Icon name={icon} size={18} color={iconColor} /> : null}
       <View>
